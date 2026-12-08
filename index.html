@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《瑪奇 Mobile》S1 完整攻略站｜新手指南 × 全20職業點擊深度解析</title>
+  <title>《瑪奇 Mobile》S1 完整攻略站｜新手指南 × 全20職深度解析 × 符文庫配裝器</title>
   <style>
     :root {
       --bg-body: #0b1120;
@@ -854,6 +854,340 @@
       color: var(--text-muted);
       margin-top: 20px;
       padding-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .footer a {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+    }
+
+    /* v4.0 Rune Library & 10-Slot Build Simulator */
+    .sim-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sim-select {
+      background: #0b1120;
+      color: #fff;
+      border: 1px solid #3b4d6b;
+      border-radius: 8px;
+      padding: 8px 12px;
+      min-height: 38px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      outline: none;
+      max-width: 100%;
+    }
+
+    .sim-select:focus { border-color: var(--accent-cyan); }
+
+    .sim-btn {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 8px;
+      padding: 7px 12px;
+      min-height: 38px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .sim-btn:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+    .sim-btn.primary {
+      background: linear-gradient(135deg, #2563eb, #6d28d9);
+      color: #fff;
+      border-color: #93c5fd;
+    }
+    .sim-btn.danger {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--accent-rose);
+      border-color: rgba(251, 113, 133, 0.4);
+    }
+
+    .slot-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .slot-group-box {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .slot-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .slot-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .slot-chip {
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .slot-chip.mythic { border-color: rgba(251, 191, 36, 0.7); color: var(--accent-gold); background: rgba(251, 191, 36, 0.12); }
+    .slot-chip.empty {
+      border: 1px dashed #3b4d6b;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .slot-chip.empty:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    .stat-summary-box {
+      background: linear-gradient(145deg, #0f172a 0%, #172038 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 13px;
+      margin-top: 10px;
+    }
+
+    .stat-summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-summary-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+    }
+
+    .stat-pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--accent-emerald);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+    }
+
+    .stat-pill.neg {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: var(--accent-rose);
+    }
+
+    .special-effects-box {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      font-size: 0.81rem;
+      color: var(--text-sub);
+    }
+
+    .filter-group-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .filter-group-lbl {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      min-width: 64px;
+    }
+
+    .attr-chip {
+      background: #0b1120;
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px 10px;
+      min-height: 30px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .attr-chip.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .rune-lib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .rune-card {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .rune-card.equipped {
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+    }
+
+    .rune-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .rune-card-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .rar-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .rar-mythic { background: rgba(251, 191, 36, 0.2); color: var(--accent-gold); border: 1px solid rgba(251, 191, 36, 0.55); }
+    .rar-legend { background: rgba(192, 132, 252, 0.2); color: var(--accent-purple); border: 1px solid rgba(192, 132, 252, 0.5); }
+    .rar-epic { background: rgba(56, 189, 248, 0.18); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.45); }
+    .rar-defect { background: rgba(251, 113, 133, 0.2); color: var(--accent-rose); border: 1px solid rgba(251, 113, 133, 0.5); }
+
+    .rune-effect-txt {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      margin-bottom: 9px;
+      line-height: 1.55;
+    }
+
+    .rune-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    .equip-btn {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 8px;
+      padding: 5px 11px;
+      min-height: 34px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .equip-btn.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .build-tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .build-tab-btn {
+      background: var(--bg-inner);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .build-tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #6d28d9);
+      color: #fff;
+      border-color: #93c5fd;
     }
 
     @media (max-width: 600px) {
@@ -861,11 +1195,11 @@
       .hero { padding: 18px 14px; }
       h1 { font-size: 1.26rem; }
       .main-nav { padding: 6px; gap: 5px; }
-      .nav-btn { font-size: 0.8rem; padding: 7px 8px; flex: 1 1 calc(50% - 6px); }
-      .nav-btn[data-section="classes"] { flex: 1 1 100%; }
+      .nav-btn { font-size: 0.79rem; padding: 7px 6px; flex: 1 1 calc(50% - 6px); }
       .card { padding: 14px 12px; }
       .control-panel { padding: 10px; }
       .search-box { font-size: 16px; }
+      .sim-select { font-size: 16px; width: 100%; }
       .tab-btn { font-size: 0.8rem; padding: 7px 10px; }
       th, td { padding: 8px 6px; font-size: 0.83rem; }
       .modal-overlay { padding: 6px; }
@@ -884,12 +1218,12 @@
       <div class="badge-row">
         <span class="badge badge-s1">S1 第一賽季</span>
         <span class="badge badge-src">新手 7 天完整上手</span>
-        <span class="badge badge-count">全 6 大系 20 職業（點卡片看深度解析）</span>
-        <span class="badge badge-new">NEW 含暗黑術士</span>
-        <span class="badge badge-ver">v3.0</span>
+        <span class="badge badge-count">全 20 職業點擊深度解析</span>
+        <span class="badge badge-new">NEW 符文屬性圖鑑＆10槽配裝器</span>
+        <span class="badge badge-ver">v4.0</span>
       </div>
-      <h1>《瑪奇 Mobile》新手全系統指南 × 全 20 職業深度解析</h1>
-      <p>專為剛入坑玩家與雙人開荒好友設計：從新手避坑、每日清單、屬性強化、生活副本到全 20 職（點擊卡片展開技能／循環／四部位符文深度解析）一站查完。</p>
+      <h1>《瑪奇 Mobile》新手指南 × 全 20 職流派 × 符文配裝站</h1>
+      <p>專為剛入坑玩家與雙人開荒好友設計：涵蓋新手避坑、每日清單、屬性強化、生活深淵、20 職業深度流派解析，以及可即時加總能力值的「符文屬性圖鑑＆10 槽自由配裝模擬器」。</p>
     </div>
 
     <!-- Main Navigation -->
@@ -898,7 +1232,8 @@
       <button type="button" class="nav-btn" data-section="daily">📅 每日必做＆貨幣</button>
       <button type="button" class="nav-btn" data-section="growth">⚡ 屬性＆裝備強化</button>
       <button type="button" class="nav-btn" data-section="life">🌿 生活＆副本組隊</button>
-      <button type="button" class="nav-btn" data-section="classes">⚔️ 全20職＆暗黑術士</button>
+      <button type="button" class="nav-btn" data-section="classes">⚔️ 全20職＆流派</button>
+      <button type="button" class="nav-btn" data-section="runes">🔮 符文庫＆配裝器</button>
     </nav>
 
     <!-- ===================================================== -->
@@ -1423,8 +1758,8 @@
 
       <!-- Interactive Deep-Dive Guide Banner -->
       <div class="spotlight-card" id="deepDiveBanner">
-        <h2>🔍 全 20 職業「可點擊深度解析」已全面上線 <span class="new-pill">v3.0</span></h2>
-        <p class="lead">點擊下方<strong>任意一張職業卡片</strong>，即可展開該職業完整攻略：主／副屬性、核心資源與戰鬥循環、關鍵技能（附韓文原名）、四部位畢業符文配裝與雙人組隊建議！</p>
+        <h2>🔍 全 20 職業「可點擊深度解析＋10 槽流派推薦」 <span class="new-pill">v4.0</span></h2>
+        <p class="lead">點擊下方<strong>任意一張職業卡片</strong>，即可展開完整攻略：屬性、戰鬥循環、技能表、<strong>10 槽推薦流派與整套能力值合計</strong>，還可一鍵帶入「符文庫＆配裝器」自由微調！</p>
         <div class="quick-open-row">
           <span class="quick-open-label">熱門快速直達：</span>
           <button type="button" class="quick-chip hot" data-open-class="dark-wizard">🌑 暗黑術士 (NEW)</button>
@@ -1482,8 +1817,65 @@
       </div>
     </section>
 
+    <!-- ===================================================== -->
+    <!-- SECTION 6: 符文屬性圖鑑 ＆ 10 槽自由配裝模擬器            -->
+    <!-- ===================================================== -->
+    <section id="sec-runes" class="section-panel">
+      <div class="card">
+        <h2>🧪 我的 10 槽符文配裝模擬器（即時算整套能力值）</h2>
+        <p class="lead">先選職業，按「一鍵套用推薦流派」就能秒看整套加成，再點下方符文圖鑑自由替換手上現有的符文比對數值（設定會自動存在手機瀏覽器）！</p>
+
+        <div class="sim-top-bar">
+          <select id="simClassSelect" class="sim-select" aria-label="選擇配裝職業"></select>
+          <div id="simPresetBtns" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          <button type="button" class="sim-btn danger" id="simClearBtn">🗑️ 清空 10 槽</button>
+        </div>
+
+        <div class="slot-groups" id="simSlots"></div>
+
+        <div class="stat-summary-box">
+          <div class="stat-summary-head">
+            <span class="stat-summary-title">✦ 整套能力值合計</span>
+            <div class="mode-toggle" role="group" aria-label="能力值顯示模式">
+              <button type="button" class="mode-btn active" id="simModeBase" data-sim-mode="base">平常常駐</button>
+              <button type="button" class="mode-btn" id="simModeMax" data-sim-mode="max">覺醒／疊滿最大值</button>
+            </div>
+          </div>
+          <div class="stat-pills-grid" id="simStatGrid"></div>
+          <div class="special-effects-box" id="simSpecialList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔮 S1 核心符文屬性圖鑑（多屬性篩選＆一鍵裝備）</h2>
+        <input type="text" id="runeSearchInput" class="search-box" placeholder="🔍 搜尋符文名稱或效果（例如：冷卻、暴擊、追擊、不死、覺醒、挑釁）..." aria-label="搜尋符文名稱或效果" />
+
+        <div class="filter-tabs" id="runeSlotTabs" style="margin-bottom:8px;">
+          <button type="button" class="tab-btn active" data-rslot="weapon">🗡️ 武器</button>
+          <button type="button" class="tab-btn" data-rslot="emblem">🏅 徽章</button>
+          <button type="button" class="tab-btn" data-rslot="armor">🛡️ 防具</button>
+          <button type="button" class="tab-btn" data-rslot="accessory">💍 飾品（依所選職業）</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;font-size:0.82rem;color:var(--text-sub);">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="hideDefectChk" style="width:16px;height:16px;accent-color:var(--accent-cyan);" />
+            隱藏「有缺陷」符文
+          </label>
+          <button type="button" class="reset-btn" id="clearRuneFilterBtn" style="min-height:30px;padding:4px 10px;">清除屬性篩選</button>
+          <span id="runeMatchCount" style="color:var(--accent-cyan);font-weight:700;"></span>
+        </div>
+
+        <div id="runeAttrFilters"></div>
+        <div class="rune-lib-grid" id="runeLibGrid"></div>
+        <div class="empty-state" id="runeEmptyState" style="margin-top:12px;margin-bottom:0;">沒有同時符合所選條件的符文，請減少篩選標籤或切換部位。</div>
+      </div>
+    </section>
+
     <div class="footer">
-      v3.0 全 20 職業點擊深度解析版｜資料整合自《瑪奇 Mobile》台服公告、巴哈姆特哈啦板、愛爾琳網、韓服 Namuwiki / Arca.live 與 C.K.魁桑符文解析（2026 年 12 月基準）
+      v4.0 全 20 職深度流派 × 符文屬性圖鑑與配裝器｜
+      <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
+      資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
   </div>
 
@@ -1507,11 +1899,12 @@
   </div>
 
   <script src="./classes-data.js"></script>
+  <script src="./runes-data.js"></script>
   <script>
     // 1. Main Section Tabs with URL Hash Support
     const navBtns = document.querySelectorAll('.nav-btn');
     const panels = document.querySelectorAll('.section-panel');
-    const validSections = ['newbie', 'daily', 'growth', 'life', 'classes'];
+    const validSections = ['newbie', 'daily', 'growth', 'life', 'classes', 'runes'];
 
     function switchSection(sectionId, updateHash = true, doScroll = true) {
       if (!validSections.includes(sectionId)) sectionId = 'newbie';
@@ -1598,10 +1991,93 @@
 
     loadChecklist();
 
-    // 3. Dynamic 20 Classes Grid + Deep-Dive Modal + Full-Text Search
+    // Shared helpers & Rune Lookup
     const classList = Array.isArray(window.MABI_CLASSES) ? window.MABI_CLASSES : [];
+    const runeList = Array.isArray(window.MABI_RUNES) ? window.MABI_RUNES : [];
+    const buildMap = window.MABI_BUILDS || {};
+    const statLabels = window.MABI_STAT_LABELS || {};
+    const runeFilterGroups = window.MABI_RUNE_FILTER_GROUPS || [];
+    const runeById = {};
+    runeList.forEach(r => { runeById[r.id] = r; });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getClassAccessoryRunes(cls) {
+      if (!cls) return [];
+      const seen = new Set();
+      const out = [];
+      const addAcc = (rawName, isCore) => {
+        const name = String(rawName || '').trim();
+        if (!name || seen.has(name)) return;
+        seen.add(name);
+        out.push({
+          id: 'acc_' + cls.id + '_' + out.length,
+          name: name,
+          slot: 'accessory',
+          rarity: '傳說',
+          stars: '★8',
+          season: 'S1',
+          hasDefect: false,
+          isCore: isCore,
+          tags: ['增傷'],
+          effect: cls.name + ' 專屬技能改造飾品符文（' + (isCore ? 'S1 推薦核心' : '替換／變體流派') + '）。超越刻印：每階段最終傷害 +1.5%。',
+          baseStats: {},
+          maxStats: {},
+          special: name + '（改造 ' + cls.name + ' 專屬技能機制；超越每階段最終傷 +1.5%）'
+        });
+      };
+      const clsBuilds = buildMap[cls.id] || [];
+      clsBuilds.forEach(b => (b.accessories || []).forEach(n => addAcc(n, true)));
+      (cls.runes && cls.runes.accessory || []).forEach(n => addAcc(n, true));
+      (cls.runes && cls.runes.accessoryAlt || []).forEach(n => addAcc(n, false));
+      return out;
+    }
+
+    function computeLoadoutStats(equippedRuneObjs, mode) {
+      const totals = {};
+      const specials = [];
+      equippedRuneObjs.forEach(r => {
+        if (!r) return;
+        const src = mode === 'max' ? (r.maxStats || r.baseStats || {}) : (r.baseStats || {});
+        Object.keys(src).forEach(k => {
+          totals[k] = (totals[k] || 0) + Number(src[k] || 0);
+        });
+        if (r.special) {
+          specials.push({ name: r.name, text: r.special });
+        }
+      });
+      return { totals, specials };
+    }
+
+    function renderStatSummaryHtml(totals, specials) {
+      const keys = Object.keys(totals).filter(k => totals[k] !== 0);
+      const pillsHtml = keys.length
+        ? keys.map(k => {
+            const v = totals[k];
+            const sign = v > 0 ? '+' : '';
+            const cls = v < 0 ? 'stat-pill neg' : 'stat-pill';
+            return '<span class="' + cls + '">' + escapeHtml(statLabels[k] || k) + ' ' + sign + v + '%</span>';
+          }).join('')
+        : '<span style="font-size:0.82rem;color:var(--text-muted);">尚未裝備帶百分比數值的符文（或請點選上方符文裝入槽位）。</span>';
+
+      const specHtml = specials.length
+        ? '<strong>未計入百分比的關鍵機能效果：</strong><ul class="clean-list" style="margin-top:5px;">' +
+            specials.map(s => '<li><strong style="color:#fff;">' + escapeHtml(s.name) + '</strong>：' + escapeHtml(s.text) + '</li>').join('') +
+          '</ul>'
+        : '<span style="color:var(--text-muted);">暫無額外機能效果。</span>';
+
+      return { pillsHtml, specHtml };
+    }
+
+    // 3. Dynamic 20 Classes Grid + Deep-Dive Modal + 10-Slot Build Preview
     const classGrid = document.getElementById('classGrid');
-    const tabs = document.querySelectorAll('.tab-btn');
+    const tabs = document.querySelectorAll('#filterTabs .tab-btn');
     const searchInput = document.getElementById('searchInput');
     const emptyState = document.getElementById('emptyState');
 
@@ -1616,17 +2092,12 @@
 
     let currentFam = 'all';
     let currentClassIdx = -1;
+    let modalBuildIdx = 0;
+    let modalStatMode = 'base';
     let cardElements = [];
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     function buildSearchBlob(cls) {
+      const clsBuilds = buildMap[cls.id] || [];
       return [
         cls.num, cls.name, cls.enName, cls.krName, cls.famLabel, cls.weapon,
         cls.mainStat, cls.subStat, cls.subOptions, cls.summary, cls.noteMini,
@@ -1635,6 +2106,13 @@
         ...(cls.mechanics || []),
         ...(cls.tips || []),
         ...(cls.skills || []).map(s => s.name + ' ' + s.kr + ' ' + s.desc),
+        ...clsBuilds.map(b => [
+          b.title, b.styleTag, b.statPriority, b.upgradeNote, b.bossTip,
+          ...(b.accessories || []),
+          runeById[b.weaponId] ? runeById[b.weaponId].name : '',
+          runeById[b.emblemId] ? runeById[b.emblemId].name : '',
+          ...(b.armorIds || []).map(id => runeById[id] ? runeById[id].name : '')
+        ].join(' ')),
         ...(cls.runes ? [
           ...(cls.runes.accessory || []),
           ...(cls.runes.accessoryAlt || []),
@@ -1659,6 +2137,8 @@
         const accHtml = (cls.runes.accessory || []).map(r => '<span class="rune-pill">' + escapeHtml(r) + '</span>').join('');
         const altHtml = (cls.runes.accessoryAlt || []).slice(0, 1).map(r => '<span class="rune-pill alt">替換：' + escapeHtml(r) + '</span>').join('');
         const newBadge = cls.isNew ? ' <span class="new-pill">NEW</span>' : '';
+        const builds = buildMap[cls.id] || [];
+        const buildTag = builds.length ? builds[0].title : '';
 
         card.innerHTML =
           '<div>' +
@@ -1668,7 +2148,7 @@
             '</div>' +
             '<div class="role-tags">' + roleHtml + '</div>' +
             '<div class="info-row">' +
-              '<span class="info-label">S1 核心飾品符文</span>' +
+              '<span class="info-label">推薦流派：' + escapeHtml(buildTag) + '</span>' +
               '<div class="rune-pills">' + accHtml + altHtml + '</div>' +
             '</div>' +
           '</div>' +
@@ -1676,7 +2156,7 @@
             '<div class="note-mini"><strong>養成重點：</strong>' + escapeHtml(cls.noteMini) + '</div>' +
             '<div class="card-cta">' +
               '<span class="card-cta-stat">主屬：' + escapeHtml(cls.mainStat) + '</span>' +
-              '<span>🔍 點擊看深度解析 →</span>' +
+              '<span>🔍 點擊看流派與解析 →</span>' +
             '</div>' +
           '</div>';
 
@@ -1692,9 +2172,111 @@
       });
     }
 
+    function renderModalBuildBlock(cls) {
+      const builds = buildMap[cls.id] || [];
+      if (!builds.length) return '';
+      const b = builds[modalBuildIdx] || builds[0];
+      const wRune = runeById[b.weaponId];
+      const eRune = runeById[b.emblemId];
+      const aRunes = (b.armorIds || []).map(id => runeById[id]).filter(Boolean);
+      const clsAccPool = getClassAccessoryRunes(cls);
+      const accObjs = (b.accessories || []).map(name => clsAccPool.find(x => x.name === name) || { name: name, special: name + '（專屬飾品改造）' });
+
+      const allEquipped = [wRune, eRune, ...aRunes, ...accObjs].filter(Boolean);
+      const { totals, specials } = computeLoadoutStats(allEquipped, modalStatMode);
+      const { pillsHtml, specHtml } = renderStatSummaryHtml(totals, specials);
+
+      const switcherHtml = builds.length > 1
+        ? '<div class="build-tabs-row">' +
+            builds.map((item, bi) =>
+              '<button type="button" class="build-tab-btn' + (bi === modalBuildIdx ? ' active' : '') + '" data-mbuild="' + bi + '">流派 ' + (bi + 1) + '：' + escapeHtml(item.title) + '</button>'
+            ).join('') +
+          '</div>'
+        : '';
+
+      const renderRuneMini = r => {
+        if (!r) return '';
+        const rarCls = r.rarity === '神話' ? 'rar-mythic' : (r.rarity === '傳說' ? 'rar-legend' : 'rar-epic');
+        return '<div style="margin-bottom:5px;font-size:0.82rem;">' +
+          '<span class="rar-tag ' + rarCls + '" style="margin-right:5px;">' + escapeHtml(r.rarity + ' ' + r.stars) + '</span>' +
+          '<strong style="color:#fff;">' + escapeHtml(r.name) + '</strong>' +
+          '<div style="color:var(--text-muted);font-size:0.77rem;margin-top:1px;">' + escapeHtml(r.effect) + '</div>' +
+        '</div>';
+      };
+
+      const accPills = (b.accessories || []).map(n => '<span class="rune-pill">' + escapeHtml(n) + '</span>').join('');
+
+      return '<div class="modal-section" id="modalBuildSection">' +
+        '<h3>🎯 S1 推薦流派＆ 10 槽畢業配裝</h3>' +
+        switcherHtml +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+          '<div><strong style="color:#fff;font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
+          '<button type="button" class="sim-btn primary" id="modalLoadToSim" style="min-height:34px;padding:5px 11px;font-size:0.79rem;">🧪 帶入配裝器自由微調 →</button>' +
+        '</div>' +
+        '<div class="rune-slot-grid">' +
+          '<div class="rune-slot-box"><strong class="slot-hd">🗡️ 武器 (1 槽)</strong>' + renderRuneMini(wRune) + '</div>' +
+          '<div class="rune-slot-box"><strong class="slot-hd">🏅 徽章刻印 (1 槽)</strong>' + renderRuneMini(eRune) + '</div>' +
+          '<div class="rune-slot-box"><strong class="slot-hd">💍 飾品・改造技能 (3 槽)</strong><div class="rune-pills" style="margin-bottom:5px;">' + accPills + '</div><span style="font-size:0.76rem;color:var(--text-muted);">超越刻印：每階段最終傷害 +1.5%</span></div>' +
+          '<div class="rune-slot-box"><strong class="slot-hd">🛡️ 防具 (5 槽)</strong>' + aRunes.map(r => '<span class="rune-pill alt" style="margin:0 4px 4px 0;display:inline-block;">' + escapeHtml(r.name) + '</span>').join('') +
+            '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">點上方「帶入配裝器」可逐顆檢視每件防具詳細屬性與替換比較！</div></div>' +
+        '</div>' +
+        '<div class="stat-summary-box">' +
+          '<div class="stat-summary-head">' +
+            '<span class="stat-summary-title">✦ 此推薦流派整套能力值合計</span>' +
+            '<div class="mode-toggle">' +
+              '<button type="button" class="mode-btn' + (modalStatMode === 'base' ? ' active' : '') + '" data-mmode="base">平常常駐</button>' +
+              '<button type="button" class="mode-btn' + (modalStatMode === 'max' ? ' active' : '') + '" data-mmode="max">覺醒／最大值</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="stat-pills-grid">' + pillsHtml + '</div>' +
+          '<div class="special-effects-box">' + specHtml + '</div>' +
+        '</div>' +
+        '<div class="callout" style="margin-top:10px;">' +
+          '<strong>屬性優先：</strong>' + escapeHtml(b.statPriority) + '<br>' +
+          '<strong>裝備升級建議：</strong>' + escapeHtml(b.upgradeNote) + '<br>' +
+          '<strong>打王實戰提醒：</strong>' + escapeHtml(b.bossTip) +
+        '</div>' +
+      '</div>';
+    }
+
+    function bindModalBuildEvents(cls) {
+      modalBodyEl.querySelectorAll('[data-mbuild]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalBuildIdx = Number(btn.getAttribute('data-mbuild')) || 0;
+          refreshModalBuildSection(cls);
+        });
+      });
+      modalBodyEl.querySelectorAll('[data-mmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalStatMode = btn.getAttribute('data-mmode') === 'max' ? 'max' : 'base';
+          refreshModalBuildSection(cls);
+        });
+      });
+      const loadBtn = document.getElementById('modalLoadToSim');
+      if (loadBtn) {
+        loadBtn.addEventListener('click', () => {
+          closeClassModal(false);
+          switchSection('runes', true, true);
+          selectSimClass(cls.id, false);
+          applyBuildPresetToSim(cls.id, modalBuildIdx);
+        });
+      }
+    }
+
+    function refreshModalBuildSection(cls) {
+      const sec = document.getElementById('modalBuildSection');
+      if (!sec) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = renderModalBuildBlock(cls);
+      sec.replaceWith(tmp.firstElementChild);
+      bindModalBuildEvents(cls);
+    }
+
     function openClassModal(idx, updateHash = true) {
       if (idx < 0 || idx >= classList.length) return;
       currentClassIdx = idx;
+      modalBuildIdx = 0;
+      modalStatMode = 'base';
       const cls = classList[idx];
 
       modalTitleEl.innerHTML = cls.num + '. ' + escapeHtml(cls.name) + ' (' + escapeHtml(cls.enName) + ' / ' + escapeHtml(cls.krName) + ')' + (cls.isNew ? ' <span class="new-pill">NEW</span>' : '');
@@ -1710,13 +2292,11 @@
           '<td>' + escapeHtml(s.desc) + '</td>' +
         '</tr>'
       ).join('');
-
-      const accPills = (cls.runes.accessory || []).map(r => '<span class="rune-pill">' + escapeHtml(r) + '</span>').join('');
-      const altPills = (cls.runes.accessoryAlt || []).map(r => '<span class="rune-pill alt">' + escapeHtml(r) + '</span>').join('');
       const tipsHtml = (cls.tips || []).map(t => '<li>' + escapeHtml(t) + '</li>').join('');
 
       modalBodyEl.innerHTML =
         '<div class="modal-summary">' + escapeHtml(cls.summary) + '</div>' +
+        renderModalBuildBlock(cls) +
 
         '<div class="modal-section">' +
           '<h3>📋 基本檔案、屬性與新手評價</h3>' +
@@ -1741,25 +2321,13 @@
           '</table>' +
         '</div>' +
 
-        '<div class="modal-section">' +
-          '<h3>🔮 S1 四部位畢業符文配裝</h3>' +
-          '<div class="rune-slot-grid">' +
-            '<div class="rune-slot-box">' +
-              '<strong class="slot-hd">💍 飾品符文（核心畢業）</strong>' +
-              '<div class="rune-pills" style="margin-bottom:6px;">' + accPills + '</div>' +
-              (altPills ? '<span style="font-size:0.76rem;color:var(--text-muted);display:block;margin-bottom:3px;">替換／變體流派：</span><div class="rune-pills">' + altPills + '</div>' : '') +
-            '</div>' +
-            '<div class="rune-slot-box"><strong class="slot-hd">🗡️ 武器符文推薦</strong>' + escapeHtml(cls.runes.weapon) + '</div>' +
-            '<div class="rune-slot-box"><strong class="slot-hd">🛡️ 防具符文推薦</strong>' + escapeHtml(cls.runes.armor) + '</div>' +
-            '<div class="rune-slot-box"><strong class="slot-hd">🏅 徽章符文推薦</strong>' + escapeHtml(cls.runes.emblem) + '</div>' +
-          '</div>' +
-        '</div>' +
-
         '<div class="modal-section" style="margin-bottom:4px;">' +
           '<h3>💡 實戰操作心法＆雙人組隊建議</h3>' +
           '<ul class="clean-list">' + tipsHtml + '</ul>' +
           '<div class="duo-box"><strong>🤝 跟朋友雙人組隊建議：</strong>' + escapeHtml(cls.duoTips) + '</div>' +
         '</div>';
+
+      bindModalBuildEvents(cls);
 
       const prevCls = classList[(idx - 1 + classList.length) % classList.length];
       const nextCls = classList[(idx + 1) % classList.length];
@@ -1856,6 +2424,316 @@
 
     searchInput.addEventListener('input', filterCards);
 
+    // 4. S1 Rune Library & 10-Slot Build Simulator
+    const SIM_STORAGE_KEY = 'mabi_s1_rune_sim_v4';
+    const simClassSelect = document.getElementById('simClassSelect');
+    const simPresetBtns = document.getElementById('simPresetBtns');
+    const simClearBtn = document.getElementById('simClearBtn');
+    const simSlotsEl = document.getElementById('simSlots');
+    const simStatGrid = document.getElementById('simStatGrid');
+    const simSpecialList = document.getElementById('simSpecialList');
+    const simModeBtns = document.querySelectorAll('[data-sim-mode]');
+    const runeSearchInput = document.getElementById('runeSearchInput');
+    const runeSlotTabs = document.querySelectorAll('#runeSlotTabs .tab-btn');
+    const hideDefectChk = document.getElementById('hideDefectChk');
+    const clearRuneFilterBtn = document.getElementById('clearRuneFilterBtn');
+    const runeAttrFilters = document.getElementById('runeAttrFilters');
+    const runeLibGrid = document.getElementById('runeLibGrid');
+    const runeEmptyState = document.getElementById('runeEmptyState');
+    const runeMatchCount = document.getElementById('runeMatchCount');
+
+    let simClassId = classList.length ? classList[0].id : 'warrior';
+    let simStatMode = 'base';
+    let currentRuneSlot = 'weapon';
+    let selectedAttrTags = new Set();
+    let simLoadoutsByClass = {};
+
+    function loadSimStorage() {
+      try {
+        const raw = localStorage.getItem(SIM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') simLoadoutsByClass = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveSimStorage() {
+      try {
+        localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(simLoadoutsByClass));
+      } catch (e) {}
+    }
+
+    function getCurrentLoadout() {
+      if (!simLoadoutsByClass[simClassId]) {
+        simLoadoutsByClass[simClassId] = { weapon: null, emblem: null, accessory: [], armor: [] };
+      }
+      return simLoadoutsByClass[simClassId];
+    }
+
+    function getCurrentSimClassObj() {
+      return classList.find(c => c.id === simClassId) || classList[0];
+    }
+
+    function applyBuildPresetToSim(classId, buildIndex) {
+      const builds = buildMap[classId] || [];
+      const b = builds[buildIndex] || builds[0];
+      if (!b) return;
+      const cls = classList.find(c => c.id === classId);
+      const accPool = getClassAccessoryRunes(cls);
+      const accIds = (b.accessories || []).slice(0, 3).map(name => {
+        const found = accPool.find(a => a.name === name);
+        return found ? found.id : null;
+      }).filter(Boolean);
+
+      simLoadoutsByClass[classId] = {
+        weapon: b.weaponId || null,
+        emblem: b.emblemId || null,
+        accessory: accIds,
+        armor: (b.armorIds || []).slice(0, 5)
+      };
+      saveSimStorage();
+      renderSimulator();
+      renderRuneLibrary();
+    }
+
+    function selectSimClass(classId, autoApplyIfEmpty = true) {
+      simClassId = classId;
+      simClassSelect.value = classId;
+      if (autoApplyIfEmpty && !simLoadoutsByClass[classId]) {
+        applyBuildPresetToSim(classId, 0);
+      } else {
+        renderSimulator();
+        renderRuneLibrary();
+      }
+    }
+
+    function initSimUI() {
+      loadSimStorage();
+      simClassSelect.innerHTML = classList.map(c =>
+        '<option value="' + escapeHtml(c.id) + '">' + c.num + '. ' + escapeHtml(c.name) + '（' + escapeHtml(c.famLabel) + '）</option>'
+      ).join('');
+      simClassSelect.value = simClassId;
+
+      runeAttrFilters.innerHTML = runeFilterGroups.map(g =>
+        '<div class="filter-group-row">' +
+          '<span class="filter-group-lbl">' + escapeHtml(g.group) + '</span>' +
+          g.tags.map(t => '<button type="button" class="attr-chip" data-rtag="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>').join('') +
+        '</div>'
+      ).join('');
+
+      runeAttrFilters.querySelectorAll('.attr-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tag = btn.getAttribute('data-rtag');
+          if (selectedAttrTags.has(tag)) {
+            selectedAttrTags.delete(tag);
+            btn.classList.remove('active');
+          } else {
+            selectedAttrTags.add(tag);
+            btn.classList.add('active');
+          }
+          renderRuneLibrary();
+        });
+      });
+
+      if (!simLoadoutsByClass[simClassId]) {
+        applyBuildPresetToSim(simClassId, 0);
+      } else {
+        renderSimulator();
+        renderRuneLibrary();
+      }
+    }
+
+    function setRuneSlotFilter(slot) {
+      currentRuneSlot = slot;
+      runeSlotTabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-rslot') === slot));
+      renderRuneLibrary();
+    }
+
+    function toggleEquipRune(runeObj) {
+      const ld = getCurrentLoadout();
+      if (runeObj.slot === 'weapon') {
+        ld.weapon = (ld.weapon === runeObj.id) ? null : runeObj.id;
+      } else if (runeObj.slot === 'emblem') {
+        ld.emblem = (ld.emblem === runeObj.id) ? null : runeObj.id;
+      } else if (runeObj.slot === 'accessory') {
+        const i = ld.accessory.indexOf(runeObj.id);
+        if (i >= 0) ld.accessory.splice(i, 1);
+        else if (ld.accessory.length < 3) ld.accessory.push(runeObj.id);
+        else { ld.accessory.shift(); ld.accessory.push(runeObj.id); }
+      } else if (runeObj.slot === 'armor') {
+        const i = ld.armor.indexOf(runeObj.id);
+        if (i >= 0) ld.armor.splice(i, 1);
+        else if (ld.armor.length < 5) ld.armor.push(runeObj.id);
+        else { ld.armor.shift(); ld.armor.push(runeObj.id); }
+      }
+      saveSimStorage();
+      renderSimulator();
+      renderRuneLibrary();
+    }
+
+    function renderSimulator() {
+      const cls = getCurrentSimClassObj();
+      const ld = getCurrentLoadout();
+      const accPool = getClassAccessoryRunes(cls);
+      const accById = {};
+      accPool.forEach(a => { accById[a.id] = a; });
+
+      // Preset buttons
+      const builds = buildMap[simClassId] || [];
+      simPresetBtns.innerHTML = builds.map((b, bi) =>
+        '<button type="button" class="sim-btn primary" data-apply-preset="' + bi + '">⚡ 套用：' + escapeHtml(b.title) + '</button>'
+      ).join('');
+      simPresetBtns.querySelectorAll('[data-apply-preset]').forEach(btn => {
+        btn.addEventListener('click', () => applyBuildPresetToSim(simClassId, Number(btn.getAttribute('data-apply-preset')) || 0));
+      });
+
+      // Slot groups
+      const slotDefs = [
+        { key: 'weapon', label: '🗡️ 武器', max: 1, ids: ld.weapon ? [ld.weapon] : [] },
+        { key: 'emblem', label: '🏅 徽章', max: 1, ids: ld.emblem ? [ld.emblem] : [] },
+        { key: 'accessory', label: '💍 飾品', max: 3, ids: ld.accessory || [] },
+        { key: 'armor', label: '🛡️ 防具', max: 5, ids: ld.armor || [] }
+      ];
+
+      const equippedObjs = [];
+      simSlotsEl.innerHTML = slotDefs.map(def => {
+        const filledChips = def.ids.map(id => {
+          const r = def.key === 'accessory' ? accById[id] : runeById[id];
+          if (!r) return '';
+          equippedObjs.push(r);
+          const mythicCls = r.rarity === '神話' ? ' mythic' : '';
+          return '<button type="button" class="slot-chip' + mythicCls + '" data-unequip-slot="' + def.key + '" data-unequip-id="' + escapeHtml(r.id) + '" title="點擊卸下">' +
+            escapeHtml(r.name) + ' <span style="opacity:0.75;">✕</span></button>';
+        }).join('');
+
+        let emptyChips = '';
+        for (let k = def.ids.length; k < def.max; k++) {
+          emptyChips += '<button type="button" class="slot-chip empty" data-pick-slot="' + def.key + '">＋ 選' + def.label.slice(2) + '</button>';
+        }
+
+        return '<div class="slot-group-box">' +
+          '<div class="slot-group-head"><span>' + def.label + '</span><span>' + def.ids.length + ' / ' + def.max + '</span></div>' +
+          '<div class="slot-chip-list">' + filledChips + emptyChips + '</div>' +
+        '</div>';
+      }).join('');
+
+      simSlotsEl.querySelectorAll('[data-pick-slot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setRuneSlotFilter(btn.getAttribute('data-pick-slot'));
+          runeSearchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      simSlotsEl.querySelectorAll('[data-unequip-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slot = btn.getAttribute('data-unequip-slot');
+          const id = btn.getAttribute('data-unequip-id');
+          if (slot === 'weapon') ld.weapon = null;
+          else if (slot === 'emblem') ld.emblem = null;
+          else if (slot === 'accessory') ld.accessory = ld.accessory.filter(x => x !== id);
+          else if (slot === 'armor') ld.armor = ld.armor.filter(x => x !== id);
+          saveSimStorage();
+          renderSimulator();
+          renderRuneLibrary();
+        });
+      });
+
+      const { totals, specials } = computeLoadoutStats(equippedObjs, simStatMode);
+      const { pillsHtml, specHtml } = renderStatSummaryHtml(totals, specials);
+      simStatGrid.innerHTML = pillsHtml;
+      simSpecialList.innerHTML = specHtml;
+    }
+
+    function renderRuneLibrary() {
+      const cls = getCurrentSimClassObj();
+      const ld = getCurrentLoadout();
+      const kw = runeSearchInput.value.trim().toLowerCase();
+      const hideDefect = hideDefectChk.checked;
+
+      const pool = currentRuneSlot === 'accessory'
+        ? getClassAccessoryRunes(cls)
+        : runeList.filter(r => r.slot === currentRuneSlot);
+
+      const filtered = pool.filter(r => {
+        if (hideDefect && r.hasDefect) return false;
+        if (kw) {
+          const blob = (r.name + ' ' + r.effect + ' ' + (r.special || '') + ' ' + (r.tags || []).join(' ')).toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        if (selectedAttrTags.size > 0) {
+          for (const t of selectedAttrTags) {
+            if (!(r.tags || []).includes(t)) return false;
+          }
+        }
+        return true;
+      });
+
+      runeMatchCount.textContent = '顯示 ' + filtered.length + ' / ' + pool.length + ' 顆符文';
+      runeEmptyState.classList.toggle('visible', filtered.length === 0);
+
+      runeLibGrid.innerHTML = '';
+      filtered.forEach(r => {
+        const isEquipped =
+          (r.slot === 'weapon' && ld.weapon === r.id) ||
+          (r.slot === 'emblem' && ld.emblem === r.id) ||
+          (r.slot === 'accessory' && (ld.accessory || []).includes(r.id)) ||
+          (r.slot === 'armor' && (ld.armor || []).includes(r.id));
+
+        const card = document.createElement('div');
+        card.className = 'rune-card' + (isEquipped ? ' equipped' : '');
+        const rarCls = r.rarity === '神話' ? 'rar-mythic' : (r.rarity === '傳說' ? 'rar-legend' : 'rar-epic');
+        const defectBadge = r.hasDefect ? ' <span class="rar-tag rar-defect">有缺陷</span>' : '';
+        const tagHtml = (r.tags || []).map(t => '<span class="r-tag">' + escapeHtml(t) + '</span>').join('');
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="rune-card-head">' +
+              '<span class="rune-card-name">' + escapeHtml(r.name) + '</span>' +
+              '<div><span class="rar-tag ' + rarCls + '">' + escapeHtml(r.rarity + ' ' + r.stars) + '</span>' + defectBadge + '</div>' +
+            '</div>' +
+            '<div class="rune-effect-txt">' + escapeHtml(r.effect) + '</div>' +
+          '</div>' +
+          '<div class="rune-card-foot">' +
+            '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + tagHtml + '</div>' +
+            '<button type="button" class="equip-btn' + (isEquipped ? ' active' : '') + '">' + (isEquipped ? '✓ 已裝備' : '＋ 裝上') + '</button>' +
+          '</div>';
+
+        card.querySelector('.equip-btn').addEventListener('click', () => toggleEquipRune(r));
+        runeLibGrid.appendChild(card);
+      });
+    }
+
+    simClassSelect.addEventListener('change', () => selectSimClass(simClassSelect.value, true));
+    simClearBtn.addEventListener('click', () => {
+      simLoadoutsByClass[simClassId] = { weapon: null, emblem: null, accessory: [], armor: [] };
+      saveSimStorage();
+      renderSimulator();
+      renderRuneLibrary();
+    });
+
+    simModeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        simStatMode = btn.getAttribute('data-sim-mode') === 'max' ? 'max' : 'base';
+        simModeBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderSimulator();
+      });
+    });
+
+    runeSlotTabs.forEach(btn => {
+      btn.addEventListener('click', () => setRuneSlotFilter(btn.getAttribute('data-rslot')));
+    });
+
+    runeSearchInput.addEventListener('input', renderRuneLibrary);
+    hideDefectChk.addEventListener('change', renderRuneLibrary);
+    clearRuneFilterBtn.addEventListener('click', () => {
+      runeSearchInput.value = '';
+      hideDefectChk.checked = false;
+      selectedAttrTags.clear();
+      runeAttrFilters.querySelectorAll('.attr-chip').forEach(b => b.classList.remove('active'));
+      renderRuneLibrary();
+    });
+
     function initFromHash() {
       const rawHash = window.location.hash.replace('#', '');
       if (rawHash.startsWith('class=')) {
@@ -1872,6 +2750,7 @@
     }
 
     renderClassCards();
+    initSimUI();
     window.addEventListener('hashchange', initFromHash);
     initFromHash();
   </script>
