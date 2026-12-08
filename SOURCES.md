@@ -27,6 +27,7 @@
   - https://mine-9woo.com/tools/mabimo/
 - **星月酒館（game-db.tw）— S1 符文數值與品質資料庫**：https://game-db.tw/
 - **巴哈姆特《瑪奇 Mobile》哈啦板**：社群攻略、新手避坑與配裝討論
+  - 【攻略】八星符文解析！取得方式、合成、符文之語與符文記憶一次搞懂（作者 bright）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=3745
 - **ErinnData（韓服 S2 職業別符文配置速查表參考）**：https://erinndata.pages.dev/cheatsheet/
 
 ---
