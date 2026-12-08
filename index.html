@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《瑪奇 Mobile》S1 完整攻略站｜新手入門指南 × 全6大系19職業符文總覽</title>
+  <title>《瑪奇 Mobile》S1 完整攻略站｜新手入門指南 × 全6大系20職業（含暗黑術士）</title>
   <style>
     :root {
       --bg-body: #0b1120;
@@ -69,6 +69,28 @@
     .badge-count { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
     .badge-src { background: rgba(52, 211, 153, 0.2); color: var(--accent-emerald); border: 1px solid var(--accent-emerald); }
     .badge-ver { background: rgba(192, 132, 252, 0.2); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+    .badge-new { background: rgba(251, 113, 133, 0.22); color: var(--accent-rose); border: 1px solid var(--accent-rose); }
+
+    .spotlight-card {
+      background: linear-gradient(145deg, #161830 0%, #1e1635 55%, #151e32 100%);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .new-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #e11d48, #9333ea);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
 
     h1 { font-size: 1.46rem; color: #fff; margin-bottom: 6px; line-height: 1.32; }
     .hero p { font-size: 0.9rem; color: var(--text-sub); }
@@ -598,11 +620,12 @@
       <div class="badge-row">
         <span class="badge badge-s1">S1 第一賽季</span>
         <span class="badge badge-src">新手 7 天完整上手</span>
-        <span class="badge badge-count">全 6 大系 19 職業＆符文</span>
-        <span class="badge badge-ver">v2.0 完整攻略版</span>
+        <span class="badge badge-count">全 6 大系 20 職業＆符文</span>
+        <span class="badge badge-new">NEW 收錄暗黑術士（韓服＋台服資料）</span>
+        <span class="badge badge-ver">v2.1</span>
       </div>
-      <h1>《瑪奇 Mobile》新手全系統指南 × S1 全職業攻略</h1>
-      <p>專為剛入坑玩家與雙人開荒好友設計：從轉職、貨幣、每日必做、屬性強化、生活掛機、深淵機制到全 19 職畢業符文一站查完。</p>
+      <h1>《瑪奇 Mobile》新手全系統指南 × S1 全 20 職業攻略</h1>
+      <p>專為剛入坑玩家與雙人開荒好友設計：從轉職、貨幣、每日必做、屬性強化、生活掛機、深淵機制到全 20 職（含新職業暗黑術士）一站查完。</p>
     </div>
 
     <!-- Main Navigation -->
@@ -611,7 +634,7 @@
       <button type="button" class="nav-btn" data-section="daily">📅 每日必做＆貨幣</button>
       <button type="button" class="nav-btn" data-section="growth">⚡ 屬性＆裝備強化</button>
       <button type="button" class="nav-btn" data-section="life">🌿 生活＆副本組隊</button>
-      <button type="button" class="nav-btn" data-section="classes">⚔️ 全19職與符文</button>
+      <button type="button" class="nav-btn" data-section="classes">⚔️ 全20職＆暗黑術士</button>
     </nav>
 
     <!-- ===================================================== -->
@@ -736,7 +759,7 @@
         </div>
         <div class="jump-bar">
           <button type="button" class="jump-btn" data-jump="daily">👉 下一步：看每日必做＆貨幣用法</button>
-          <button type="button" class="jump-btn" data-jump="classes">👉 直接查 19 職業＆符文配置</button>
+          <button type="button" class="jump-btn" data-jump="classes">👉 查看全 20 職業＆暗黑術士專區</button>
         </div>
       </div>
     </section>
@@ -1134,15 +1157,107 @@
         </table>
       </div>
 
+      <!-- Dark Wizard Spotlight -->
+      <div class="spotlight-card" id="darkWizardGuide">
+        <h2>🌑 新職業深度解析：暗黑術士 (암흑술사 / Dark Wizard) <span class="new-pill">NEW</span></h2>
+        <p class="lead">整合韓服（Namuwiki / Arca.live）與台服社群最新資料：名字聽起來像黑魔法師，但官方歸類在<strong>治癒師系</strong>（見習治癒師轉職，拿<strong>儀式用刀</strong>），實際定位是<strong>高風險高回報的「壓血／附身爆發型暗系法傷輸出」</strong>，不是純補師！</p>
+
+        <div class="info-grid" style="margin-bottom: 14px;">
+          <div class="mini-card border-purple">
+            <h3>📋 基本檔案與屬性</h3>
+            <ul class="clean-list">
+              <li><strong>所屬系別：</strong>治癒師系（第 4 轉職）</li>
+              <li><strong>專屬武器：</strong>儀式用刀（의식용 단검）</li>
+              <li><strong>主／副屬性：</strong>主 <strong class="hl-cyan">智力 (INT)</strong> ／ 副 <strong class="hl-gold">幸運 (LUK)</strong></li>
+              <li><strong>核心次屬：</strong>攻速、追擊（추가타）、暴擊、連擊強化</li>
+            </ul>
+          </div>
+          <div class="mini-card border-rose">
+            <h3>🩸 核心機制：侵蝕 → 附身</h3>
+            <ul class="clean-list">
+              <li>施放技能會累積<strong>「侵蝕（잠식）」</strong>能量，滿值或觸發儀式後進入<strong>「附身（빙의）」</strong>狀態，大幅拉高法傷與吸血量。</li>
+              <li>部分強化技與附身循環會<strong>消耗自身 HP</strong>，屬於高風險高回報輸出，需要走位或隊友補師維持血線。</li>
+            </ul>
+          </div>
+          <div class="mini-card border-gold">
+            <h3>✨ 新手能不能直接玩？</h3>
+            <ul class="clean-list">
+              <li>非常帥且後期傷害上限高，但因<strong>扣血機制＋較吃符文與追擊屬性</strong>，新手剛玩不到一週若單刷較容易暴斃。</li>
+              <li>建議前期先拿治癒師／修道士或跟朋友補師雙排，等熟練機制或 65 等後隨時換上儀式用刀轉玩！</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 8px; color: var(--accent-cyan);">📜 技能 1～5 與大招白話對照表（附韓文原名）</h3>
+        <table style="margin-bottom: 14px;">
+          <thead>
+            <tr>
+              <th style="width: 28%;">技能名稱（韓文）</th>
+              <th style="width: 72%;">核心效果與實戰定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-emerald">技 1｜生命力吸收</strong><br><span style="font-size:0.76rem;color:var(--text-muted);">생명력 흡수</span></td>
+              <td>伸出暗影持續傷害並<strong>吸取敵人生命回血</strong>（附身狀態回血量大幅提升）；是壓血玩法的保命核心。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-purple">技 2｜黑暗之握</strong><br><span style="font-size:0.76rem;color:var(--text-muted);">어둠의 손아귀</span></td>
+              <td>在目標處開啟裂縫<strong>聚怪＋持續傷害＋緩慢暈眩</strong>，越靠近裂縫中心傷害越高，清怪與控場核心。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-rose">技 3｜黑槍／深淵之槍</strong><br><span style="font-size:0.76rem;color:var(--text-muted);">검은 창 / 심연의 창</span></td>
+              <td>主力爆發技！搭配飾品「深淵+」後在附身狀態下消耗少量 HP 打出巨額範圍／單體傷害。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-orange">技 4｜扭曲聖域／誓約</strong><br><span style="font-size:0.76rem;color:var(--text-muted);">뒤틀린 성역 / 서약</span></td>
+              <td>引導大量疊加「侵蝕」快速進附身；搭不同符文可轉為連段輸出（墮落）或持續傷害印記（奈落）。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-gold">技 5｜混沌祭儀</strong><br><span style="font-size:0.76rem;color:var(--text-muted);">혼돈의 제례</span></td>
+              <td>串聯各儀式技能。搭核心符文<strong>「狂氣+」</strong>後，各儀式技能施放過一輪即解鎖<strong>「儀式：黃昏時刻」</strong>：立即進入附身、加攻並鎖定侵蝕上限（未破防／未放黑暗大招前可長駐維持）。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-cyan">大招｜黑暗</strong><br><span style="font-size:0.76rem;color:var(--text-muted);">어둠</span></td>
+              <td>消耗附身與侵蝕打出高額收尾爆發並解除附身（敵人低血量如 25% 以下可觸發額外斬殺效果），並銜接新一輪黃昏時刻循環。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom: 8px; color: var(--accent-gold);">🔮 韓服主流符文＆配裝方向（附台／韓譯名對照）</h3>
+        <div class="info-grid two-col">
+          <div class="mini-card border-gold">
+            <h3>飾品符文兩大主流流派</h3>
+            <ul class="clean-list">
+              <li><strong>① 泛用穩健主流（拘束＋墮落＋狂氣 / 속·타·광）：</strong><br>
+                <span class="hl-gold">拘束／束縛+（구속，技2解目標上限）</span> ＋ <span class="hl-gold">墮落+（타락，技4高連擊）</span> ＋ <span class="hl-gold">狂氣+（광기，技5常駐黃昏時刻）</span>。</li>
+              <li><strong>② 爆發／壓血變體（深淵＋狂氣＋榨取/奈落）：</strong><br>
+                <span class="hl-cyan">深淵+（심연，強化技3核爆）</span> ＋ <span class="hl-cyan">狂氣+（광기）</span> ＋ <span class="hl-cyan">榨取+（착취，血越少傷害越高）</span> 或 <span class="hl-cyan">奈落+（나락，誓約 DoT）</span>；高風險高上限，建議配隊友補師。</li>
+            </ul>
+          </div>
+          <div class="mini-card border-cyan">
+            <h3>武器／防具／徽章符文建議</h3>
+            <ul class="clean-list">
+              <li><strong>武器符文：</strong>韓服首選<strong>無數軌跡（무수한 궤적，攻速+30%／追擊+30%）</strong>或<strong>岩石刀刃（바위 칼날）／死亡（죽음）</strong>；台服過渡可用「恐怖的刻印（附絕望持續傷）」或通用「萬道水流／千把劍」。</li>
+              <li><strong>防具符文：</strong><strong>封印術士（봉인술사，施法技增傷）</strong>、<strong>解決師（해결사，攻速＆追擊）</strong>、<strong>掠奪者（약탈자，追擊回血補續航）</strong>、灰暗帷幕／崩塌邊界、骨印。</li>
+              <li><strong>徽章符文：</strong>首選<strong>大魔法師（대마법사，施法加速＆增傷）</strong>、遙遠之光（아득한 빛）或解放（해방）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>📌 譯名提醒：</strong>目前部分新符文在台服實裝時可能微調中文字眼，表格已附上韓文原文方便對照；遊戲內細工／屬性優先順序可朝<strong>「智力 ＞ 幸運／追擊／暴擊／連擊」</strong>方向養成。
+        </div>
+      </div>
+
       <!-- Search & Filter -->
       <div class="control-panel">
-        <input type="text" id="searchInput" class="search-box" placeholder="🔍 輸入職業名稱、符文名稱或定位（例如：修道士、驚異、驚雷、輸出、坦克）..." aria-label="搜尋職業、符文或定位" />
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 輸入職業名稱、符文名稱或定位（例如：暗黑術士、修道士、狂氣、驚異、輸出、坦克）..." aria-label="搜尋職業、符文或定位" />
         <div class="filter-tabs" id="filterTabs">
-          <button type="button" class="tab-btn active" data-fam="all">全部 19 職</button>
+          <button type="button" class="tab-btn active" data-fam="all">全部 20 職</button>
           <button type="button" class="tab-btn" data-fam="warrior">戰士系 (3)</button>
           <button type="button" class="tab-btn" data-fam="archer">弓手系 (3)</button>
           <button type="button" class="tab-btn" data-fam="mage">魔法師系 (4)</button>
-          <button type="button" class="tab-btn" data-fam="healer">治癒師系 (3)</button>
+          <button type="button" class="tab-btn" data-fam="healer">治癒師系 (4)</button>
           <button type="button" class="tab-btn" data-fam="bard">吟遊詩人系 (3)</button>
           <button type="button" class="tab-btn" data-fam="thief">盜賊系 (3)</button>
         </div>
@@ -1437,6 +1552,28 @@
           <div class="note-mini"><strong>養成重點：</strong>武器必配「驚異+」普攻減 CD；「因果+」讓奔襲視為普攻，同時觸發驚異減 CD 與 S1 引導真言 +70% 普攻增傷！</div>
         </div>
 
+        <div class="class-card" data-fam="healer" style="border-color: rgba(192, 132, 252, 0.55);">
+          <div>
+            <div class="class-header">
+              <span class="class-name">20. 暗黑術士 (Dark Wizard) <span class="new-pill">NEW</span></span>
+              <span class="fam-tag fam-healer">治癒師系｜儀式用刀</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">暗系法傷 DPS</span><span class="r-tag">侵蝕附身爆發</span><span class="r-tag">主智力／副幸運</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">韓服主流飾品符文（中韓對照）</span>
+              <div class="rune-pills">
+                <span class="rune-pill">拘束+ (구속/技2)</span>
+                <span class="rune-pill">墮落+ (타락/技4)</span>
+                <span class="rune-pill">狂氣+ (광기/技5)</span>
+                <span class="rune-pill alt">爆發流：深淵+／榨取+／奈落+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>雖歸在治癒師系但實為高風險法傷輸出！核心靠「狂氣+」觸發「儀式：黃昏時刻」長駐附身，武器／防具主打<strong>攻速＋追擊</strong>（無數軌跡、解決師、封印術士、掠奪者），詳見上方暗黑術士專區。</div>
+        </div>
+
         <!-- 吟遊詩人系 -->
         <div class="class-card" data-fam="bard">
           <div>
@@ -1600,7 +1737,7 @@
     </section>
 
     <div class="footer">
-      v2.0 完整攻略版｜資料整合自《瑪奇 Mobile》台服 S1 實裝公告、巴哈姆特哈啦板、愛爾琳網與 C.K.魁桑 19 職符文解析（2026 年 12 月基準）
+      v2.1 完整攻略版（含新職業暗黑術士）｜資料整合自《瑪奇 Mobile》台服公告、巴哈姆特哈啦板、愛爾琳網、韓服 Namuwiki / Arca.live 與 C.K.魁桑符文解析（2026 年 12 月基準）
     </div>
   </div>
 
