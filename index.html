@@ -1303,27 +1303,27 @@
         <span class="badge badge-s1">S1 第一賽季</span>
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
-        <span class="badge badge-new">NEW 全量 8★＆6★ 符文庫（563顆）</span>
-        <span class="badge badge-ver">v5.3</span>
+        <span class="badge badge-new">NEW 老手深淵專區＆全量 8★6★ 符文庫</span>
+        <span class="badge badge-ver">v6.0</span>
       </div>
-      <h1>《瑪奇 Mobile》新手指南 × 全 20 職流派 × 符文配裝站</h1>
-      <p>專為剛入坑玩家與雙人開荒好友設計：涵蓋新手避坑、每日清單、屬性強化、生活深淵、20 職業深度流派解析，以及可即時加總能力值的「符文屬性圖鑑＆10 槽自由配裝模擬器」。</p>
+      <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
+      <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派與 563 顆 8★／6★ 符文配裝模擬器。</p>
     </div>
 
     <!-- Main Navigation -->
     <nav class="main-nav" aria-label="攻略分類導覽">
-      <button type="button" class="nav-btn active" data-section="newbie">🌱 新手入門＆避坑</button>
-      <button type="button" class="nav-btn" data-section="daily">📅 每日必做＆貨幣</button>
-      <button type="button" class="nav-btn" data-section="growth">⚡ 屬性＆裝備強化</button>
-      <button type="button" class="nav-btn" data-section="life">🌿 生活＆副本組隊</button>
+      <button type="button" class="nav-btn active" data-section="daily">📅 每日必做＆貨幣</button>
+      <button type="button" class="nav-btn" data-section="newbie">🌱 新手入門＆避坑</button>
+      <button type="button" class="nav-btn" data-section="veteran">🔥 老手進階＆深淵</button>
+      <button type="button" class="nav-btn" data-section="life">🌿 生活＆掛機採集</button>
       <button type="button" class="nav-btn" data-section="classes">⚔️ 全20職＆流派</button>
       <button type="button" class="nav-btn" data-section="runes">🔮 符文庫＆配裝器</button>
     </nav>
 
     <!-- ===================================================== -->
-    <!-- SECTION 1: 新手入門＆避坑                                -->
+    <!-- SECTION 2: 新手入門＆避坑                                -->
     <!-- ===================================================== -->
-    <section id="sec-newbie" class="section-panel active">
+    <section id="sec-newbie" class="section-panel">
       <div class="card">
         <h2>🌱 3 分鐘看懂《瑪奇 Mobile》核心特色</h2>
         <p class="lead">這款遊戲跟傳統「綁死單一職業、只顧無腦抽卡農戰力」的手遊很不一樣，入坑前先搞懂這 3 個觀念就不會迷路：</p>
@@ -1448,9 +1448,9 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- SECTION 2: 每日必做＆貨幣商店                             -->
+    <!-- SECTION 1: 每日必做＆貨幣商店（預設首頁）                   -->
     <!-- ===================================================== -->
-    <section id="sec-daily" class="section-panel">
+    <section id="sec-daily" class="section-panel active">
       <div class="card">
         <h2>✅ 每日／每週必做互動清單（可打勾記錄）</h2>
         <p class="lead">每天上線不知從何開始？照這張表跟朋友一起清就對了！勾選狀態會自動保存在你的手機瀏覽器裡。</p>
@@ -1709,102 +1709,106 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- SECTION 3: 屬性、裝備強化與養成系統                        -->
+    <!-- SECTION 3: 老手進階＆深淵攻略（巴里深淵・團本・亡靈之塔）      -->
     <!-- ===================================================== -->
-    <section id="sec-growth" class="section-panel">
+    <section id="sec-veteran" class="section-panel">
       <div class="card">
-        <h2>📊 五大核心屬性白話詳解（別再點錯！）</h2>
-        <p class="lead">每把武器都有指定的主／副屬性。打開角色介面（PC 版 C 鍵）即可查看你的「升級獎勵卡」與屬性來源：</p>
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 22%;">主屬性</th>
-              <th style="width: 38%;">影響的下級能力</th>
-              <th style="width: 40%;">實戰白話解釋</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong class="hl-rose">力量 (STR)</strong></td>
-              <td>強擊強化、傷害減少、破防</td>
-              <td>近戰物理核心；<strong>「破防」不是無視防禦</strong>，而是對破防判定與無防備狀態敵人的額外增傷；「強擊」是單次高傷達標時的爆發判定。</td>
-            </tr>
-            <tr>
-              <td><strong class="hl-emerald">技巧／敏捷 (DEX)</strong></td>
-              <td>連擊強化、連段強化、快速攻擊</td>
-              <td>弓手、弩手、盜賊等高頻輸出關鍵，縮短普攻週期並提高連擊／連段傷害。</td>
-            </tr>
-            <tr>
-              <td><strong class="hl-cyan">智力 (INT)</strong></td>
-              <td>範圍強化、技能威力、快速技能</td>
-              <td>法師與部分法傷職業核心，提升多重打擊範圍傷、技能威力並加快施法／蓄力手感。</td>
-            </tr>
-            <tr>
-              <td><strong class="hl-gold">幸運 (LUK)</strong></td>
-              <td>暴擊、追擊、要害迴避</td>
-              <td>機率型爆發與保命屬性，提升暴擊率／暴傷與額外追擊觸發機率。</td>
-            </tr>
-            <tr>
-              <td><strong class="hl-purple">意志 (WIL)</strong></td>
-              <td>追加體力、恢復力、絕招</td>
-              <td>增加血量、恢復量與絕招傷害／資源累積，適合坦克與輔助副屬性搭配。</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="callout warn">
-          <strong>⚠️ 新手最常踩的屬性迷思：</strong>別把補師的升級獎勵卡全選「恢復力」！實測<strong>基礎攻擊力（來自職業主屬性與武器）佔了技能傷害與補量的 70% 以上</strong>，次要屬性（如恢復力、範圍）只佔約 30%。定職後，升級獎勵卡永遠優先全換成該職業的<strong>主屬性</strong>！
-        </div>
-      </div>
+        <h2>🔥 S1「巴里深淵」解鎖門檻、戰力需求與代幣避坑</h2>
+        <p class="lead">巴里深淵是 S1 取得頂級 8★ 傳說符文與「深淵的魔石」的核心終局副本，難度較前期瑪斯深淵大幅提升，吃重團隊機制配合而非純戰力硬輾：</p>
 
-      <div class="card">
-        <h2>🛡️ 裝備養成四本柱（強化／寶石／符文一次懂）</h2>
-        <div class="info-grid two-col">
+        <div class="info-grid" style="margin-bottom: 14px;">
           <div class="mini-card border-gold">
-            <h3>1. 裝備挑選與替換順序</h3>
+            <h3>🔓 解鎖條件＆重置時間</h3>
             <ul class="clean-list">
-              <li><strong>取得來源：</strong>地下城、狩獵場、生活製作、秘術骰。</li>
-              <li><strong>挑選標準：</strong>優先看<strong>基礎攻防高</strong>、<strong>寶石鑲嵌槽位多</strong>的裝備。</li>
-              <li><strong>過渡原則：</strong>65 等前穿主線／系統裝即可，57～65 等開始集中刷<strong>史詩（粉）</strong>與<strong>傳說（橘）</strong>裝。</li>
+              <li><strong>等級主線：</strong>角色達 <strong>Lv.85</strong>，通關《女神降臨第 3 章：聖騎士》「籠罩王國的陰影」並完成前置「前往另一個深淵」。</li>
+              <li><strong>每週重置：</strong>通關獎勵次數為每週計算，於<strong>每週一 06:00 重置</strong>。</li>
+              <li><strong>跳級挑戰：</strong>只要戰力達標即可直接挑戰高難度，不強制從入門一路打上去。</li>
+            </ul>
+          </div>
+          <div class="mini-card border-cyan">
+            <h3>⚔️ 難度戰力門檻對照</h3>
+            <ul class="clean-list">
+              <li><strong>入門：</strong>戰力 <strong>20,000</strong>（可花 25 愛心幣找 NPC 同行練習機制！）</li>
+              <li><strong>困難：</strong>戰力 <strong>30,000</strong></li>
+              <li><strong>非常困難／地獄：</strong>戰力 <strong>35,000+</strong></li>
+              <li><strong>組隊標配：</strong>至少 <strong>1 補師＋1～2 遠程</strong>，避免王的長槍與點名全砸進近戰堆。</li>
             </ul>
           </div>
           <div class="mini-card border-rose">
-            <h3>2. 星級強化、詛咒與「聖水」</h3>
+            <h3>💎 新舊深淵代幣＆換符文避坑</h3>
             <ul class="clean-list">
-              <li>強化與性能改善時可能觸發<strong>詛咒機制</strong>，會導致能力值下降。</li>
-              <li><strong>正確衝裝方式：</strong>平時先用愛心幣在旅館 NPC 買每週特價「聖水」囤著，等準備好足夠聖水再一口氣強化或統一解咒！</li>
-              <li>詞條洗練優先找：<strong>暴擊率、多重攻擊、攻擊力／傷害增加</strong>。</li>
+              <li><strong>新幣「深淵的魔石」：</strong>於「茉莉的遺物交換所」換 8★ 傳說符文與頂級素材。</li>
+              <li><strong>舊幣處理：</strong>找杜巴頓「史帝華／茉莉」將舊藍幣（1:1）、舊紅幣（3:5）換成「變異的深淵化石」。</li>
+              <li><strong>⚠️ 千萬別按錯：</strong>新幣「深淵的魔石」可單向 1:1 換成變異化石，<strong>換了就回不去</strong>，切勿手滑！</li>
             </ul>
           </div>
-          <div class="mini-card border-cyan">
-            <h3>3. 寶石系統（全遊戲最保值！）</h3>
-            <ul class="clean-list">
-              <li>寶石提供固定屬性加成，且<strong>可以自由免費拆卸、重複使用</strong>！</li>
-              <li>換高階裝備或切換其他職業時直接拔過去裝，完全不浪費。</li>
-              <li>週二／五打「璀璨宅邸」或野外不祥結界拿寶石箱；同種寶石可合成升階，亦支援「異種寶石合成術」。</li>
-            </ul>
-          </div>
-          <div class="mini-card border-purple">
-            <h3>4. 符文刻印（戰力與玩法靈魂）</h3>
-            <ul class="clean-list">
-              <li><strong>武器／防具／飾品</strong>各有獨立符文槽，其中<strong>飾品符文</strong>常直接改寫技能機制與輸出循環！</li>
-              <li><strong>S1 記憶中的符文：</strong>取得並記憶 8 星傳說符文後，可在同部位自由切換流派不怕覆蓋。</li>
-              <li><strong>多職聯動「千把劍」：</strong>把多個劍類／近戰職業練到 40 等可疊加全域攻擊力（最多 6 層），後期換武器就能邊玩邊疊！</li>
-            </ul>
-          </div>
+        </div>
+
+        <div class="callout tip">
+          <strong>🏕️ 進王房前老手鐵律：</strong>巴里深淵每個王房門前都有<strong>營火</strong>，開戰前務必全員先坐一下補滿復活次數、變身次數與狀態 Buff，開荒才不會莫名少一條命！
         </div>
       </div>
 
       <div class="card">
-        <h2>📱 手機遊玩流暢度與操作手感優化</h2>
+        <h2>💀 巴里深淵三大關卡「小怪房＋王關」完整破關機制</h2>
+        <p class="lead">三座深淵各有必殺滅團機制，進場前把這三張表掃過一遍就能大幅降低野團翻車率：</p>
+
+        <div class="mini-card border-rose" style="margin-bottom: 12px;">
+          <h3>關卡一｜地下大空洞（首領：瑪拉克）</h3>
+          <ul class="clean-list">
+            <li><strong>小怪第一房：</strong>優先集火場上 4 隻拉鎖鏈的「術士」，封印戰將會暫時變友軍幫清怪；清完後戰將轉為敵對，注意閃避大槌紅圈。</li>
+            <li><strong>小王（昆蟲護衛）：</strong>遠程會被標記吐毒；引導小雜蟲踩地上<strong>「紫色溶解液」</strong>削弱，小蟲死後的<strong>「黃色黏液」</strong>玩家踩上去可拿攻速／移速 Buff！</li>
+            <li><strong>王關・紅藍同色球：</strong>看清自己身上是<strong>電（藍）</strong>還是<strong>火（紅）</strong>，<strong>只撞跟自己同屬性的球</strong>（最多疊 5 層 Buff），碰到異色球會直接受傷倒地！</li>
+            <li><strong>王關・雙手破防＆分攤：</strong>開場集火打掉王身前魔力球後，對應手臂會暴走準備全滅 AOE，務必在時限內打滿手臂破防條；系統提示<strong>「地獄火焰」分攤紅圈</strong>時全員進圈分擔，單人硬吃必秒殺。</li>
+          </ul>
+        </div>
+
+        <div class="mini-card border-purple" style="margin-bottom: 12px;">
+          <h3>關卡二｜混沌神殿（首領：維絲琪亞）— ⚠️ 公認最易翻車！</h3>
+          <ul class="clean-list">
+            <li><strong>小怪房・引斧破盾：</strong>術士與狼人連線時，被標記玩家與帶盾死靈術師站一直線，讓狼人丟出的飛斧<strong>砸中術士破盾</strong>（入門約 4 下）才打得動。</li>
+            <li><strong>小怪房・四角祭壇：</strong>審判者吸火時四角亮起 2 藍 2 紅祭壇，<strong>必須打碎同色 2 座</strong>（推薦<strong>碎藍留紅</strong>，碎紅會產生持續扣血地板）。</li>
+            <li><strong>王關・黑暗幻覺：</strong>全隊被關進黑房後，跑去互動撿滿 <strong>3 道「自覺之光」</strong>逃出；出來瞬間王在詠唱全滅技，全隊立刻集火打滿破防斷招！</li>
+            <li><strong>王關・紫盾水晶：</strong>第一次幻覺後場上生出的招怪小水晶會帶紫盾，<strong>只有剛出幻覺身上帶光的玩家才打得破</strong>。</li>
+            <li><strong>王關・10% 殘血鎖血：</strong>王血量降到約 10% 會回滿血進入無敵大招期，<strong>全員直接停手往地圖邊緣躲</strong>，撐過這段時間王會自己扣血倒地！</li>
+          </ul>
+        </div>
+
+        <div class="mini-card border-orange">
+          <h3>關卡三｜復活祭壇（首領：內弗隆）</h3>
+          <ul class="clean-list">
+            <li><strong>小怪房・結晶守門員：</strong>兩隻守門員會輪流結晶化，<strong>只打沒結晶的那隻</strong>；被扇形吐息鎖定的玩家務必把王頭拉向沒有隊友的一側。</li>
+            <li><strong>王關・投矛破防（滅團關鍵）：</strong>王飛天朝最遠玩家丟長槍，落地後立刻互動撿起「啟示之槍」按 <strong>1 技丟回王身上</strong>，<strong>連續砸中 3 次</strong>讓王倒地開爆發窗口（不丟全隊秒殺！）。</li>
+            <li><strong>王關・順向拆三祭壇：</strong>王跳中間放旋轉雷射時全員退到外圈，<strong>順著雷射旋轉方向邊跑邊打碎 3 座水晶祭壇</strong>；拆完千萬別亂按衝刺位移技以免一頭撞進雷射送頭！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🏰 老手高難副本速查：8 人團本「格里斯貝恩」＆ 亡靈之塔</h2>
         <div class="info-grid two-col">
-          <div class="mini-card border-emerald">
-            <h3>畫面幀率與團戰防卡頓</h3>
-            <p>多人副本或法師大範圍特效同時炸開時容易掉幀。建議設定把 <strong>FPS（幀率）調高</strong>，若手機發熱則適度調低「同屏他人特效」、「陰影品質」與「遠景細節」，躲王招反應會順非常多。</p>
+          <div class="mini-card border-rose">
+            <h3>8 人團隊副本：格里斯貝恩（Glissghein）</h3>
+            <ul class="clean-list">
+              <li><strong>飢渴之刃（必分攤）：</strong>扇形大招必須<strong>至少 3 人以上</strong>站在範圍內共同分擔傷害，單人硬吃或亂跑直接秒殺。</li>
+              <li><strong>毀滅光線＆擊退：</strong>被連續擊退時立刻用位移技往前貼回王身邊，避免吃直線射線或地形殺。</li>
+              <li><strong>隕石／傾盆烈焰：</strong>被點名紅圈火球的玩家立刻把隕石帶去場地外圍，別放在近戰堆害隊友。</li>
+              <li><strong>石像鬼破防爆發：</strong>轉階段出現石像鬼立刻優先集火清光，清完王會進入<strong>大破防期</strong>，全隊扣覺醒與大招灌死！</li>
+            </ul>
           </div>
           <div class="mini-card border-cyan">
-            <h3>覺得技能蓄力卡手？</h3>
-            <p>蓄力或普攻銜接不順，通常是「快速技能」或「快速攻擊」數值偏低。可優先透過對應主屬性（智力／敏捷）與縮短發生週期的符文來改善手感。</p>
+            <h3>65 等「亡靈之塔」（每日最多 5 次）</h3>
+            <p style="margin-bottom:6px;">達 Lv.65 完成支線「跟隨影子」解鎖，三大常見關卡對策：</p>
+            <ul class="clean-list">
+              <li><strong>限時擊殺關：</strong>別省招！進場直接全開增傷、減防、覺醒與大招搶秒殺。</li>
+              <li><strong>存活關卡：</strong>不用硬清怪，選高機動技能或沿外圈繞場拉扯拖完時間即可。</li>
+              <li><strong>守護基石關：</strong>死守柱子旁，優先清正在打柱子的貼身怪與遠程怪，千萬別追遠處小怪漏守基石。</li>
+            </ul>
           </div>
+        </div>
+        <div class="jump-bar">
+          <button type="button" class="jump-btn" data-jump="classes">👉 查看全 20 職業深淵打王流派</button>
+          <button type="button" class="jump-btn" data-jump="runes">👉 去符文庫配出你的深淵 10 槽配裝</button>
         </div>
       </div>
     </section>
@@ -1935,35 +1939,6 @@
       </div>
 
       <div class="card">
-        <h2>🔥 65 等「巴里深淵」三大王關機制速記卡</h2>
-        <p class="lead">深淵副本是橘色傳說符文核心產地，每週共享獎勵次數（通常 3 次），吃重機制配合而非純戰力碾壓。跟朋友進場前先瞄一眼：</p>
-        <div class="info-grid">
-          <div class="mini-card border-rose">
-            <h3>1. 地下大空洞（瑪拉克）</h3>
-            <ul class="clean-list">
-              <li><strong>同色屬性球：</strong>看自己身上是紅（火）還是藍（雷），只吃同色球疊 Buff（最高 5 層），<strong>千萬別撞異色球</strong>！</li>
-              <li><strong>雙手破防：</strong>開場集火打爆前置魔力球，接著在時間內把暴走手臂的破防條打滿阻止大招。</li>
-            </ul>
-          </div>
-          <div class="mini-card border-purple">
-            <h3>2. 混沌神殿（維絲琪亞）</h3>
-            <ul class="clean-list">
-              <li><strong>引斧破盾：</strong>小怪期被點名的玩家，站成一直線讓狼人飛斧砸中帶盾死靈術師破盾。</li>
-              <li><strong>黑暗幻覺：</strong>被關黑房後撿滿 3 道「自覺之光」逃出，出來立刻集火斷王大招。</li>
-              <li><strong>10% 殘血停手：</strong>王剩約 10% 血進入無敵亂轟，<strong>全員停手退到邊緣閃招</strong>，撐過就自動倒地！</li>
-            </ul>
-          </div>
-          <div class="mini-card border-orange">
-            <h3>3. 復活祭壇（內弗隆）</h3>
-            <ul class="clean-list">
-              <li><strong>投矛破防：</strong>王飛天打最遠玩家並掉「啟示之槍」，撿起來<strong>丟回王身上累計 3 次</strong>才能破防，否則全體秒殺！</li>
-              <li><strong>煉獄雷射：</strong>出現旋轉雷射時躲安全外圍，邊走位邊打對應祭壇。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
         <h2>🏕️ 營火、演奏、組隊與寵物坐騎小百科</h2>
         <div class="info-grid two-col">
           <div class="mini-card border-emerald">
@@ -1980,6 +1955,9 @@
               <li><strong>寵物＆坐騎：</strong>坐騎加速跑圖；特殊寵物（如部分流派畢業寵）與後期「寵物裝備製作／鑑定」能顯著增強特定職業戰力，抽寵資源建議先存著看流派需求。</li>
             </ul>
           </div>
+        </div>
+        <div class="jump-bar">
+          <button type="button" class="jump-btn" data-jump="veteran">🔥 前往「老手進階＆深淵」看完整巴里深淵＆團本攻略</button>
         </div>
       </div>
     </section>
@@ -2206,7 +2184,7 @@
     </section>
 
     <div class="footer">
-      v5.3 全量 8★＆6★ 符文庫（563 顆・遊戲色標）× 全 20 職流派配裝站｜
+      v6.0 每日必做首頁 × 新手／老手深淵 × 全 20 職與 563 顆符文庫｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -2237,10 +2215,10 @@
     // 1. Main Section Tabs with URL Hash Support
     const navBtns = document.querySelectorAll('.nav-btn');
     const panels = document.querySelectorAll('.section-panel');
-    const validSections = ['newbie', 'daily', 'growth', 'life', 'classes', 'runes'];
+    const validSections = ['daily', 'newbie', 'veteran', 'life', 'classes', 'runes'];
 
     function switchSection(sectionId, updateHash = true, doScroll = true) {
-      if (!validSections.includes(sectionId)) sectionId = 'newbie';
+      if (!validSections.includes(sectionId)) sectionId = 'daily';
       navBtns.forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-section') === sectionId);
       });
