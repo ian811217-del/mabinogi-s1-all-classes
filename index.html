@@ -1220,7 +1220,7 @@
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
         <span class="badge badge-new">NEW 符文屬性圖鑑＆10槽配裝器</span>
-        <span class="badge badge-ver">v4.1</span>
+        <span class="badge badge-ver">v4.2</span>
       </div>
       <h1>《瑪奇 Mobile》新手指南 × 全 20 職流派 × 符文配裝站</h1>
       <p>專為剛入坑玩家與雙人開荒好友設計：涵蓋新手避坑、每日清單、屬性強化、生活深淵、20 職業深度流派解析，以及可即時加總能力值的「符文屬性圖鑑＆10 槽自由配裝模擬器」。</p>
@@ -1371,7 +1371,7 @@
         <h2>✅ 每日／每週必做互動清單（可打勾記錄）</h2>
         <p class="lead">每天上線不知從何開始？照這張表跟朋友一起清就對了！勾選狀態會自動保存在你的手機瀏覽器裡。</p>
         <div class="check-toolbar">
-          <span class="progress-pill" id="checkProgress">今日進度：0 / 9</span>
+          <span class="progress-pill" id="checkProgress">今日必做：0 / 10</span>
           <button type="button" class="reset-btn" id="resetChecklist">🔄 重置今日勾選</button>
         </div>
         <div class="checklist" id="dailyChecklist">
@@ -1399,8 +1399,8 @@
           <label class="check-row">
             <input type="checkbox" data-id="d4" />
             <div class="check-body">
-              <div class="check-title">4. 打當日「週幾地下城」至少 1 次</div>
-              <div class="check-desc">依星期開放不同資源副本（例：週一／四閃耀洞穴刷金幣、週二／五璀璨宅邸刷寶石，其餘產催化劑）。</div>
+              <div class="check-title">4. 打當日「週幾地下城」至少 1 次（見下方星期對照表）</div>
+              <div class="check-desc">週一／四金幣、週二／五寶石、週三／六催化劑、週日自選；通關後可視需求花金幣加開戰利品。</div>
             </div>
           </label>
           <label class="check-row">
@@ -1420,8 +1420,8 @@
           <label class="check-row">
             <input type="checkbox" data-id="d7" />
             <div class="check-body">
-              <div class="check-title">7. 黑色坑洞（日 1 次）＆ 野外首領（12 / 18 / 20 / 22 點）</div>
-              <div class="check-desc">黑色坑洞累積徽章與秘術骰資源；定時打野外王拿首殺獎勵與魔物討伐證明。</div>
+              <div class="check-title">7. 黑色坑洞（每日最多 3 次・優先紅洞）＆ 野外首領（12 / 18 / 20 / 22 點）</div>
+              <div class="check-desc">黑色坑洞每日最多挑戰 3 次（週一重置發放較多次數），<strong>紅色坑洞獎勵最好優先打滿</strong>；定時打野外王拿首殺獎勵與魔物討伐證明。</div>
             </div>
           </label>
           <label class="check-row">
@@ -1438,6 +1438,82 @@
               <div class="check-desc">準備 10 牛奶去食品店找凱琳換 3 個全麥麵包 → 教會內找梅文用 1 麵包換 1 聖水 → 剩下 2 麵包累積滿 10 個找教會外安黛莉換 10 罐聖水！</div>
             </div>
           </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d10" />
+            <div class="check-body">
+              <div class="check-title">10. 堤爾克那鐵匠「佛格斯」以物易物：合金鋼錠（每日必換）</div>
+              <div class="check-desc">找佛格斯用 <strong>鋼錠 ×2</strong> 兌換 <strong>合金鋼錠</strong>（每日限量 4 次），佛格斯以物易物中最賺、性價比最高的一檔！</div>
+            </div>
+          </label>
+        </div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-color);">
+          <div class="check-toolbar" style="margin-bottom:8px;">
+            <h3 style="margin:0;color:var(--accent-cyan);font-size:0.98rem;">✨ 有空再做：選做加分項目（可做可不做）</h3>
+            <span class="progress-pill" id="optionalProgress" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:var(--accent-cyan);">選做加分：0 / 3</span>
+          </div>
+          <p class="lead" style="margin-bottom:10px;font-size:0.84rem;">時間充裕、想多囤聖水或省去大量農生活材料時間再做即可，沒做也不會卡主線！</p>
+          <div class="checklist" id="optionalChecklist">
+            <label class="check-row">
+              <input type="checkbox" data-id="o1" />
+              <div class="check-body">
+                <div class="check-title">［選做］村莊「兼職任務」（可多開不衝突，賺聖水＋愛心幣＋金幣）</div>
+                <div class="check-desc">可同時接取多個村莊居民兼職，穩定補大量聖水與資金；聖水可透過共用保管箱轉移，急缺聖水時也能讓分身一起跑兼職。</div>
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-id="o2" />
+              <div class="check-body">
+                <div class="check-title">［選做］艾明馬夏「以物易物」換頂級素材＆額外聖水</div>
+                <div class="check-desc">用料理（如南瓜湯、綠茶可麗餅蛋糕）找黛蓮／艾莉娜換<strong>最高級皮革、木材、布料</strong>，或找唐娜以南瓜派等換聖水組合箱，中後期省下大量硬砍硬農時間。</div>
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-id="o3" />
+              <div class="check-body">
+                <div class="check-title">［選做］每週公會任務（週一 06:00 重置 6 個）＆ 各地雜貨商限購</div>
+                <div class="check-desc">每週順手清 6 個公會任務拿公會幣與貢獻度；路過各地雜貨商可掃限購生皮、突破材料，以及首次必買的 <strong>3 級製作台／生活工具設計圖</strong>。</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📆 週幾地下城「完整星期對照表」</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">開放星期</th>
+              <th style="width: 32%;">副本名稱</th>
+              <th style="width: 44%;">主要產出資源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-gold">週一 ／ 週四</strong></td>
+              <td><strong>閃耀洞穴</strong></td>
+              <td>大量 <strong class="hl-gold">金幣</strong>（後期強化與生活製作剛需）</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-cyan">週二 ／ 週五</strong></td>
+              <td><strong>璀璨宅邸</strong></td>
+              <td>各階 <strong class="hl-cyan">寶石</strong>（可免費拆卸重複使用，保值度最高）</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-purple">週三 ／ 週六</strong></td>
+              <td><strong>燦爛遺跡</strong></td>
+              <td><strong class="hl-purple">鍊金術再燃燒催化劑</strong>（裝備／養成突破關鍵素材）</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-emerald">週日</strong></td>
+              <td><strong>自由任選其一</strong></td>
+              <td>可依當下最缺的資源（金幣／寶石／催化劑）自行挑選挑戰</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout tip" style="margin-top:10px;">
+          <strong>💡 小撇步：</strong>通關週幾地下城後，可視自身金幣餘裕決定是否花金幣領取「額外戰利品」，缺催化劑或寶石時特別划算。
         </div>
       </div>
 
@@ -1910,7 +1986,7 @@
     </section>
 
     <div class="footer">
-      v4.1 全 20 職深度流派 × 符文屬性圖鑑與配裝器｜
+      v4.2 全 20 職深度流派 × 符文屬性圖鑑與配裝器｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -1967,10 +2043,13 @@
       btn.addEventListener('click', () => switchSection(btn.getAttribute('data-jump')));
     });
 
-    // 2. Interactive Daily Checklist (persisted in localStorage per day)
+    // 2. Interactive Daily Checklist (Mandatory + Optional, persisted in localStorage per day)
     const STORAGE_KEY = 'mabi_s1_daily_checklist_v2';
     const checkInputs = document.querySelectorAll('#dailyChecklist input[type="checkbox"]');
+    const optInputs = document.querySelectorAll('#optionalChecklist input[type="checkbox"]');
+    const allCheckInputs = [...checkInputs, ...optInputs];
     const progressEl = document.getElementById('checkProgress');
+    const optProgressEl = document.getElementById('optionalProgress');
     const resetBtn = document.getElementById('resetChecklist');
 
     function getTodayKey() {
@@ -1985,13 +2064,23 @@
         if (row) row.classList.toggle('checked', input.checked);
         if (input.checked) done++;
       });
-      progressEl.textContent = '今日進度：' + done + ' / ' + checkInputs.length;
+      progressEl.textContent = '今日必做：' + done + ' / ' + checkInputs.length;
+
+      let optDone = 0;
+      optInputs.forEach(input => {
+        const row = input.closest('.check-row');
+        if (row) row.classList.toggle('checked', input.checked);
+        if (input.checked) optDone++;
+      });
+      if (optProgressEl) {
+        optProgressEl.textContent = '選做加分：' + optDone + ' / ' + optInputs.length;
+      }
     }
 
     function saveChecklist() {
       try {
         const checkedIds = [];
-        checkInputs.forEach(input => {
+        allCheckInputs.forEach(input => {
           if (input.checked) checkedIds.push(input.getAttribute('data-id'));
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: getTodayKey(), items: checkedIds }));
@@ -2004,7 +2093,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.date === getTodayKey() && Array.isArray(parsed.items)) {
-            checkInputs.forEach(input => {
+            allCheckInputs.forEach(input => {
               input.checked = parsed.items.includes(input.getAttribute('data-id'));
             });
           }
@@ -2013,7 +2102,7 @@
       updateProgress();
     }
 
-    checkInputs.forEach(input => {
+    allCheckInputs.forEach(input => {
       input.addEventListener('change', () => {
         updateProgress();
         saveChecklist();
@@ -2021,7 +2110,7 @@
     });
 
     resetBtn.addEventListener('click', () => {
-      checkInputs.forEach(input => { input.checked = false; });
+      allCheckInputs.forEach(input => { input.checked = false; });
       updateProgress();
       saveChecklist();
     });
