@@ -41,6 +41,7 @@ window.MABI_RUNES = [{"id":"r_8_s1_accessory_1","name":"月影獵狐","orig":"�
 window.MABI_BUILDS = {
   "warrior": [
     {
+      "tier": 8,
       "title": "崩壞破防反擊流",
       "styleTag": "單體打王・前線破防",
       "rating": "★★★★☆",
@@ -61,10 +62,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 強擊傷害 › 連擊傷害 › 破防",
       "upgradeNote": "優先湊齊「崩壞+」「突擊+」並強化破防窗口爆發；防具「鉤爪+」與「突擊隊長+」可替全隊帶來易傷。",
       "bossTip": "把盾擊與突擊（貫穿）扣在王進入 Break（破防）或反擊瞬間施放，倍率直跳 2.5 倍！"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：前排破防反擊流",
+      "styleTag": "全6★白字過渡・近戰強擊扛傷",
+      "rating": "★★★★☆",
+      "weaponId": "r_6_s0_weapon_158",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_215",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_205",
+        "r_6_s0_armor_226",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_511",
+        "r_6_s0_accessory_519",
+        "r_6_s0_accessory_459"
+      ],
+      "statPriority": "暴擊率 › 強擊傷害 › 攻擊力 › 防禦／生命",
+      "upgradeNote": "6★階段武器先用「千錘百鍊」（若已練多劍職 Lv.40 可改「千把劍」）；Lv.57「戈羅的呼喚」務必存 3 顆粉徽章保底換 6★ 傳說徽章（首選「絢爛」）。進 S1 後優先換 8★ 武器與防具。",
+      "bossTip": "開戰挑釁觸發流浪騎士護盾，接盾牌猛擊打斷與連續斬循環，利用茉麗安的恩寵提高深淵開荒容錯。"
     }
   ],
   "greatsword": [
     {
+      "tier": 8,
       "title": "彈力狂戰重擊流",
       "styleTag": "單體／清怪萬用",
       "rating": "★★★★★",
@@ -85,10 +110,34 @@ window.MABI_BUILDS = {
       "statPriority": "強擊傷害 › 暴擊率 › 暴擊傷害",
       "upgradeNote": "徽章首選強擊特化「山脈君主」或通用「遙遠之光」；神話防具拿到無名混沌優先衝 +15。",
       "bossTip": "旋轉斬(1)→劈裂(4)切換前握架勢後再砸大劍術(5)，善用霸體減傷硬扛小招不斷循環。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：彈力蓄力重擊流",
+      "styleTag": "全6★白字過渡・蓄力強擊爆發",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_166",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_215",
+        "r_6_s0_armor_252",
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_477",
+        "r_6_s0_accessory_457",
+        "r_6_s0_accessory_488"
+      ],
+      "statPriority": "強擊傷害 › 暴擊率 › 施法／蓄力速度",
+      "upgradeNote": "大劍單發係數高，「決鬥+」或「千錘百鍊」在 6★ 階段極穩；「超自然+」大幅改善蓄力手感。有 3 顆粉徽章優先在戈羅任務合出「絢爛」或「強烈+」。",
+      "bossTip": "先用彈力劈斬存層數再接蓄力大劍術，看到紅圈用反擊+吃傷瞬滿蓄力反砸。"
     }
   ],
   "swordmaster": [
     {
+      "tier": 8,
       "title": "平靜十層劍氣爆發流",
       "styleTag": "單體打王・高操作上限",
       "rating": "★★★★★",
@@ -109,10 +158,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 暴擊傷害 › 連擊傷害",
       "upgradeNote": "4/5/6 技特化優先洗滿 30 等；武器後期可換 8★「萬道水流」或「劍舞+」，團本前「蒼白閃光」可暫用無名混沌替代。",
       "bossTip": "務必維持「平靜+」疊滿 10 層劍氣（+110% 增傷），再開遙遠之光覺醒爆發一閃收尾。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：千把劍落花連斬流",
+      "styleTag": "全6★白字過渡・高速居合劍氣",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_157",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_217",
+        "r_6_s0_armor_248"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_536",
+        "r_6_s0_accessory_527",
+        "r_6_s0_accessory_528"
+      ],
+      "statPriority": "暴擊率 › 攻擊力 › 技能速度",
+      "upgradeNote": "6★ 神武「千把劍」一路用到 S1 依然頂尖（尚未練滿劍職 Lv.40 前可先用「千錘百鍊」代替）；「貫通+／舞者+／落花+」三槽互不衝突，過渡手感極佳。",
+      "bossTip": "維持舞者+攻速層數並快速打完秘劍循環收尾落花：落花，注意貼身閃避紅圈。"
     }
   ],
   "archer": [
     {
+      "tier": 8,
       "title": "席捲機動連射流",
       "styleTag": "單體打王・高機動風箏",
       "rating": "★★★★☆",
@@ -133,10 +206,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 追擊機率 › 連擊傷害",
       "upgradeNote": "武器 6★ 過渡可用「席捲狂風」，後期換 8★「萬道水流」；手操熟練可將飾品微調「致命性+」。",
       "bossTip": "用「錨+」兼顧拉開距離與續輸出，善用高移速邊躲紅圈邊保持疾馳之風不斷層。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：席捲風勢連射流",
+      "styleTag": "全6★白字過渡・高機動遠程連擊",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_161",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_213",
+        "r_6_s0_armor_217",
+        "r_6_s0_armor_258",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_246"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_473",
+        "r_6_s0_accessory_526",
+        "r_6_s0_accessory_546"
+      ],
+      "statPriority": "暴擊率 › 連擊傷害 › 攻擊速度",
+      "upgradeNote": "弓手穿插普攻頻率高，「席捲狂風」與「千錘百鍊」都是 6★ 極優選；防具「寂靜之風」＋「平原流浪者」完美契合弓手遠程風箏特性。",
+      "bossTip": "保持與王 3m 以上距離常駐寂靜之風，善用側步／脫離步躲招並觸發平原流浪者增傷。"
     }
   ],
   "crossbowman": [
     {
+      "tier": 8,
       "title": "火藥連弩砲台流（主流）",
       "styleTag": "BOSS 單體天花板",
       "rating": "★★★★★",
@@ -159,6 +256,7 @@ window.MABI_BUILDS = {
       "bossTip": "1/2/3 技輪流裝填強化弩箭，抓王硬直瞬間開啟狂風連弩像機槍般打空彈匣！"
     },
     {
+      "tier": 8,
       "title": "鉤爪破防電弩流（變體）",
       "styleTag": "破防特化・感電持續傷",
       "rating": "★★★★☆",
@@ -179,10 +277,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 無防備／破防傷害 › 連擊傷害",
       "upgradeNote": "配合防具「鉤爪+」與神話「吞噬世界惡意」，把感電與破防雙乘區吃滿。",
       "bossTip": "觸電掛上元素持續傷後，專門趁王破防期灌進滿額無防備增傷。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：火藥連鎖連弩流",
+      "styleTag": "全6★白字過渡・高頻連射＆電火連動",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_161",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_213",
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_236",
+        "r_6_s0_armor_266"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_503",
+        "r_6_s0_accessory_543",
+        "r_6_s0_accessory_458"
+      ],
+      "statPriority": "暴擊率 › 攻擊力 › 連擊傷害",
+      "upgradeNote": "6★ 飾品「反轉+」一次裝填 2 個強化彈匣大幅減少空窗；防具走共鳴水晶＋毀滅烙印＋寂靜之風＋狙擊+，站穩輸出即有極高秒傷。",
+      "bossTip": "滑步反轉補滿彈匣後站樁輸出吃滿狙擊+與寂靜之風，靠高暴率觸發連鎖閃電清雜兵。"
     }
   ],
   "longbowman": [
     {
+      "tier": 8,
       "title": "颶風內傷定點狙擊流",
       "styleTag": "超遠程狙擊・全隊暴率",
       "rating": "★★★★☆",
@@ -203,10 +325,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 追擊機率 › 強擊傷害",
       "upgradeNote": "S1 用「颶風+」取代舊版集中；防具可依需求改搭狙擊／吸血系防具符文。",
       "bossTip": "提前挑好最遠安全位站滿 3 秒觸發「狙擊術」常駐，別做無意義走位打斷被動。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：定點蓄力狙擊流",
+      "styleTag": "全6★白字過渡・超遠程強擊單點",
+      "rating": "★★★★☆",
+      "weaponId": "r_6_s0_weapon_178",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_213",
+        "r_6_s0_armor_236",
+        "r_6_s0_armor_215",
+        "r_6_s0_armor_252",
+        "r_6_s0_armor_248"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_446",
+        "r_6_s0_accessory_537",
+        "r_6_s0_accessory_547"
+      ],
+      "statPriority": "強擊傷害 › 暴擊率 › 施法／蓄力速度",
+      "upgradeNote": "長弓站最遠幾乎不吃傷，「翻湧迷霧」（或穩定的「千錘百鍊」／「決鬥+」）＋「狙擊+」＋「寂靜之風」＋「紅色盟約」四重站樁增傷極誇張！",
+      "bossTip": "找好安全點站在紅色盟約符文上拉滿蓄力，若常需要走位閃紅圈，武器可改「決鬥+」或「千錘百鍊」。"
     }
   ],
   "mage": [
     {
+      "tier": 8,
       "title": "三元素強化矢循環流",
       "styleTag": "範圍群傷・元素破防",
       "rating": "★★★★☆",
@@ -227,10 +373,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 技能威力 › 快速技能",
       "upgradeNote": "優先取得「隕石+」強化主力火海，神話防具「吞噬世界惡意」對元素持續傷加成極佳。",
       "bossTip": "養成火→冰→雷交替施放習慣，頻繁觸發 S1 大師徽章無視部分防禦的強化元素箭。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：三元素高頻施法流",
+      "styleTag": "全6★白字過渡・火冰雷全屬性覆蓋",
+      "rating": "★★★★☆",
+      "weaponId": "r_6_s0_weapon_158",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_229",
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_197",
+        "r_6_s0_armor_266"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_545",
+        "r_6_s0_accessory_529",
+        "r_6_s0_accessory_550"
+      ],
+      "statPriority": "暴擊率 › 施法速度 › 強擊／連擊傷害",
+      "upgradeNote": "魔法師同時具備火／冰／雷三元素，是全遊戲最容易把 6★「元素術士」三層吃滿的職業！武器用「千錘百鍊」或「翻湧迷霧」皆可。",
+      "bossTip": "輪流掛上灼傷、冰凍、觸電維持元素術士與共鳴水晶層數，魔力降到 50% 以下時自動吃滿濃縮魔力爆發。"
     }
   ],
   "firemage": [
     {
+      "tier": 8,
       "title": "過熱青焰核爆流",
       "styleTag": "AoE 清場第一・王戰雙強",
       "rating": "★★★★★",
@@ -251,10 +421,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 範圍強化 › 技能速度",
       "upgradeNote": "「吞噬世界惡意」完美吃滿灼傷元素持續傷增幅；群怪場合可將灰燼+換成火柱+。",
       "bossTip": "維持高熱量吃滿過熱 20% 減 CD，並在滿熱消耗後疊滿 5 層 +30% 攻擊力。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：燃燒烈焰火球核爆流",
+      "styleTag": "全6★白字過渡・灼傷高暴擊站樁",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_178",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_231",
+        "r_6_s0_armor_234",
+        "r_6_s0_armor_196",
+        "r_6_s0_armor_229",
+        "r_6_s0_armor_252"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_500",
+        "r_6_s0_accessory_507",
+        "r_6_s0_accessory_463"
+      ],
+      "statPriority": "暴擊率 › 施法速度 › 強擊傷害",
+      "upgradeNote": "火法 6★ 必配「火炬（+10%暴率）」＋「燃燒之心＋傾盆烈焰」經典火球套組，兼顧輸出與減傷！戈羅任務優先保底出 6★「絢爛」徽章。",
+      "bossTip": "先掛灼傷常駐火炬暴率，維持熱氣 50 以上轟強化烈焰火炮；進 S1 後再把防具逐步轉成覺醒增傷套。"
     }
   ],
   "icemage": [
     {
+      "tier": 8,
       "title": "水晶之劍循環流（法坦增傷）",
       "styleTag": "單體打王・團本熱門坦",
       "rating": "★★★★★",
@@ -275,10 +469,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 連擊傷害 › 強擊傷害",
       "upgradeNote": "團本開放後建議將「雪山」升級換成「蒼白閃光」；突擊隊長+挑釁可替全隊上易傷 +10%。",
       "bossTip": "用北風多放冰川裂刃頻繁挑釁，冰川+把王凍在領域內，存夠冰霜再用冰劍打出水晶之劍！"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：永凍碎冰法坦流",
+      "styleTag": "全6★白字過渡・冰凍追擊＋護盾控場",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_158",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_225",
+        "r_6_s0_armor_241",
+        "r_6_s0_armor_212",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_449",
+        "r_6_s0_accessory_454",
+        "r_6_s0_accessory_490"
+      ],
+      "statPriority": "攻擊力 › 技能追加打擊 › 暴擊率 › 防禦力",
+      "upgradeNote": "6★「永久凍土＋碎冰」是冰法最經典開荒連動，光靠走近就自動掛冰凍觸發追擊！搭配「均衡的守護者」攻防雙修，單刷／當分身極安逸。",
+      "bossTip": "貼近王維持永久凍土與冰劍層數，高壓紅圈開極光護盾硬扛或協助隊友吃招。"
     }
   ],
   "lightningmage": [
     {
+      "tier": 8,
       "title": "導管過充電高速引導流",
       "styleTag": "高頻雷擊・瞬蓄爆發",
       "rating": "★★★★☆",
@@ -299,10 +517,34 @@ window.MABI_BUILDS = {
       "statPriority": "快速技能 › 暴擊率 › 技能威力",
       "upgradeNote": "「導管+」務必最先取得以解決缺魔問題；雷霆+亦可依習慣改帶霹靂+。",
       "bossTip": "利用滿蓄力減引導 CD 8 秒，觸發免費 +100% 瞬蓄時立刻砸出雷霆／霹靂！"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：導管霹靂高頻感電流",
+      "styleTag": "全6★白字過渡・單體蓄力雷爆",
+      "rating": "★★★★☆",
+      "weaponId": "r_6_s0_weapon_178",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_229",
+        "r_6_s0_armor_252",
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_236"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_470",
+        "r_6_s0_accessory_552",
+        "r_6_s0_accessory_452"
+      ],
+      "statPriority": "施法／蓄力速度 › 暴擊率 › 強擊傷害",
+      "upgradeNote": "「導管+」解決魔力消耗並補額外範圍傷，「超自然+」大幅縮短霹靂落雷蓄力時間；若怕吃傷斷翻湧迷霧，武器改「千錘百鍊」。",
+      "bossTip": "先掛閃電導管再轟蓄力霹靂落雷，站在安全位吃滿狙擊+與共鳴水晶高層數。"
     }
   ],
   "healer": [
     {
+      "tier": 8,
       "title": "溢補轉傷萬能輔助流",
       "styleTag": "全隊擴散補・單刷組隊兩宜",
       "rating": "★★★★★",
@@ -323,10 +565,34 @@ window.MABI_BUILDS = {
       "statPriority": "智力（攻擊力）› 快速技能 › 暴擊率",
       "upgradeNote": "武器帶「遺忘+」可將波浪換成「悸動+」；「染黑光環」靠持續治療隊友直接抵銷受傷缺陷！偏輸出徽章換「遙遠之光」。",
       "bossTip": "升級獎勵卡選智力不選純恢復；多餘補量會自動打成傷害，進團本補血輸出兼顧。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：睿智減CD全能治癒流",
+      "styleTag": "全6★白字過渡・高頻補血＆溢補轉傷",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_186",
+      "emblemId": "r_6_s0_emblem_153",
+      "armorIds": [
+        "r_6_s0_armor_243",
+        "r_6_s0_armor_256",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_246",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_495",
+        "r_6_s0_accessory_535",
+        "r_6_s0_accessory_443"
+      ],
+      "statPriority": "冷卻縮減 › 攻擊力（直接拉高奶量與傷害） › 暴擊率",
+      "upgradeNote": "6★ 徽章「睿智（CD -18%）」超級保值，一路用到 S1 畢業都不用換！搭配「驚異+」普攻減 CD 與「神聖修養＋銀色尖塔」，開荒團本最搶手。",
+      "bossTip": "隨時維持生命連結與波浪+，空檔穿插普攻刷驚異+冷卻，補血同時疊滿神聖修養與銀色尖塔！"
     }
   ],
   "priest": [
     {
+      "tier": 8,
       "title": "團本純補守護流",
       "styleTag": "高難深淵／8人團本必備",
       "rating": "★★★★★",
@@ -349,6 +615,7 @@ window.MABI_BUILDS = {
       "bossTip": "長按召喚連結者牽住主力輸出或坦克，幫補血同時替隊友附加額外追傷！"
     },
     {
+      "tier": 8,
       "title": "神聖審判輸出流（單刷切換）",
       "styleTag": "記憶符文一鍵切輸出",
       "rating": "★★★★☆",
@@ -369,10 +636,34 @@ window.MABI_BUILDS = {
       "statPriority": "智力 › 暴擊率 › 技能威力",
       "upgradeNote": "利用 S1 記憶符文系統，打完團本一鍵換這套就能自己愉快單刷每日與深層。",
       "bossTip": "短按召喚連結者先幫目標掛易傷，再砸下聖戰+聖域與審判打爆發。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：團本睿智純補守護流",
+      "styleTag": "全6★白字過渡・高壓深淵／團本專精",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_186",
+      "emblemId": "r_6_s0_emblem_153",
+      "armorIds": [
+        "r_6_s0_armor_243",
+        "r_6_s0_armor_256",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_246",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_542",
+        "r_6_s0_accessory_523",
+        "r_6_s0_accessory_509"
+      ],
+      "statPriority": "冷卻縮減 › 攻擊力 › 治癒量 › 生存容錯",
+      "upgradeNote": "6★ 祭司徽章首選「睿智」（偏團隊增傷也可選「權能」），武器用「驚異+」（或「魔法探究者」）；「茉麗安的恩寵」避免補師吃招暴斃導致滅團。",
+      "bossTip": "開打先放召喚連結者與強化聖域穩住神聖力，王開大招全場掉血時交天堂之門拉滿血線。"
     }
   ],
   "monk": [
     {
+      "tier": 8,
       "title": "驚異因果無限重置流",
       "styleTag": "能打能補能淨化 T1",
       "rating": "★★★★★",
@@ -393,10 +684,34 @@ window.MABI_BUILDS = {
       "statPriority": "智力（攻擊優先）› 暴擊率 › 攻速／追擊",
       "upgradeNote": "6★ 武器「驚異+」或 8★「遺忘+／無限」皆為普攻減 CD 核心！防具搭「解決者+」拉高攻速手感起飛。",
       "bossTip": "「因果+」讓奔襲判定為普攻，邊瘋狂刷普攻減 CD 邊靠淨化守護陣保住全隊血線！"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：驚異因果高速真言流",
+      "styleTag": "全6★白字過渡・普攻刷新無限循環",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_186",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_243",
+        "r_6_s0_armor_215",
+        "r_6_s0_armor_256",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_464",
+        "r_6_s0_accessory_445",
+        "r_6_s0_accessory_466"
+      ],
+      "statPriority": "攻擊速度 › 暴擊率 › 冷卻縮減",
+      "upgradeNote": "6★ 修道士的核心靈魂就是「武器驚異+ × 飾品因果+」：因果+讓奔襲也視為普攻，狂刷全技能 -8% CD，一路暢通無阻過渡到 S1 遺忘+！",
+      "bossTip": "先點亮三真言打因果奔襲瘋狂刷新冷卻，觸發報應霹靂掌與光輝化身貼臉連段。"
     }
   ],
   "dark-wizard": [
     {
+      "tier": 8,
       "title": "黃昏時刻侵蝕主流（拘束＋墮落＋狂氣）",
       "styleTag": "韓服主流・長駐附身法傷",
       "rating": "★★★★★",
@@ -419,6 +734,7 @@ window.MABI_BUILDS = {
       "bossTip": "快速輪完儀式技能啟動「儀式：黃昏時刻」長駐滿侵蝕附身，務必留走位別被破防打斷狀態！"
     },
     {
+      "tier": 8,
       "title": "深淵榨取壓血核爆流（高風險變體）",
       "styleTag": "單體高上限・建議搭補師",
       "rating": "★★★★☆",
@@ -439,10 +755,34 @@ window.MABI_BUILDS = {
       "statPriority": "智力 › 暴擊率 › 追擊 › 暴擊傷害",
       "upgradeNote": "「榨取+」剩餘 HP 越低傷害越高，強烈建議搭配「不死」防具避免壓血時意外暴斃。",
       "bossTip": "有隊友祭司／治癒師保命時發揮最大威力，靠深淵之槍在附身期打出爆炸數字。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：通用雙攻＋共鳴過渡流",
+      "styleTag": "全6★白字過渡・無S0專屬飾品之過渡配法",
+      "rating": "★★★★☆",
+      "weaponId": "r_6_s0_weapon_158",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_248",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_2",
+        "r_6_s0_accessory_3",
+        "r_6_s0_accessory_4"
+      ],
+      "statPriority": "暴擊率 › 攻擊力 › 連擊／持續傷害",
+      "upgradeNote": "⚠️ 暗黑術士為 S1 新職業、沒有舊 S0 6★ 職業專屬飾品！若剛練此職還在 6★ 過渡期，先穿 6★ 武器／徽章／防具＋共通 6★ 獨特戒撐白值，並把所有飾品資源直接留給 S1 8★ 專屬飾品（拘束+／墮落+／狂氣+）！",
+      "bossTip": "暗黑術士偏壓血爆發，6★ 過渡期務必帶「茉麗安的恩寵」防自傷暴斃，盡快刷出 S1 8★ 三件專屬飾品即可質變。"
     }
   ],
   "bard": [
     {
+      "tier": 8,
       "title": "和弦忘我全能增益流",
       "styleTag": "全隊暴率暴傷 Buff",
       "rating": "★★★★★",
@@ -463,10 +803,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 快速技能 › 暴擊傷害",
       "upgradeNote": "S1 用「忘我+」取代舊版嘲弄／機智之一，變奏+亦可依場合改帶欺瞞+。",
       "bossTip": "盯緊紅藍綠樂想顏色觸發對應和弦曲，並常駐幫王掛「弱點暴露」放大全隊傷害。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：和弦急襲團隊增益流",
+      "styleTag": "全6★白字過渡・全隊 Buff＋穩定副輸出",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_188",
+      "emblemId": "r_6_s0_emblem_153",
+      "armorIds": [
+        "r_6_s0_armor_219",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_246"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_460",
+        "r_6_s0_accessory_478",
+        "r_6_s0_accessory_462"
+      ],
+      "statPriority": "冷卻縮減 › 暴擊率 › 技能速度",
+      "upgradeNote": "6★ 吟遊詩人組隊必穿專屬防具「戰慄樂想（+12%攻）」；徽章選「睿智」保 Buff 覆蓋（偏純輸出可換「絢爛」），武器「魔法探究者」或「千錘百鍊」都很順。",
+      "bossTip": "保持三連音和弦增益不斷，靠急襲+加速弦音射擊循環，團本與雙人組隊都非常搶手。"
     }
   ],
   "musician": [
     {
+      "tier": 8,
       "title": "終章調律豎琴爆發流",
       "styleTag": "遠程音樂主 C・高頻連擊",
       "rating": "★★★★★",
@@ -487,10 +851,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 技能威力 › 連擊傷害",
       "upgradeNote": "武器後期可升 8★「萬道水流／激怒+」；S1「調律+」讓氛圍循環流暢許多。",
       "bossTip": "疊滿弱化層數後卡進覺醒爆發期施放「終章+」技 5，打出樂師最高單體數字。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：終章速奏豎琴爆發流",
+      "styleTag": "全6★白字過渡・弱化疊層單體核爆",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_158",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_219",
+        "r_6_s0_armor_200",
+        "r_6_s0_armor_223",
+        "r_6_s0_armor_236",
+        "r_6_s0_armor_266"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_521",
+        "r_6_s0_accessory_455",
+        "r_6_s0_accessory_540"
+      ],
+      "statPriority": "暴擊率 › 攻擊力 › 技能速度",
+      "upgradeNote": "「毀滅烙印」不只觸發共鳴水晶，還能幫「終章+」多掛一層弱化效果！若本尊已練多劍職 Lv.40，6★ 武器直接上「千把劍」最頂。",
+      "bossTip": "用速奏漸強縮短演奏 CD，先鋪滿弱化狀態再用終章高潮打王單體爆發。"
     }
   ],
   "dancer": [
     {
+      "tier": 8,
       "title": "喝采轉換高速連舞流",
       "styleTag": "高機動近戰・越打越快",
       "rating": "★★★★☆",
@@ -511,10 +899,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 連擊傷害 › 攻擊速度",
       "upgradeNote": "S1 必換新飾品「轉換+」「腳步+」；防具搭「解決者+」與「不死」兼顧攻速與近戰容錯。",
       "bossTip": "在「優雅」與「熱情」間無縫切換保持層數不斷，利用腳步位移繞開王的正面扇形招。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：喝采清爽高速連舞流",
+      "styleTag": "全6★白字過渡・隊友追擊＋高機動連擊",
+      "rating": "★★★★☆",
+      "weaponId": "r_6_s0_weapon_161",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_219",
+        "r_6_s0_armor_217",
+        "r_6_s0_armor_258",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_461",
+        "r_6_s0_accessory_505",
+        "r_6_s0_accessory_497"
+      ],
+      "statPriority": "暴擊率 › 連擊傷害 › 攻擊速度",
+      "upgradeNote": "6★「清爽+」強化旋轉步後的普攻與攻速，跟「席捲狂風」與「平原流浪者」極度契合；「喝采+」讓隊友一起觸發追加攻擊，組隊貢獻度超高！",
+      "bossTip": "進場開喝采+幫全隊掛追擊，用移動舞步觸發平原流浪者繞背輸出，保持熱情風車不斷。"
     }
   ],
   "thief": [
     {
+      "tier": 8,
       "title": "毒霧爆炸流（韓服主流）",
       "styleTag": "單體打王・減 CD 劇毒引爆",
       "rating": "★★★★★",
@@ -535,10 +947,34 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 連擊傷害 › 強擊傷害",
       "upgradeNote": "武器「遺忘+」與「解決者+」攻速追擊連動極順，配合「暮色+」隱身減冷卻達成無空窗循環。",
       "bossTip": "先掛中毒再用「爆炸+」奇襲引爆；毒霧會跟著自己移動，王亂跑也照樣持續掉血！"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：毒霧暮色劇毒流",
+      "styleTag": "全6★白字過渡・貼身掛毒減CD循環",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_186",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_203",
+        "r_6_s0_armor_228",
+        "r_6_s0_armor_258",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_494",
+        "r_6_s0_accessory_487",
+        "r_6_s0_accessory_493"
+      ],
+      "statPriority": "暴擊率 › 中毒／連擊傷害 › 冷卻縮減",
+      "upgradeNote": "盜賊 6★ 必穿「冷酷勝負師（盜賊專屬）」與「潛伏者的外殼（中毒傷+30%）」；武器用「驚異+」搭「暮色+」隱身減 CD，過渡期就能打出超順手劇毒循環！",
+      "bossTip": "開毒霧貼著王走位疊毒，善用暮色隱身縮短冷卻兼規避仇恨，進 S1 後優先換 8★「爆炸+」質變。"
     }
   ],
   "fighter": [
     {
+      "tier": 8,
       "title": "遺忘無間連拳爆發流",
       "styleTag": "貼身硬派連招・極吃冷卻",
       "rating": "★★★★☆",
@@ -559,10 +995,34 @@ window.MABI_BUILDS = {
       "statPriority": "冷卻縮減 › 暴擊率 › 強擊傷害",
       "upgradeNote": "武器幾乎綁定「遺忘+」（或神話「無限」）；強擊+可依流派替換熱血+。",
       "bossTip": "善用後撤步閃招，開大招期打出高密度 5-4-4 或 5-5-5-4 連拳把弱點爆發打滿。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：驚異熱血無間連拳流",
+      "styleTag": "全6★白字過渡・極速減CD貼身連招",
+      "rating": "★★★★☆",
+      "weaponId": "r_6_s0_weapon_186",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_215",
+        "r_6_s0_armor_217",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_238",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_451",
+        "r_6_s0_accessory_483",
+        "r_6_s0_accessory_506"
+      ],
+      "statPriority": "冷卻縮減 › 暴擊率 › 強擊傷害",
+      "upgradeNote": "格鬥家最怕斷技能空窗，6★ 武器優先鎖定「驚異+」（普攻減全技能 CD，或先用「千錘百鍊」過渡）；防具「岩石巨人＋平原流浪者＋猛烈驟雨」把大招期爆發拉滿。",
+      "bossTip": "利用前進+突進觸發平原流浪者，大招期間吃滿猛烈驟雨 +30% 傷害狂打爆裂拳與熱血空翻踢！"
     }
   ],
   "dualblades": [
     {
+      "tier": 8,
       "title": "千針疾馳無呼吸連斬流",
       "styleTag": "極限攻速・4層氣泡強化",
       "rating": "★★★★★",
@@ -583,6 +1043,29 @@ window.MABI_BUILDS = {
       "statPriority": "暴擊率 › 連擊傷害 › 攻擊速度",
       "upgradeNote": "S1 以「千針+」替換舊版業傷，配合「解決者+」攻速把疾風氣息疊滿速度拉到極致。",
       "bossTip": "1～5 技疊滿 4 層疾風氣息即放強化爆發，注意長動畫連斬前先確認王沒有要出地板紅圈。"
+    },
+    {
+      "tier": 6,
+      "title": "全6★過渡：席捲疾馳高速連斬流",
+      "styleTag": "全6★白字過渡・高速攻速＆疾風資源循環",
+      "rating": "★★★★★",
+      "weaponId": "r_6_s0_weapon_161",
+      "emblemId": "r_6_s0_emblem_155",
+      "armorIds": [
+        "r_6_s0_armor_203",
+        "r_6_s0_armor_217",
+        "r_6_s0_armor_258",
+        "r_6_s0_armor_266",
+        "r_6_s0_armor_249"
+      ],
+      "accessoryIds": [
+        "r_6_s0_accessory_513",
+        "r_6_s0_accessory_533",
+        "r_6_s0_accessory_541"
+      ],
+      "statPriority": "暴擊率 › 連擊傷害 › 攻擊速度",
+      "upgradeNote": "雙刀 6★「席捲狂風」與「千錘百鍊」都很強，配「速行+」與「疾馳+」大幅加快疾風資源與冷卻循環；帶「茉麗安的恩寵」彌補長動畫連斬的近戰風險。",
+      "bossTip": "滑行狂怒觸發平原流浪者與疾馳+資源，疊滿氣泡後開怒號疾風加速全技能冷卻不斷斬！"
     }
   ]
 };

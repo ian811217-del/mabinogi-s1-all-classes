@@ -905,6 +905,39 @@
       color: #fff;
       border-color: #93c5fd;
     }
+    .sim-btn.preset-8 {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+    .sim-btn.preset-8:hover, .sim-btn.preset-8.active {
+      background: rgba(250, 204, 21, 0.28);
+      color: #fef08a;
+      border-color: #fde047;
+    }
+    .sim-btn.preset-6 {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+    .sim-btn.preset-6:hover, .sim-btn.preset-6.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+    .sim-build-note {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+    .sim-build-note.tier-6 { border-left-color: #ffffff; }
+    .sim-build-note.tier-8 { border-left-color: #fde047; }
     .sim-btn.danger {
       background: rgba(251, 113, 133, 0.14);
       color: var(--accent-rose);
@@ -1268,10 +1301,32 @@
       cursor: pointer;
     }
 
+    .build-tab-btn.tier-8 {
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fde047;
+    }
+
+    .build-tab-btn.tier-6 {
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
     .build-tab-btn.active {
       background: linear-gradient(135deg, #2563eb, #6d28d9);
       color: #fff;
       border-color: #93c5fd;
+    }
+
+    .build-tab-btn.tier-8.active {
+      background: rgba(250, 204, 21, 0.24);
+      color: #fef08a;
+      border-color: #fde047;
+    }
+
+    .build-tab-btn.tier-6.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-color: #ffffff;
     }
 
     @media (max-width: 600px) {
@@ -1303,8 +1358,8 @@
         <span class="badge badge-s1">S1 第一賽季</span>
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
-        <span class="badge badge-new">NEW 老手深淵專區＆全量 8★6★ 符文庫</span>
-        <span class="badge badge-ver">v6.2</span>
+        <span class="badge badge-new">NEW 全20職 8★黃字／6★白字 配裝建議</span>
+        <span class="badge badge-ver">v6.3</span>
       </div>
       <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
       <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派與 563 顆 8★／6★ 符文配裝模擬器。</p>
@@ -2238,14 +2293,16 @@
       </div>
 
       <div class="card">
-        <h2>🧪 我的 10 槽符文配裝模擬器（即時算整套能力值）</h2>
-        <p class="lead">先選職業，按「一鍵套用推薦流派」就能秒看整套加成，再點下方符文圖鑑自由替換手上現有的符文比對數值（設定會自動存在手機瀏覽器）！</p>
+        <h2>🧪 我的 10 槽符文配裝模擬器（含全 20 職 ★8 畢業 ＆ ★6 白字過渡建議）</h2>
+        <p class="lead">先選職業，點上方黃字 <strong class="star-8-txt">★8 畢業</strong> 或白字 <strong class="star-6-txt">★6 過渡</strong> 按鈕即可一鍵帶入整套推薦配裝並即時算數值，也能點下方符文圖鑑自由替換手上現有符文比對！</p>
 
         <div class="sim-top-bar">
           <select id="simClassSelect" class="sim-select" aria-label="選擇配裝職業"></select>
           <div id="simPresetBtns" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
           <button type="button" class="sim-btn danger" id="simClearBtn">🗑️ 清空 10 槽</button>
         </div>
+
+        <div id="simActiveBuildNote" class="sim-build-note" style="display:none;"></div>
 
         <div class="slot-groups" id="simSlots"></div>
 
@@ -2307,7 +2364,7 @@
     </section>
 
     <div class="footer">
-      v6.2 每日必做首頁 × 新手／老手深層深淵 × 全 20 職與 563 顆符文庫｜
+      v6.3 每日必做首頁 × 新手／老手深層深淵 × 全 20 職 8★／6★ 符文配裝模擬器｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -2619,9 +2676,13 @@
 
       const switcherHtml = builds.length > 1
         ? '<div class="build-tabs-row">' +
-            builds.map((item, bi) =>
-              '<button type="button" class="build-tab-btn' + (bi === modalBuildIdx ? ' active' : '') + '" data-mbuild="' + bi + '">流派 ' + (bi + 1) + '：' + escapeHtml(item.title) + '</button>'
-            ).join('') +
+            builds.map((item, bi) => {
+              const isSix = item.tier === 6;
+              const tierCls = isSix ? ' tier-6' : ' tier-8';
+              const prefix = isSix ? '★6 過渡｜' : '★8 畢業｜';
+              const shortTitle = item.title.replace(/^全6★過渡：/, '');
+              return '<button type="button" class="build-tab-btn' + tierCls + (bi === modalBuildIdx ? ' active' : '') + '" data-mbuild="' + bi + '">' + prefix + escapeHtml(shortTitle) + '</button>';
+            }).join('') +
           '</div>'
         : '';
 
@@ -2637,7 +2698,7 @@
       };
 
       return '<div class="modal-section" id="modalBuildSection">' +
-        '<h3>🎯 S1 推薦流派＆ 10 槽畢業配裝</h3>' +
+        '<h3>🎯 推薦流派＆ 10 槽配裝（含 <span class="star-8-txt">★8 畢業</span> ／ <span class="star-6-txt">★6 白字過渡</span>）</h3>' +
         switcherHtml +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
           '<div><strong style="color:#fff;font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
@@ -2859,6 +2920,7 @@
     const PAGE_SIZE = 36;
     const simClassSelect = document.getElementById('simClassSelect');
     const simPresetBtns = document.getElementById('simPresetBtns');
+    const simActiveBuildNote = document.getElementById('simActiveBuildNote');
     const simClearBtn = document.getElementById('simClearBtn');
     const simSlotsEl = document.getElementById('simSlots');
     const simStatGrid = document.getElementById('simStatGrid');
@@ -2885,6 +2947,7 @@
     let runeVisibleLimit = PAGE_SIZE;
     let selectedAttrTags = new Set();
     let simLoadoutsByClass = {};
+    let simActivePresetByClass = {};
 
     function loadSimStorage() {
       try {
@@ -2913,6 +2976,7 @@
       const builds = buildMap[classId] || [];
       const b = builds[buildIndex] || builds[0];
       if (!b) return;
+      simActivePresetByClass[classId] = buildIndex;
       simLoadoutsByClass[classId] = {
         weapon: b.weaponId || null,
         emblem: b.emblemId || null,
@@ -3019,14 +3083,39 @@
     function renderSimulator() {
       const ld = getCurrentLoadout();
 
-      // Preset buttons
+      // Preset buttons (distinguish ★8 yellow vs ★6 white transition)
       const builds = buildMap[simClassId] || [];
-      simPresetBtns.innerHTML = builds.map((b, bi) =>
-        '<button type="button" class="sim-btn primary" data-apply-preset="' + bi + '">⚡ 套用：' + escapeHtml(b.title) + '</button>'
-      ).join('');
+      const activeIdx = simActivePresetByClass[simClassId];
+      simPresetBtns.innerHTML = builds.map((b, bi) => {
+        const isSix = b.tier === 6;
+        const cls = isSix ? 'sim-btn preset-6' : 'sim-btn preset-8';
+        const act = (activeIdx === bi) ? ' active' : '';
+        const prefix = isSix ? '★6 過渡｜' : '★8 畢業｜';
+        const shortTitle = b.title.replace(/^全6★過渡：/, '');
+        return '<button type="button" class="' + cls + act + '" data-apply-preset="' + bi + '">' + prefix + escapeHtml(shortTitle) + '</button>';
+      }).join('');
       simPresetBtns.querySelectorAll('[data-apply-preset]').forEach(btn => {
         btn.addEventListener('click', () => applyBuildPresetToSim(simClassId, Number(btn.getAttribute('data-apply-preset')) || 0));
       });
+
+      // Show active preset advice banner when a preset matches or was selected
+      const activeBuild = (typeof activeIdx === 'number' && builds[activeIdx]) ? builds[activeIdx] : null;
+      if (simActiveBuildNote) {
+        if (activeBuild) {
+          const isSix = activeBuild.tier === 6;
+          simActiveBuildNote.style.display = 'block';
+          simActiveBuildNote.className = 'sim-build-note ' + (isSix ? 'tier-6' : 'tier-8');
+          simActiveBuildNote.innerHTML =
+            '<div style="margin-bottom:4px;"><strong class="' + (isSix ? 'star-6-txt' : 'star-8-txt') + '">' +
+              (isSix ? '★6 白字過渡建議' : '★8 黃字畢業建議') + '｜' + escapeHtml(activeBuild.title) +
+            '</strong> <span class="r-tag" style="margin-left:4px;">' + escapeHtml(activeBuild.styleTag) + '</span></div>' +
+            '<div><strong>屬性優先：</strong>' + escapeHtml(activeBuild.statPriority) + '</div>' +
+            '<div><strong>養成／升級建議：</strong>' + escapeHtml(activeBuild.upgradeNote) + '</div>' +
+            '<div><strong>實戰提醒：</strong>' + escapeHtml(activeBuild.bossTip) + '</div>';
+        } else {
+          simActiveBuildNote.style.display = 'none';
+        }
+      }
 
       // Slot groups
       const slotDefs = [
@@ -3202,6 +3291,7 @@
 
     simClassSelect.addEventListener('change', () => selectSimClass(simClassSelect.value, true));
     simClearBtn.addEventListener('click', () => {
+      delete simActivePresetByClass[simClassId];
       simLoadoutsByClass[simClassId] = { weapon: null, emblem: null, accessory: [], armor: [] };
       saveSimStorage();
       renderSimulator();
