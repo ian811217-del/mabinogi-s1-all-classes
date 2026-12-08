@@ -1220,7 +1220,7 @@
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
         <span class="badge badge-new">NEW 符文屬性圖鑑＆10槽配裝器</span>
-        <span class="badge badge-ver">v4.2</span>
+        <span class="badge badge-ver">v4.3</span>
       </div>
       <h1>《瑪奇 Mobile》新手指南 × 全 20 職流派 × 符文配裝站</h1>
       <p>專為剛入坑玩家與雙人開荒好友設計：涵蓋新手避坑、每日清單、屬性強化、生活深淵、20 職業深度流派解析，以及可即時加總能力值的「符文屬性圖鑑＆10 槽自由配裝模擬器」。</p>
@@ -1371,7 +1371,7 @@
         <h2>✅ 每日／每週必做互動清單（可打勾記錄）</h2>
         <p class="lead">每天上線不知從何開始？照這張表跟朋友一起清就對了！勾選狀態會自動保存在你的手機瀏覽器裡。</p>
         <div class="check-toolbar">
-          <span class="progress-pill" id="checkProgress">今日必做：0 / 10</span>
+          <span class="progress-pill" id="checkProgress">今日必做：0 / 7</span>
           <button type="button" class="reset-btn" id="resetChecklist">🔄 重置今日勾選</button>
         </div>
         <div class="checklist" id="dailyChecklist">
@@ -1424,36 +1424,36 @@
               <div class="check-desc">黑色坑洞每日最多挑戰 3 次（週一重置發放較多次數），<strong>紅色坑洞獎勵最好優先打滿</strong>；定時打野外王拿首殺獎勵與魔物討伐證明。</div>
             </div>
           </label>
-          <label class="check-row">
-            <input type="checkbox" data-id="d8" />
-            <div class="check-body">
-              <div class="check-title">8. 65 等進階：亡靈之塔（日 5 次）＆ 每週深淵副本</div>
-              <div class="check-desc">亡靈之塔卡層也能練手感；巴里深淵每週共享獎勵次數（通常 3 次），跟朋友挑戰能負荷的最高難度！</div>
-            </div>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" data-id="d9" />
-            <div class="check-body">
-              <div class="check-title">9. 堤爾克那「每日牛奶換聖水」（凱琳 → 梅文／安黛莉）</div>
-              <div class="check-desc">準備 10 牛奶去食品店找凱琳換 3 個全麥麵包 → 教會內找梅文用 1 麵包換 1 聖水 → 剩下 2 麵包累積滿 10 個找教會外安黛莉換 10 罐聖水！</div>
-            </div>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" data-id="d10" />
-            <div class="check-body">
-              <div class="check-title">10. 堤爾克那鐵匠「佛格斯」以物易物：合金鋼錠（每日必換）</div>
-              <div class="check-desc">找佛格斯用 <strong>鋼錠 ×2</strong> 兌換 <strong>合金鋼錠</strong>（每日限量 4 次），佛格斯以物易物中最賺、性價比最高的一檔！</div>
-            </div>
-          </label>
         </div>
 
         <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-color);">
           <div class="check-toolbar" style="margin-bottom:8px;">
             <h3 style="margin:0;color:var(--accent-cyan);font-size:0.98rem;">✨ 有空再做：選做加分項目（可做可不做）</h3>
-            <span class="progress-pill" id="optionalProgress" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:var(--accent-cyan);">選做加分：0 / 3</span>
+            <span class="progress-pill" id="optionalProgress" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:var(--accent-cyan);">選做加分：0 / 6</span>
           </div>
-          <p class="lead" style="margin-bottom:10px;font-size:0.84rem;">時間充裕、想多囤聖水或省去大量農生活材料時間再做即可，沒做也不會卡主線！</p>
+          <p class="lead" style="margin-bottom:10px;font-size:0.84rem;">時間充裕、想多囤聖水／鋼錠、衝 65 等高難或省去大量農生活材料時間再做即可，沒做也不會卡主線！</p>
           <div class="checklist" id="optionalChecklist">
+            <label class="check-row">
+              <input type="checkbox" data-id="d9" />
+              <div class="check-body">
+                <div class="check-title">［選做］堤爾克那「每日牛奶換聖水」（凱琳 → 梅文／安黛莉）</div>
+                <div class="check-desc">準備 10 牛奶去食品店找凱琳換 3 個全麥麵包 → 教會內找梅文用 1 麵包換 1 聖水 → 剩下 2 麵包累積滿 10 個找教會外安黛莉換 10 罐聖水！</div>
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-id="d10" />
+              <div class="check-body">
+                <div class="check-title">［選做］堤爾克那鐵匠「佛格斯」以物易物：合金鋼錠</div>
+                <div class="check-desc">找佛格斯用 <strong>鋼錠 ×2</strong> 兌換 <strong>合金鋼錠</strong>（每日限量 4 次），佛格斯以物易物中最賺、性價比最高的一檔！</div>
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-id="d8" />
+              <div class="check-body">
+                <div class="check-title">［選做］65 等進階：亡靈之塔（日 5 次）＆ 每週深淵副本</div>
+                <div class="check-desc">亡靈之塔卡層也能練手感；巴里深淵每週共享獎勵次數（通常 3 次），滿等後跟朋友挑戰能負荷的最高難度！</div>
+              </div>
+            </label>
             <label class="check-row">
               <input type="checkbox" data-id="o1" />
               <div class="check-body">
@@ -1518,7 +1518,7 @@
       </div>
 
       <div class="card">
-        <h2>🥛 每日牛奶換聖水完整流程（堤爾克那必跑）</h2>
+        <h2>🥛 每日牛奶換聖水完整流程（堤爾克那・有空推薦）</h2>
         <p class="lead">聖水用於裝備解咒與淨化黑色團塊，後期需求極大；每天順路跑一趟堤爾克那就能把便宜好拿的牛奶穩定轉成聖水：</p>
         <div class="roadmap">
           <div class="step-box">
@@ -1986,7 +1986,7 @@
     </section>
 
     <div class="footer">
-      v4.2 全 20 職深度流派 × 符文屬性圖鑑與配裝器｜
+      v4.3 全 20 職深度流派 × 符文屬性圖鑑與配裝器｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
