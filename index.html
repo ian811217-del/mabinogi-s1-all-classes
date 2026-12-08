@@ -1131,6 +1131,28 @@
     .rar-unique { background: rgba(251, 146, 60, 0.2); color: var(--accent-orange); border: 1px solid rgba(251, 146, 60, 0.55); }
     .rar-defect { background: rgba(251, 113, 133, 0.2); color: var(--accent-rose); border: 1px solid rgba(251, 113, 133, 0.5); }
 
+    /* In-game Star Color Convention: 6★ White vs 8★ Yellow */
+    .star-6-txt { color: #ffffff !important; }
+    .star-8-txt { color: #fde047 !important; }
+
+    .slot-chip.star-6 {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .slot-chip.star-8 {
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.6);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    .rune-card.star-6 { border-top: 2px solid rgba(255, 255, 255, 0.45); }
+    .rune-card.star-8 { border-top: 2px solid rgba(250, 204, 21, 0.65); }
+
+    .mini-pill-btn[data-rstar="6"] { color: #ffffff; }
+    .mini-pill-btn[data-rstar="8"] { color: #fde047; }
+
     .sub-filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1282,7 +1304,7 @@
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
         <span class="badge badge-new">NEW 全量 8★＆6★ 符文庫（563顆）</span>
-        <span class="badge badge-ver">v5.1</span>
+        <span class="badge badge-ver">v5.2</span>
       </div>
       <h1>《瑪奇 Mobile》新手指南 × 全 20 職流派 × 符文配裝站</h1>
       <p>專為剛入坑玩家與雙人開荒好友設計：涵蓋新手避坑、每日清單、屬性強化、生活深淵、20 職業深度流派解析，以及可即時加總能力值的「符文屬性圖鑑＆10 槽自由配裝模擬器」。</p>
@@ -2009,6 +2031,11 @@
           </thead>
           <tbody>
             <tr>
+              <td><strong class="hl-emerald">遊戲內字體顏色</strong></td>
+              <td><strong class="star-6-txt">6★ 白色字體（白字）</strong>：遊戲內 6 星符文以白字呈現，一眼可分辨。</td>
+              <td><strong class="star-8-txt">8★ 黃色字體（黃字）</strong>：遊戲內 8 星符文以黃字呈現；下方配裝模擬器與符文庫皆同步比照<strong>「6★ 白字／8★ 黃字」</strong>顯示！</td>
+            </tr>
+            <tr>
               <td><strong class="hl-gold">星級與品階上限</strong></td>
               <td>上限 <strong>6★ 橘色傳說</strong>（5★粉 → 6★橘），無神話品階。</td>
               <td>上限升至 <strong>8★</strong>：4★藍 → 5★藍 → 6★紫(菁英) → 7★粉(史詩) → 8★橘(傳說) → <strong class="hl-gold">8★金(神話，僅副本／秘術次元鑰掉落，無法煉金)</strong>。</td>
@@ -2087,8 +2114,8 @@
           <div class="pill-group" id="runeStarTabs">
             <span class="pill-group-lbl">星級：</span>
             <button type="button" class="mini-pill-btn active" data-rstar="all">全部（8★＋6★）</button>
-            <button type="button" class="mini-pill-btn" data-rstar="8">★8</button>
-            <button type="button" class="mini-pill-btn" data-rstar="6">★6</button>
+            <button type="button" class="mini-pill-btn" data-rstar="8">★8 黃字</button>
+            <button type="button" class="mini-pill-btn" data-rstar="6">★6 白字</button>
           </div>
           <div class="pill-group" id="runeSeasonTabs">
             <span class="pill-group-lbl">賽季：</span>
@@ -2117,7 +2144,7 @@
     </section>
 
     <div class="footer">
-      v5.1 全量 8★＆6★ 符文庫（563 顆）× 全 20 職流派配裝站｜
+      v5.2 全量 8★＆6★ 符文庫（563 顆・遊戲色標）× 全 20 職流派配裝站｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -2438,9 +2465,10 @@
       const renderRuneMini = r => {
         if (!r) return '';
         const rarCls = getRarityClass(r.rarity);
+        const starCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
         return '<div style="margin-bottom:6px;font-size:0.82rem;">' +
-          '<span class="rar-tag ' + rarCls + '" style="margin-right:5px;">' + escapeHtml(r.rarity + ' ★' + r.star + ' ' + r.season) + '</span>' +
-          '<strong style="color:#fff;">' + escapeHtml(r.name) + '</strong>' +
+          '<span class="rar-tag ' + rarCls + '" style="margin-right:5px;">' + escapeHtml(r.rarity + ' ' + r.season) + '</span>' +
+          '<strong class="' + starCls + '">' + escapeHtml(r.name) + ' ★' + r.star + '</strong>' +
           '<div style="color:var(--text-muted);font-size:0.77rem;margin-top:2px;">' + escapeHtml(r.effect) + '</div>' +
         '</div>';
       };
@@ -2456,8 +2484,8 @@
           '<div class="rune-slot-box"><strong class="slot-hd">🗡️ 武器 (1 槽)</strong>' + renderRuneMini(wRune) + '</div>' +
           '<div class="rune-slot-box"><strong class="slot-hd">🏅 徽章刻印 (1 槽)</strong>' + renderRuneMini(eRune) + '</div>' +
           '<div class="rune-slot-box"><strong class="slot-hd">💍 飾品・改造技能 (3 槽)</strong>' + accObjs.map(renderRuneMini).join('') + '</div>' +
-          '<div class="rune-slot-box"><strong class="slot-hd">🛡️ 防具 (5 槽)</strong>' + aRunes.map(r => '<span class="rune-pill alt" style="margin:0 4px 4px 0;display:inline-block;">' + escapeHtml(r.name) + ' ★' + r.star + '</span>').join('') +
-            '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">點上方「帶入配裝器」可逐顆檢視 8★／6★ 防具詳細屬性與替換比較！</div></div>' +
+          '<div class="rune-slot-box"><strong class="slot-hd">🛡️ 防具 (5 槽)</strong>' + aRunes.map(r => '<span class="slot-chip ' + (r.star === 8 ? 'star-8' : 'star-6') + '" style="margin:0 5px 5px 0;cursor:default;">' + escapeHtml(r.name) + ' ★' + r.star + '</span>').join('') +
+            '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">點上方「帶入配裝器」可逐顆檢視 8★黃字／6★白字 防具詳細屬性與替換比較！</div></div>' +
         '</div>' +
         '<div class="stat-summary-box">' +
           '<div class="stat-summary-head">' +
@@ -2851,9 +2879,9 @@
           const r = runeById[id];
           if (!r) return '';
           equippedObjs.push(r);
-          const mythicCls = r.rarity === '神話' ? ' mythic' : '';
-          return '<button type="button" class="slot-chip' + mythicCls + '" data-unequip-slot="' + def.key + '" data-unequip-id="' + escapeHtml(r.id) + '" title="點擊卸下">' +
-            escapeHtml(r.name) + ' <span style="font-size:0.7rem;opacity:0.8;">★' + r.star + '</span> <span style="opacity:0.75;">✕</span></button>';
+          const starCls = r.star === 8 ? ' star-8' : ' star-6';
+          return '<button type="button" class="slot-chip' + starCls + '" data-unequip-slot="' + def.key + '" data-unequip-id="' + escapeHtml(r.id) + '" title="點擊卸下">' +
+            escapeHtml(r.name) + ' <span style="font-size:0.72rem;font-weight:800;">★' + r.star + '</span> <span style="opacity:0.75;">✕</span></button>';
         }).join('');
 
         let emptyChips = '';
@@ -2983,7 +3011,9 @@
         }
 
         const card = document.createElement('div');
-        card.className = 'rune-card' + (isEquipped ? ' equipped' : '');
+        const starCardCls = r.star === 8 ? ' star-8' : ' star-6';
+        const starTxtCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
+        card.className = 'rune-card' + starCardCls + (isEquipped ? ' equipped' : '');
         const rarCls = getRarityClass(r.rarity);
         const defectBadge = r.hasDefect ? ' <span class="rar-tag rar-defect">有缺陷</span>' : '';
         const tagHtml = (r.tags || []).slice(0, 5).map(t => '<span class="r-tag">' + escapeHtml(t) + '</span>').join('');
@@ -2992,8 +3022,8 @@
         card.innerHTML =
           '<div>' +
             '<div class="rune-card-head">' +
-              '<span class="rune-card-name">' + escapeHtml(r.name) + '</span>' +
-              '<div><span class="rar-tag ' + rarCls + '">' + escapeHtml(r.rarity + ' ★' + r.star + ' ' + r.season) + '</span>' + defectBadge + '</div>' +
+              '<span class="rune-card-name ' + starTxtCls + '">' + escapeHtml(r.name) + ' <span style="font-size:0.8rem;">★' + r.star + '</span></span>' +
+              '<div><span class="rar-tag ' + rarCls + '">' + escapeHtml(r.rarity + ' ' + r.season) + '</span>' + defectBadge + '</div>' +
             '</div>' +
             '<div class="rune-effect-txt">' + escapeHtml(r.effect) + '</div>' +
           '</div>' +
