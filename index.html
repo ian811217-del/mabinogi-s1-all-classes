@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《瑪奇 Mobile》S1 第一賽季｜全6大系19職業總覽與符文配置攻略</title>
+  <title>《瑪奇 Mobile》S1 完整攻略站｜新手入門指南 × 全6大系19職業符文總覽</title>
   <style>
     :root {
       --bg-body: #0b1120;
       --bg-card: #151e32;
       --bg-card-alt: #1e293b;
+      --bg-inner: #0f172a;
       --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
       --accent-gold: #fbbf24;
       --accent-cyan: #38bdf8;
@@ -32,13 +34,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 14px;
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -48,11 +50,11 @@
       border: 1px solid rgba(192, 132, 252, 0.35);
       border-radius: 16px;
       padding: 22px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 
     .badge {
       display: inline-block;
@@ -66,21 +68,325 @@
     .badge-s1 { background: rgba(251, 191, 36, 0.2); color: var(--accent-gold); border: 1px solid var(--accent-gold); }
     .badge-count { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
     .badge-src { background: rgba(52, 211, 153, 0.2); color: var(--accent-emerald); border: 1px solid var(--accent-emerald); }
+    .badge-ver { background: rgba(192, 132, 252, 0.2); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
 
-    h1 { font-size: 1.48rem; color: #fff; margin-bottom: 6px; line-height: 1.3; }
-    .hero p { font-size: 0.9rem; color: #cbd5e1; }
+    h1 { font-size: 1.46rem; color: #fff; margin-bottom: 6px; line-height: 1.32; }
+    .hero p { font-size: 0.9rem; color: var(--text-sub); }
 
-    /* Search & Filter Bar */
+    /* Main Section Nav */
+    .main-nav {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      flex: 1 1 auto;
+      min-height: 40px;
+      background: var(--bg-card-alt);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .nav-btn:hover { color: #fff; border-color: var(--accent-cyan); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #2563eb, #6d28d9);
+      color: #fff;
+      border-color: #93c5fd;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Section Panels */
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-color);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h3 {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    p.lead {
+      font-size: 0.89rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .hl-gold { color: var(--accent-gold); font-weight: 700; }
+    .hl-cyan { color: var(--accent-cyan); font-weight: 700; }
+    .hl-emerald { color: var(--accent-emerald); font-weight: 700; }
+    .hl-purple { color: var(--accent-purple); font-weight: 700; }
+    .hl-rose { color: var(--accent-rose); font-weight: 700; }
+    .hl-orange { color: var(--accent-orange); font-weight: 700; }
+
+    /* Grids */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+      gap: 12px;
+    }
+
+    .info-grid.two-col {
+      grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+    }
+
+    .mini-card {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .mini-card.border-gold { border-top: 3px solid var(--accent-gold); }
+    .mini-card.border-cyan { border-top: 3px solid var(--accent-cyan); }
+    .mini-card.border-emerald { border-top: 3px solid var(--accent-emerald); }
+    .mini-card.border-purple { border-top: 3px solid var(--accent-purple); }
+    .mini-card.border-rose { border-top: 3px solid var(--accent-rose); }
+    .mini-card.border-orange { border-top: 3px solid var(--accent-orange); }
+
+    .mini-card p, .mini-card li {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+    }
+
+    .clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* Callouts */
+    .callout {
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-top: 12px;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+    }
+
+    .callout.warn {
+      background: rgba(251, 113, 133, 0.1);
+      border-left-color: var(--accent-rose);
+    }
+
+    .callout.tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left-color: var(--accent-emerald);
+    }
+
+    /* Roadmap Steps */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 12px;
+    }
+
+    .step-box {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .step-1 { background: rgba(52, 211, 153, 0.18); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.45); }
+    .step-2 { background: rgba(56, 189, 248, 0.18); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.45); }
+    .step-3 { background: rgba(251, 191, 36, 0.18); color: var(--accent-gold); border: 1px solid rgba(251, 191, 36, 0.45); }
+
+    /* Pitfall cards */
+    .pitfall-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pitfall-item {
+      background: var(--bg-inner);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      border-left: 4px solid var(--accent-rose);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+    }
+
+    .pitfall-title {
+      font-weight: 800;
+      color: var(--accent-rose);
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    /* Interactive Daily Checklist */
+    .check-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .progress-pill {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--accent-emerald);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--bg-card-alt);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .reset-btn:hover { color: #fff; border-color: var(--accent-rose); }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .check-row:hover { border-color: var(--accent-cyan); }
+    .check-row.checked { opacity: 0.62; border-color: rgba(52, 211, 153, 0.45); }
+    .check-row.checked .check-title { text-decoration: line-through; color: var(--accent-emerald); }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent-emerald);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-body { min-width: 0; flex: 1; }
+    .check-title { font-weight: 700; color: #fff; font-size: 0.91rem; margin-bottom: 2px; }
+    .check-desc { font-size: 0.83rem; color: var(--text-muted); }
+
+    /* Compact Table */
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin-top: 6px;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-color);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    th { background: #0b1120; color: var(--accent-cyan); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Search & Filter Bar (Classes Tab) */
     .control-panel {
-      background: rgba(21, 30, 50, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(21, 30, 50, 0.96);
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 16px;
-      position: sticky;
-      top: 8px;
-      z-index: 20;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
@@ -120,30 +426,6 @@
       color: #fff;
       border-color: #60a5fa;
     }
-
-    /* Section Card */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 18px 16px;
-      margin-bottom: 16px;
-    }
-
-    h2 {
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border-color);
-      color: var(--accent-gold);
-    }
-
-    .hl-gold { color: var(--accent-gold); font-weight: 700; }
-    .hl-cyan { color: var(--accent-cyan); font-weight: 700; }
-    .hl-emerald { color: var(--accent-emerald); font-weight: 700; }
-    .hl-purple { color: var(--accent-purple); font-weight: 700; }
-    .hl-rose { color: var(--accent-rose); font-weight: 700; }
-    .hl-orange { color: var(--accent-orange); font-weight: 700; }
 
     /* Class Grid */
     .class-grid {
@@ -199,7 +481,7 @@
     }
 
     .class-name {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: #fff;
       min-width: 0;
@@ -225,7 +507,7 @@
     .role-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
     .r-tag {
       background: #0b1120;
-      color: #cbd5e1;
+      color: var(--text-sub);
       font-size: 0.75rem;
       padding: 2px 7px;
       border-radius: 5px;
@@ -254,51 +536,58 @@
     }
 
     .note-mini {
-      background: #0f172a;
+      background: var(--bg-inner);
       border-left: 3px solid var(--accent-purple);
       padding: 7px 9px;
       border-radius: 5px;
       font-size: 0.82rem;
-      color: #cbd5e1;
+      color: var(--text-sub);
       margin-top: 8px;
     }
 
-    /* Compact Table */
-    table {
-      width: 100%;
-      table-layout: fixed;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-top: 6px;
+    /* Quick Jump CTA */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
     }
-    th, td {
-      padding: 9px 8px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid var(--border-color);
-      overflow-wrap: break-word;
-      word-break: break-word;
+
+    .jump-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
     }
-    th { background: #0b1120; color: var(--accent-cyan); }
-    tr:last-child td { border-bottom: none; }
+
+    .jump-btn:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
 
     .footer {
       text-align: center;
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 20px;
-      padding-bottom: 16px;
+      padding-bottom: 18px;
     }
 
     @media (max-width: 600px) {
       body { padding: 10px; }
       .hero { padding: 18px 14px; }
-      h1 { font-size: 1.28rem; }
+      h1 { font-size: 1.26rem; }
+      .main-nav { padding: 6px; gap: 5px; }
+      .nav-btn { font-size: 0.8rem; padding: 7px 8px; flex: 1 1 calc(50% - 6px); }
+      .nav-btn[data-section="classes"] { flex: 1 1 100%; }
       .card { padding: 14px 12px; }
       .control-panel { padding: 10px; }
       .search-box { font-size: 16px; }
       .tab-btn { font-size: 0.8rem; padding: 7px 10px; }
-      th, td { padding: 8px 6px; font-size: 0.84rem; }
+      th, td { padding: 8px 6px; font-size: 0.83rem; }
     }
   </style>
 </head>
@@ -307,511 +596,1113 @@
     <!-- Hero -->
     <div class="hero">
       <div class="badge-row">
-        <span class="badge badge-s1">S1 第一賽季版本</span>
-        <span class="badge badge-count">6 大職業系｜全 19 職業完整收錄</span>
-        <span class="badge badge-src">整合巴哈姆特、C.K.魁桑、韓服 S1 資料庫</span>
+        <span class="badge badge-s1">S1 第一賽季</span>
+        <span class="badge badge-src">新手 7 天完整上手</span>
+        <span class="badge badge-count">全 6 大系 19 職業＆符文</span>
+        <span class="badge badge-ver">v2.0 完整攻略版</span>
       </div>
-      <h1>《瑪奇 Mobile》S1 全職業總覽與畢業符文攻略</h1>
-      <p>涵蓋 S1 記憶符文／大師徽章機制、全 19 職業定位、飾品符文畢業配置、關鍵武器／防具連動與選職推薦。</p>
+      <h1>《瑪奇 Mobile》新手全系統指南 × S1 全職業攻略</h1>
+      <p>專為剛入坑玩家與雙人開荒好友設計：從轉職、貨幣、每日必做、屬性強化、生活掛機、深淵機制到全 19 職畢業符文一站查完。</p>
     </div>
 
-    <!-- S1 System Overview -->
-    <div class="card">
-      <h2>S1 第一賽季通用核心規則速覽</h2>
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 30%;">系統項目</th>
-            <th style="width: 70%;">S1 實戰關鍵解析</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong class="hl-gold">記憶中的符文</strong></td>
-            <td>取得並記憶 8 星傳說符文後，即可透過記憶刻印在同部位裝備間自由切換流派，無需擔心覆蓋損失；分解 8 星傳說或 7 星史詩失敗可集碎片保底未持有符文。</td>
-          </tr>
-          <tr>
-            <td><strong class="hl-cyan">通用徽章符文</strong></td>
-            <td><strong>輸出／坦克／吟遊／盜賊系：</strong>首選「8星 遙遠之光」（覺醒 20 秒暴率 +20%、暴傷 +50%）；過渡期皆用「燦爛徽章」。<br><strong>治療輔助向：</strong>視流派選「遙遠之光（偏輸出）」或「睿智／智慧（偏技能刷新與治療覆蓋）」。</td>
-          </tr>
-          <tr>
-            <td><strong class="hl-emerald">通用武器／防具符文</strong></td>
-            <td><strong>武器泛用神符：</strong>「萬道水流」（基礎攻 +15%，依職業等級最高再疊 20%）、「千把劍」（依已達成 40 級職業數疊攻最高 +24%）、「無名混沌」（+15 最高 +40% 攻）、「驚異+」（普攻減 CD 流核心）。<br><strong>防具覺醒套：</strong>「壓倒性力量」、「細膩手法」、「盲眼預言者」（減覺醒 CD 38 秒）、神話「染黑光環／暗影交織迴廊」。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <!-- Main Navigation -->
+    <nav class="main-nav" aria-label="攻略分類導覽">
+      <button type="button" class="nav-btn active" data-section="newbie">🌱 新手入門＆避坑</button>
+      <button type="button" class="nav-btn" data-section="daily">📅 每日必做＆貨幣</button>
+      <button type="button" class="nav-btn" data-section="growth">⚡ 屬性＆裝備強化</button>
+      <button type="button" class="nav-btn" data-section="life">🌿 生活＆副本組隊</button>
+      <button type="button" class="nav-btn" data-section="classes">⚔️ 全19職與符文</button>
+    </nav>
 
-    <!-- Search & Filter -->
-    <div class="control-panel">
-      <input type="text" id="searchInput" class="search-box" placeholder="🔍 輸入職業名稱、符文名稱或定位（例如：修道士、驚異、驚雷、輸出、坦克）..." aria-label="搜尋職業、符文或定位" />
-      <div class="filter-tabs" id="filterTabs">
-        <button type="button" class="tab-btn active" data-fam="all">全部 19 職</button>
-        <button type="button" class="tab-btn" data-fam="warrior">戰士系 (3)</button>
-        <button type="button" class="tab-btn" data-fam="archer">弓手系 (3)</button>
-        <button type="button" class="tab-btn" data-fam="mage">魔法師系 (4)</button>
-        <button type="button" class="tab-btn" data-fam="healer">治癒師系 (3)</button>
-        <button type="button" class="tab-btn" data-fam="bard">吟遊詩人系 (3)</button>
-        <button type="button" class="tab-btn" data-fam="thief">盜賊系 (3)</button>
-      </div>
-    </div>
-
-    <!-- 19 Classes Grid -->
-    <div class="class-grid" id="classGrid">
-
-      <!-- 戰士系 -->
-      <div class="class-card" data-fam="warrior">
-        <div>
-          <div class="class-header">
-            <span class="class-name">1. 戰士 (Warrior)</span>
-            <span class="fam-tag fam-warrior">戰士系｜劍盾</span>
+    <!-- ===================================================== -->
+    <!-- SECTION 1: 新手入門＆避坑                                -->
+    <!-- ===================================================== -->
+    <section id="sec-newbie" class="section-panel active">
+      <div class="card">
+        <h2>🌱 3 分鐘看懂《瑪奇 Mobile》核心特色</h2>
+        <p class="lead">這款遊戲跟傳統「綁死單一職業、只顧無腦抽卡農戰力」的手遊很不一樣，入坑前先搞懂這 3 個觀念就不會迷路：</p>
+        <div class="info-grid">
+          <div class="mini-card border-emerald">
+            <h3>1. 一角玩全職，不怕選錯！</h3>
+            <p>本作<strong>不綁定永久職業</strong>。完成第一次轉職後，只要<strong>更換對應武器</strong>（或從「個人資料 → 職業」切換）就能自由轉換職業，每個職業的等級與經驗都獨立完整保留。</p>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">前線坦克</span><span class="r-tag">頂尖破防</span><span class="r-tag">穩定近戰</span>
+          <div class="mini-card border-cyan">
+            <h3>2. 轉職無損繼承＆大師勳章</h3>
+            <p>首次轉職任務會繳交見習武器，但上面已刻印的<strong>符文與寶石會自動無損轉移</strong>。之後任意職業達 <strong>Lv.25 / 35 / 45 / 55 / 65</strong> 皆可領「職業大師勳章」，集滿 5 個可在杜巴頓學校找 NPC「阿蘭雯」換其他職業徽章。</p>
           </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">崩壞+</span>
-              <span class="rune-pill">突擊+</span>
-              <span class="rune-pill">霸氣+</span>
-              <span class="rune-pill alt">替換：極點+</span>
-            </div>
+          <div class="mini-card border-gold">
+            <h3>3. 65 等才是真正的開始</h3>
+            <p>前期 1～64 等都是熟悉世界與解鎖功能的衝刺期。前期裝備換很快，只要跟著主線升級，到了 57 等（深層地下城）與 65 等（深淵／亡靈之塔）才開始認真打造畢業裝！</p>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 以「崩壞+」取代舊版斬擊，配合蓄力突擊打出極高破防與單體爆發，新手容錯率最高。</div>
       </div>
 
-      <div class="class-card" data-fam="warrior">
-        <div>
-          <div class="class-header">
-            <span class="class-name">2. 大劍戰士 (Great Sword)</span>
-            <span class="fam-tag fam-warrior">戰士系｜雙手大劍</span>
+      <div class="card">
+        <h2>🗺️ 新手第一週成長路線圖（Lv.1 → Lv.65）</h2>
+        <div class="roadmap">
+          <div class="step-box">
+            <span class="step-tag step-1">第 1 階段｜Lv.1 ～ Lv.56</span>
+            <h3>全力推主線＋開啟全系統</h3>
+            <ul class="clean-list">
+              <li>主線優先度第一，盡快解鎖坐騎、副本、交易行與日常功能。</li>
+              <li>裝備直接穿任務送的或自動配裝，<strong>先別花金幣猛強化低階紫裝</strong>。</li>
+              <li>解支線任務進獵場時，<strong>記得取消左上角「銀幣消耗」</strong>。</li>
+              <li>順手找一個活躍公會加入，領公會商店與互助資源。</li>
+            </ul>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">範圍橫掃</span><span class="r-tag">蓄力重擊</span><span class="r-tag">高生存自回</span>
+          <div class="step-box">
+            <span class="step-tag step-2">第 2 階段｜Lv.57 ～ Lv.64</span>
+            <h3>解鎖深層地下城＋存資源</h3>
+            <ul class="clean-list">
+              <li>解鎖「每日免費商城商品」（約 54～57 等），記得每天滑下去免費領。</li>
+              <li>開啟<strong>深層地下城</strong>，消耗每 12 小時恢復的「魔族貢品」衝等兼刷史詩裝備。</li>
+              <li>確定主力職業後，把「升級獎勵卡」全面改成該職業主屬性。</li>
+              <li>開始利用活動／好友任務掛機練採集與生活技能。</li>
+            </ul>
           </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">彈力+</span>
-              <span class="rune-pill">狂戰士+</span>
-              <span class="rune-pill">截斷+</span>
-              <span class="rune-pill alt">過渡：會心+／旋轉+</span>
-            </div>
+          <div class="step-box">
+            <span class="step-tag step-3">第 3 階段｜Lv.65 滿等起飛</span>
+            <h3>史詩傳說裝備＋深淵組隊</h3>
+            <ul class="clean-list">
+              <li>開啟<strong>亡靈之塔</strong>（每日最多 5 次）與<strong>巴里深淵</strong>（週常頂級符文來源）。</li>
+              <li>目標換上史詩（粉）／傳說（橘）裝，配合聖水強化、鑲嵌可拆寶石與核心符文。</li>
+              <li>透過 S1 記憶符文與武器切換，開始兼修副職業（例如補師／多練近戰 40 等疊「千把劍」）。</li>
+            </ul>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>低投入高回報代表！復仇機制自帶高額攻擊力，彈力可加速其他技能蓄力階段，自動化表現極佳。</div>
       </div>
 
-      <div class="class-card" data-fam="warrior">
-        <div>
-          <div class="class-header">
-            <span class="class-name">3. 劍術士 (Swordmaster)</span>
-            <span class="fam-tag fam-warrior">戰士系｜單手劍術</span>
+      <div class="card">
+        <h2>🤝 你和朋友「雙人開荒」黃金職業搭配建議</h2>
+        <p class="lead">兩個人一起玩比單排舒服非常多！建議兩人錯開定位，不管解任務、刷深層還是進 4～8 人高難副本都能秒排：</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">雙人組合</th>
+              <th style="width: 70%;">為什麼推薦給新手好友？</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-emerald">治癒師／修道士<br>＋ 火焰術士／弩手</strong></td>
+              <td><strong>最推薦萬金油！</strong>一人負責補血護盾兼輸出（治癒師溢補會轉傷害、修道士能打能補），另一人負責清怪或單體爆發，兩人打野圖超省水，打團本自帶補師超搶手。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-cyan">冰霜術士（法坦）<br>＋ 弓手／長弓／樂師</strong></td>
+              <td><strong>最安逸控場流！</strong>冰霜術士有護盾、控場與挑釁扛傷，前期推圖極穩；搭配遠程輸出在後方安心打傷害，避免兩人全擠在近戰位一起吃王的範圍招。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-gold">大劍戰士<br>＋ 祭司／吟遊詩人</strong></td>
+              <td><strong>低投入穩推組！</strong>大劍戰士自帶回血與蓄力重擊、自動戰鬥表現優秀；搭祭司（純補／神聖雙流派）或吟遊詩人（全隊暴率暴傷 Buff）進高難團本幾乎保證有位子。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout tip">
+          <strong>💡 小提醒：</strong>因為隨時能換武器改職業，兩人完全不用壓力太大！前期覺得某職業手感不順（例如格鬥家／劍術士前期吃操作與裝備），隨時換一把法杖或大劍拓荒就好。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🚨 新手前 7 天絕對別踩的 7 大避坑紅線</h2>
+        <div class="pitfall-list">
+          <div class="pitfall-item">
+            <div class="pitfall-title">1. 解支線進獵場沒關「銀幣消耗」</div>
+            銀幣就是本作的體力！推主線必花沒問題，但解支線任務進獵場時，務必點左上角<strong>取消勾選銀幣消耗</strong>，不然體力全白白浪費在沒經驗補貼的支線地圖。
           </div>
-          <div class="role-tags">
-            <span class="r-tag">單體爆發</span><span class="r-tag">劍氣疊層</span><span class="r-tag">高操作上限</span>
+          <div class="pitfall-item">
+            <div class="pitfall-title">2. 65 等前把金幣狂砸在強化紫裝</div>
+            滿等前裝備淘汰速度極快，前期金幣非常吃緊，留給技能、必要消耗與 57～65 等刷到的粉裝（史詩）／橘裝（傳說）再衝強化。
           </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">貫通+ (技1)</span>
-              <span class="rune-pill">平靜+ (技4)</span>
-              <span class="rune-pill">一閃+ (技5)</span>
-              <span class="rune-pill alt">短期：猛烈+</span>
-            </div>
+          <div class="pitfall-item">
+            <div class="pitfall-title">3. 把不需要的裝備直接賣商店</div>
+            舊裝備賣商店沒多少錢，請一律優先<strong>「分解」</strong>，回收強化碎片與符文材料，這才是後期養成關鍵。
+          </div>
+          <div class="pitfall-item">
+            <div class="pitfall-title">4. 亂分解或合成紫色／橘色飾品符文</div>
+            飾品符文常直接決定職業核心機制，許多紫色（菁英）符文用到滿等依然是關鍵！另留意 NPC 送的「100% 成功合成任務」，務必留給最難出的核心徽章／符文。
+          </div>
+          <div class="pitfall-item">
+            <div class="pitfall-title">5. 一口氣把所有銀幣箱、貢品箱、材料箱全開光</div>
+            銀幣上限 100、魔族貢品上限 10，滿了就停止自然恢復！而且<strong>各種箱子在未打開前「重量為 0」</strong>，放包包存著，要打本或要製作時再開。
+          </div>
+          <div class="pitfall-item">
+            <div class="pitfall-title">6. 身上塞滿料理與雜物導致「超重懲罰」</div>
+            負重超標會大幅降低移速與攻擊力、<strong>無法採集</strong>甚至不能進部分副本！料理重量約是原料的 5 倍，身上留 5～10 份常用即可，其餘丟倉庫或給分身保管。
+          </div>
+          <div class="pitfall-item">
+            <div class="pitfall-title">7. 升級獎勵卡隨便選、或補師只點「恢復力」</div>
+            技能傷害與治療量有 70% 以上看「職業主屬性轉化的基礎攻擊力」，定職後務必全面換成該職業主屬性卡片！
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>透過「平靜+」消耗專注疊滿 10 層劍氣（最高 +110% 增傷），技能特化優先洗滿 4 技秘劍、5 技看破、6 技一閃至 30 等。</div>
+        <div class="jump-bar">
+          <button type="button" class="jump-btn" data-jump="daily">👉 下一步：看每日必做＆貨幣用法</button>
+          <button type="button" class="jump-btn" data-jump="classes">👉 直接查 19 職業＆符文配置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 2: 每日必做＆貨幣商店                             -->
+    <!-- ===================================================== -->
+    <section id="sec-daily" class="section-panel">
+      <div class="card">
+        <h2>✅ 每日／每週必做互動清單（可打勾記錄）</h2>
+        <p class="lead">每天上線不知從何開始？照這張表跟朋友一起清就對了！勾選狀態會自動保存在你的手機瀏覽器裡。</p>
+        <div class="check-toolbar">
+          <span class="progress-pill" id="checkProgress">今日進度：0 / 8</span>
+          <button type="button" class="reset-btn" id="resetChecklist">🔄 重置今日勾選</button>
+        </div>
+        <div class="checklist" id="dailyChecklist">
+          <label class="check-row">
+            <input type="checkbox" data-id="d1" />
+            <div class="check-body">
+              <div class="check-title">1. 領取「商城每日免費商品」</div>
+              <div class="check-desc">進商城往下滑可免費選一項（時裝、愛心幣、染色劑等；約 54～57 等主線解鎖後每天必拿）。</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d2" />
+            <div class="check-body">
+              <div class="check-title">2. 德卡商店購買「每日銀幣箱」</div>
+              <div class="check-desc">每天可用 120 德卡買 10 個銀幣，性價比極高，推進地下城與獵場必備。</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d3" />
+            <div class="check-body">
+              <div class="check-title">3. 消化「銀幣」（體力別卡滿 100）</div>
+              <div class="check-desc">每 30 分鐘回 1 個、上限 100；下線前記得花在地下城、狩獵場或採集，別讓它溢滿停回。</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d4" />
+            <div class="check-body">
+              <div class="check-title">4. 打當日「週幾地下城」至少 1 次</div>
+              <div class="check-desc">依星期開放不同資源副本（例：週一／四閃耀洞穴刷金幣、週二／五璀璨宅邸刷寶石，其餘產催化劑）。</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d5" />
+            <div class="check-body">
+              <div class="check-title">5. 消耗「魔族貢品」刷深層地下城（57 等解鎖）</div>
+              <div class="check-desc">每 12 小時回 1 個、上限 10 個；衝向 65 等與刷史詩／傳說裝的主要管道，別讓貢品卡滿。</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d6" />
+            <div class="check-body">
+              <div class="check-title">6. 解「每日任務」至少 6 項</div>
+              <div class="check-desc">挑最輕鬆的 6 個任務完成，把三階段日常獎勵全部領滿。</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d7" />
+            <div class="check-body">
+              <div class="check-title">7. 黑色坑洞（日 1 次）＆ 野外首領（12 / 18 / 20 / 22 點）</div>
+              <div class="check-desc">黑色坑洞累積徽章與秘術骰資源；定時打野外王拿首殺獎勵與魔物討伐證明。</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d8" />
+            <div class="check-body">
+              <div class="check-title">8. 65 等進階：亡靈之塔（日 5 次）＆ 每週深淵副本</div>
+              <div class="check-desc">亡靈之塔卡層也能練手感；巴里深淵每週共享獎勵次數（通常 3 次），跟朋友挑戰能負荷的最高難度！</div>
+            </div>
+          </label>
+        </div>
       </div>
 
-      <!-- 弓手系 -->
-      <div class="class-card" data-fam="archer">
-        <div>
-          <div class="class-header">
-            <span class="class-name">4. 弓手 (Archer)</span>
-            <span class="fam-tag fam-archer">弓手系｜短弓</span>
+      <div class="card">
+        <h2>💰 遊戲 6 大貨幣白話圖鑑（不再搞混）</h2>
+        <div class="info-grid">
+          <div class="mini-card border-gold">
+            <h3>🪙 金幣（Gold）</h3>
+            <p><strong>用途：</strong>修裝、裝備強化、生活製作、買 NPC 基礎耗材與金幣商店。</p>
+            <p style="margin-top:4px;"><strong>來源：</strong>主支線任務、委託公告板、週一／四「閃耀洞穴」。後期極缺，前期省著用。</p>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">高機動風箏</span><span class="r-tag">單體優勢</span><span class="r-tag">移速轉攻擊</span>
+          <div class="mini-card border-cyan">
+            <h3>⚪ 銀幣（Silver Coin）＝體力</h3>
+            <p><strong>用途：</strong>進一般地下城與狩獵場的核心體力。</p>
+            <p style="margin-top:4px;"><strong>規則：</strong>每 30 分鐘回 1 個、上限 100。銀幣箱先放包包，要刷圖再開。</p>
           </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">隼+</span>
-              <span class="rune-pill">錨+</span>
-              <span class="rune-pill">席捲+</span>
-              <span class="rune-pill alt">可選：致命性+／靈巧+</span>
-            </div>
+          <div class="mini-card border-purple">
+            <h3>🟣 魔族貢品＝深層門票</h3>
+            <p><strong>用途：</strong>57 等解鎖的「深層地下城」入場券，掉史詩／傳說裝與大量經驗。</p>
+            <p style="margin-top:4px;"><strong>規則：</strong>每 12 小時回 1 個、上限 10 個，記得定期消耗別溢出。</p>
+          </div>
+          <div class="mini-card border-emerald">
+            <h3>💎 德卡（Ducat）＝流通硬幣</h3>
+            <p><strong>用途：</strong>買每日銀幣箱、交易所向玩家買外觀／套組、改名券等。</p>
+            <p style="margin-top:4px;"><strong>來源：</strong>交易所賣生活材料賺取、任務與活動（無課也能存！）。</p>
+          </div>
+          <div class="mini-card border-rose">
+            <h3>❤️ 愛心幣（Heart Coin）</h3>
+            <p><strong>用途：</strong>在村莊旅館／貓咪商人換<strong>擴充背包</strong>（解負重超重要！）與<strong>每週特價聖水</strong>（裝備解咒必備）。</p>
+            <p style="margin-top:4px;"><strong>來源：</strong>支線、NPC 互動與每日免費商城。</p>
+          </div>
+          <div class="mini-card border-orange">
+            <h3>✨ M 幣 / 商城點數</h3>
+            <p><strong>用途：</strong>通行證、特惠禮包與高階時裝套組。</p>
+            <p style="margin-top:4px;"><strong>建議：</strong>無課微課切勿衝動抽時裝，先善用免費管道與交易所德卡累積資源。</p>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1「席捲+」優先級大幅躍升為核心；武器適合搭配「席捲狂風」（普攻疊攻）或「萬道水流」。</div>
       </div>
 
-      <div class="class-card" data-fam="archer">
-        <div>
-          <div class="class-header">
-            <span class="class-name">5. 弩手 (Crossbowman)</span>
-            <span class="fam-tag fam-archer">弓手系｜連弩</span>
+      <div class="card">
+        <h2>🛒 各大商店必買與避雷對照表</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">商店項目</th>
+              <th style="width: 22%;">推薦程度</th>
+              <th style="width: 48%;">購買建議說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-emerald">商城每日免費禮包</strong></td>
+              <td><strong class="hl-emerald">★★★★★ 必領</strong></td>
+              <td>每天登入往下滑免費領取，零成本累積時裝／愛心幣／染色劑。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-cyan">每日銀幣箱（德卡）</strong></td>
+              <td><strong class="hl-emerald">★★★★★ 必買</strong></td>
+              <td>120 德卡換 10 銀幣，前期推圖與後期刷本都很值。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-rose">旅館 NPC 背包／聖水（愛心幣）</strong></td>
+              <td><strong class="hl-emerald">★★★★★ 必買</strong></td>
+              <td>先換冒險／工具背包解決負重爆倉；每週特價聖水固定囤起來供日後強化解咒。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-gold">破碎的寶石寶箱（金幣）</strong></td>
+              <td><strong class="hl-gold">★★★☆☆ 看財力</strong></td>
+              <td>每日可用金幣購買合成高階寶石；前期缺金幣可先跳過，金幣充裕後再買滿。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-purple">每週魔族貢品箱（德卡）</strong></td>
+              <td><strong class="hl-orange">★★★☆☆ 階段性</strong></td>
+              <td>57～65 等急著衝等解地圖可考慮；滿等後多數玩家更建議存德卡在交易所買高性價比套組。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 3: 屬性、裝備強化與養成系統                        -->
+    <!-- ===================================================== -->
+    <section id="sec-growth" class="section-panel">
+      <div class="card">
+        <h2>📊 五大核心屬性白話詳解（別再點錯！）</h2>
+        <p class="lead">每把武器都有指定的主／副屬性。打開角色介面（PC 版 C 鍵）即可查看你的「升級獎勵卡」與屬性來源：</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">主屬性</th>
+              <th style="width: 38%;">影響的下級能力</th>
+              <th style="width: 40%;">實戰白話解釋</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-rose">力量 (STR)</strong></td>
+              <td>強擊強化、傷害減少、破防</td>
+              <td>近戰物理核心；<strong>「破防」不是無視防禦</strong>，而是對破防判定與無防備狀態敵人的額外增傷；「強擊」是單次高傷達標時的爆發判定。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-emerald">技巧／敏捷 (DEX)</strong></td>
+              <td>連擊強化、連段強化、快速攻擊</td>
+              <td>弓手、弩手、盜賊等高頻輸出關鍵，縮短普攻週期並提高連擊／連段傷害。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-cyan">智力 (INT)</strong></td>
+              <td>範圍強化、技能威力、快速技能</td>
+              <td>法師與部分法傷職業核心，提升多重打擊範圍傷、技能威力並加快施法／蓄力手感。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-gold">幸運 (LUK)</strong></td>
+              <td>暴擊、追擊、要害迴避</td>
+              <td>機率型爆發與保命屬性，提升暴擊率／暴傷與額外追擊觸發機率。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-purple">意志 (WIL)</strong></td>
+              <td>追加體力、恢復力、絕招</td>
+              <td>增加血量、恢復量與絕招傷害／資源累積，適合坦克與輔助副屬性搭配。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout warn">
+          <strong>⚠️ 新手最常踩的屬性迷思：</strong>別把補師的升級獎勵卡全選「恢復力」！實測<strong>基礎攻擊力（來自職業主屬性與武器）佔了技能傷害與補量的 70% 以上</strong>，次要屬性（如恢復力、範圍）只佔約 30%。定職後，升級獎勵卡永遠優先全換成該職業的<strong>主屬性</strong>！
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ 裝備養成四本柱（強化／寶石／符文一次懂）</h2>
+        <div class="info-grid two-col">
+          <div class="mini-card border-gold">
+            <h3>1. 裝備挑選與替換順序</h3>
+            <ul class="clean-list">
+              <li><strong>取得來源：</strong>地下城、狩獵場、生活製作、秘術骰。</li>
+              <li><strong>挑選標準：</strong>優先看<strong>基礎攻防高</strong>、<strong>寶石鑲嵌槽位多</strong>的裝備。</li>
+              <li><strong>過渡原則：</strong>65 等前穿主線／系統裝即可，57～65 等開始集中刷<strong>史詩（粉）</strong>與<strong>傳說（橘）</strong>裝。</li>
+            </ul>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">中近程砲台</span><span class="r-tag">BOSS 爆發天花板</span><span class="r-tag">單群兼備</span>
+          <div class="mini-card border-rose">
+            <h3>2. 星級強化、詛咒與「聖水」</h3>
+            <ul class="clean-list">
+              <li>強化與性能改善時可能觸發<strong>詛咒機制</strong>，會導致能力值下降。</li>
+              <li><strong>正確衝裝方式：</strong>平時先用愛心幣在旅館 NPC 買每週特價「聖水」囤著，等準備好足夠聖水再一口氣強化或統一解咒！</li>
+              <li>詞條洗練優先找：<strong>暴擊率、多重攻擊、攻擊力／傷害增加</strong>。</li>
+            </ul>
           </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">連鎖+</span>
-              <span class="rune-pill">散彈+</span>
-              <span class="rune-pill">火藥+</span>
-              <span class="rune-pill alt">電弩流：反轉+／觸電+</span>
-            </div>
+          <div class="mini-card border-cyan">
+            <h3>3. 寶石系統（全遊戲最保值！）</h3>
+            <ul class="clean-list">
+              <li>寶石提供固定屬性加成，且<strong>可以自由免費拆卸、重複使用</strong>！</li>
+              <li>換高階裝備或切換其他職業時直接拔過去裝，完全不浪費。</li>
+              <li>週二／五打「璀璨宅邸」或野外不祥結界拿寶石箱；同種寶石可合成升階，亦支援「異種寶石合成術」。</li>
+            </ul>
+          </div>
+          <div class="mini-card border-purple">
+            <h3>4. 符文刻印（戰力與玩法靈魂）</h3>
+            <ul class="clean-list">
+              <li><strong>武器／防具／飾品</strong>各有獨立符文槽，其中<strong>飾品符文</strong>常直接改寫技能機制與輸出循環！</li>
+              <li><strong>S1 記憶中的符文：</strong>取得並記憶 8 星傳說符文後，可在同部位自由切換流派不怕覆蓋。</li>
+              <li><strong>多職聯動「千把劍」：</strong>把多個劍類／近戰職業練到 40 等可疊加全域攻擊力（最多 6 層），後期換武器就能邊玩邊疊！</li>
+            </ul>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 韓服主流採用「連鎖+散彈+火藥」；若走獵系／破防流，韓服推薦搭配防具符文「鉤爪+」（破防傷 +24%）。</div>
       </div>
 
-      <div class="class-card" data-fam="archer">
-        <div>
-          <div class="class-header">
-            <span class="class-name">6. 長弓兵 (Longbowman)</span>
-            <span class="fam-tag fam-archer">弓手系｜長弓狙擊</span>
+      <div class="card">
+        <h2>📱 手機遊玩流暢度與操作手感優化</h2>
+        <div class="info-grid two-col">
+          <div class="mini-card border-emerald">
+            <h3>畫面幀率與團戰防卡頓</h3>
+            <p>多人副本或法師大範圍特效同時炸開時容易掉幀。建議設定把 <strong>FPS（幀率）調高</strong>，若手機發熱則適度調低「同屏他人特效」、「陰影品質」與「遠景細節」，躲王招反應會順非常多。</p>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">最遠射程</span><span class="r-tag">定點蓄力狙擊</span><span class="r-tag">全隊暴率 Buff</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">超音波+</span>
-              <span class="rune-pill">颶風+</span>
-              <span class="rune-pill">內傷+</span>
-            </div>
+          <div class="mini-card border-cyan">
+            <h3>覺得技能蓄力卡手？</h3>
+            <p>蓄力或普攻銜接不順，通常是「快速技能」或「快速攻擊」數值偏低。可優先透過對應主屬性（智力／敏捷）與縮短發生週期的符文來改善手感。</p>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 以新符文「颶風+」替換舊版集中，配合「內傷+」疊加創傷流血，防具可搭「狙擊+」與「吸血+」。</div>
       </div>
+    </section>
 
-      <!-- 魔法師系 -->
-      <div class="class-card" data-fam="mage">
-        <div>
-          <div class="class-header">
-            <span class="class-name">7. 魔法師 (Mage)</span>
-            <span class="fam-tag fam-mage">魔法師系｜三元素</span>
+    <!-- ===================================================== -->
+    <!-- SECTION 4: 生活、負重、深淵副本與社群玩法                   -->
+    <!-- ===================================================== -->
+    <section id="sec-life" class="section-panel">
+      <div class="card">
+        <h2>🌿 生活技能全解析（採集 → 加工 → 製作）</h2>
+        <p class="lead">《瑪奇 Mobile》有高達 20 種生活技能，不只情懷滿滿，做出的裝備、料理、藥水與原物料也是賺德卡與補強戰力的重要來源：</p>
+        <div class="info-grid">
+          <div class="mini-card border-emerald">
+            <h3>Step 1｜採集（Collection）</h3>
+            <p>包含伐木、採礦、藥草、剪羊毛、收割、鋤地、昆蟲採集、釣魚等。</p>
+            <ul class="clean-list">
+              <li>出門前多在雜貨店買幾把工具備用，壞了可回鐵匠鋪修理。</li>
+              <li><strong>生皮／皮革類</strong>需求極大且有限購，平時路過 NPC（如瓦爾特、麥爾坎）記得把限購買滿！</li>
+            </ul>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">三元素交替</span><span class="r-tag">大師徽章強化矢</span><span class="r-tag">破防＋群傷</span>
+          <div class="mini-card border-cyan">
+            <h3>Step 2｜加工（Processing）</h3>
+            <p>把原物料做成半成品（木材、金屬、布料、皮革、藥品、食材加工）。</p>
+            <ul class="clean-list">
+              <li>點人物介面可<strong>自動尋路</strong>找對應加工台與 NPC。</li>
+              <li>設施等級提升後可解鎖更高階產物（如銀合金錠等）。</li>
+            </ul>
           </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">雷鳴+</span>
-              <span class="rune-pill">隕石+</span>
-              <span class="rune-pill">霜刺+</span>
-              <span class="rune-pill alt">輔助向：山崩+</span>
-            </div>
+          <div class="mini-card border-gold">
+            <h3>Step 3｜製作（Crafting）</h3>
+            <p>消耗半成品產出成品並提升熟練度：</p>
+            <ul class="clean-list">
+              <li>鍛造／木工／魔法工藝 → 武器</li>
+              <li>輕甲／重甲／布衣製作 → 防具</li>
+              <li>手工藝 → 飾品與工具</li>
+              <li>藥水調製／料理 → 補品與 Buff 食物</li>
+            </ul>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 大師徽章將被動替換為「元素魔法組合」，交替施放不同屬性魔法會額外發射無視部分防禦的強化元素箭。</div>
+        <div class="callout tip">
+          <strong>🛏️ 懶人必學！生活技能「睡覺掛機」技巧：</strong><br>
+          不要傻傻全程手動砍樹挖礦！打開<strong>「活動介面」</strong>找【製作、收集、飾品】指定次數任務（例如 400 次／1,500 次採集引導），或利用<strong>「好友合作任務」</strong>的採集引導，買足採集工具後開啟自動掛機，睡醒生活等級就飆升！
+        </div>
       </div>
 
-      <div class="class-card" data-fam="mage">
-        <div>
-          <div class="class-header">
-            <span class="class-name">8. 火焰術士 (Fire Mage)</span>
-            <span class="fam-tag fam-mage">魔法師系｜火系爆發</span>
+      <div class="card">
+        <h2>🎒 負重爆倉解法 ＆ 拍賣場賺德卡心法</h2>
+        <div class="info-grid two-col">
+          <div class="mini-card border-orange">
+            <h3>四大減重＆擴倉神技</h3>
+            <ul class="clean-list">
+              <li><strong>箱子不開＝0 重量：</strong>材料箱、料理箱要用再開。</li>
+              <li><strong>料理與淘汰裝最重：</strong>料理只帶 5～10 份，舊裝直接分解。</li>
+              <li><strong>愛心幣買背包：</strong>去旅館／貓咪商人換冒險背包、工具背包（可讓特定工具重量歸零），另解鎖「安心裝置」加 20 負重。</li>
+              <li><strong>分身當行動倉庫：</strong>練 1 隻分身到約 <strong>23 等</strong>開共用保管箱／銀行，大量採集原物料全交給分身存！</li>
+            </ul>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">AoE 清怪第一</span><span class="r-tag">過熱減 CD</span><span class="r-tag">穩定灼傷</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">噴發+</span>
-              <span class="rune-pill">青焰+</span>
-              <span class="rune-pill">灰燼+ 或 火柱+</span>
-            </div>
+          <div class="mini-card border-gold">
+            <h3>拍賣場／交易行賺錢提醒</h3>
+            <ul class="clean-list">
+              <li>掛機採集多的木材、礦石、皮革加工後若用不到，盡快放交易行換德卡（Ducat）。</li>
+              <li>上架前先看遊戲內提供的<strong>歷史平均價格</strong>，別急著賤賣，也不要囤積冷門消耗品以免砸手裡。</li>
+            </ul>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 大師徽章「過熱+」依熱量階段提供最高 20% CD 縮減，消耗最高熱量後最高可疊 5 層 +30% 攻擊力，打王清怪皆強。</div>
       </div>
 
-      <div class="class-card" data-fam="mage">
-        <div>
-          <div class="class-header">
-            <span class="class-name">9. 冰霜術士 (Ice Mage)</span>
-            <span class="fam-tag fam-mage">魔法師系｜法坦控場</span>
+      <div class="card">
+        <h2>🔥 65 等「巴里深淵」三大王關機制速記卡</h2>
+        <p class="lead">深淵副本是橘色傳說符文核心產地，每週共享獎勵次數（通常 3 次），吃重機制配合而非純戰力碾壓。跟朋友進場前先瞄一眼：</p>
+        <div class="info-grid">
+          <div class="mini-card border-rose">
+            <h3>1. 地下大空洞（瑪拉克）</h3>
+            <ul class="clean-list">
+              <li><strong>同色屬性球：</strong>看自己身上是紅（火）還是藍（雷），只吃同色球疊 Buff（最高 5 層），<strong>千萬別撞異色球</strong>！</li>
+              <li><strong>雙手破防：</strong>開場集火打爆前置魔力球，接著在時間內把暴走手臂的破防條打滿阻止大招。</li>
+            </ul>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">法師型坦克</span><span class="r-tag">挑釁減傷</span><span class="r-tag">團本熱門</span>
+          <div class="mini-card border-purple">
+            <h3>2. 混沌神殿（維絲琪亞）</h3>
+            <ul class="clean-list">
+              <li><strong>引斧破盾：</strong>小怪期被點名的玩家，站成一直線讓狼人飛斧砸中帶盾死靈術師破盾。</li>
+              <li><strong>黑暗幻覺：</strong>被關黑房後撿滿 3 道「自覺之光」逃出，出來立刻集火斷王大招。</li>
+              <li><strong>10% 殘血停手：</strong>王剩約 10% 血進入無敵亂轟，<strong>全員停手退到邊緣閃招</strong>，撐過就自動倒地！</li>
+            </ul>
           </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">冰劍+</span>
-              <span class="rune-pill">冰川+</span>
-              <span class="rune-pill">北風+</span>
-              <span class="rune-pill alt">可選：極光+</span>
-            </div>
+          <div class="mini-card border-orange">
+            <h3>3. 復活祭壇（內弗隆）</h3>
+            <ul class="clean-list">
+              <li><strong>投矛破防：</strong>王飛天打最遠玩家並掉「啟示之槍」，撿起來<strong>丟回王身上累計 3 次</strong>才能破防，否則全體秒殺！</li>
+              <li><strong>煉獄雷射：</strong>出現旋轉雷射時躲安全外圍，邊走位邊打對應祭壇。</li>
+            </ul>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>飾品帶「北風+」頻繁挑釁，搭配防具「突擊隊長+」（挑釁時目標易傷 +10%、自身攻擊 +20%）可達成常駐增傷！</div>
       </div>
 
-      <div class="class-card" data-fam="mage">
-        <div>
-          <div class="class-header">
-            <span class="class-name">10. 電擊術士 (Lightning Mage)</span>
-            <span class="fam-tag fam-mage">魔法師系｜高頻電擊</span>
+      <div class="card">
+        <h2>🏕️ 營火、演奏、組隊與寵物坐騎小百科</h2>
+        <div class="info-grid two-col">
+          <div class="mini-card border-emerald">
+            <h3>營火＆音樂演奏（瑪奇靈魂！）</h3>
+            <ul class="clean-list">
+              <li><strong>進王房前必坐營火：</strong>深淵王房前的營火可補充復活次數、變身次數或短暫 Buff，開荒千萬別直接衝進去！</li>
+              <li><strong>樂器演奏＆MML：</strong>可用吉他、手風琴、豎琴等輸入 MML 樂譜代碼，和朋友圍著營火合奏，部分活動還有額外經驗與社交獎勵。</li>
+            </ul>
           </div>
-          <div class="role-tags">
-            <span class="r-tag">過充電循環</span><span class="r-tag">高速蓄力引導</span><span class="r-tag">群體感電</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">導管+</span>
-              <span class="rune-pill">閃光+</span>
-              <span class="rune-pill">雷霆+ 或 霹靂+</span>
-              <span class="rune-pill alt">傳統：力場+</span>
-            </div>
+          <div class="mini-card border-cyan">
+            <h3>組隊鐵三角 ＆ 寵物坐騎</h3>
+            <ul class="clean-list">
+              <li><strong>高難組隊標配：</strong>必帶 1 補師＋至少 1～2 名遠程輸出（避免全員近戰堆疊一起吃範圍招），副本躲招少死拼 <strong>S 級評價</strong>拿完整獎勵。</li>
+              <li><strong>寵物＆坐騎：</strong>坐騎加速跑圖；特殊寵物（如部分流派畢業寵）與後期「寵物裝備製作／鑑定」能顯著增強特定職業戰力，抽寵資源建議先存著看流派需求。</li>
+            </ul>
           </div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>「導管+」為核心回魔引擎；S1 大師徽章讓滿蓄力減引導 CD 8 秒，引導後有機率讓下次蓄力速度 +100% 且零魔耗。</div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 5: S1 全 6 大系共 19 職業總覽與畢業符文            -->
+    <!-- ===================================================== -->
+    <section id="sec-classes" class="section-panel">
+      <!-- S1 System Overview -->
+      <div class="card">
+        <h2>⚔️ S1 第一賽季通用核心規則速覽</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">系統項目</th>
+              <th style="width: 70%;">S1 實戰關鍵解析</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-gold">記憶中的符文</strong></td>
+              <td>取得並記憶 8 星傳說符文後，即可透過記憶刻印在同部位裝備間自由切換流派，無需擔心覆蓋損失；分解 8 星傳說或 7 星史詩失敗可集碎片保底未持有符文。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-cyan">通用徽章符文</strong></td>
+              <td><strong>輸出／坦克／吟遊／盜賊系：</strong>首選「8星 遙遠之光」（覺醒 20 秒暴率 +20%、暴傷 +50%）；過渡期皆用「燦爛徽章」。<br><strong>治療輔助向：</strong>視流派選「遙遠之光（偏輸出）」或「睿智／智慧（偏技能刷新與治療覆蓋）」。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-emerald">通用武器／防具符文</strong></td>
+              <td><strong>武器泛用神符：</strong>「萬道水流」（基礎攻 +15%，依職業等級最高再疊 20%）、「千把劍」（依已達成 40 級職業數疊攻最高 +24%）、「無名混沌」（+15 最高 +40% 攻）、「驚異+」（普攻減 CD 流核心）。<br><strong>防具覺醒套：</strong>「壓倒性力量」、「細膩手法」、「盲眼預言者」（減覺醒 CD 38 秒）、神話「染黑光環／暗影交織迴廊」。</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <!-- 治癒師系 -->
-      <div class="class-card" data-fam="healer">
-        <div>
-          <div class="class-header">
-            <span class="class-name">11. 治癒師 (Healer)</span>
-            <span class="fam-tag fam-healer">治癒師系｜全能輔助</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">全隊擴散補血</span><span class="r-tag">溢補轉傷害</span><span class="r-tag">副職首選</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">波浪+</span>
-              <span class="rune-pill">光輪+</span>
-              <span class="rune-pill">誓約+ 或 開花+</span>
-              <span class="rune-pill alt">破防場合：壓抑+</span>
+      <!-- Search & Filter -->
+      <div class="control-panel">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 輸入職業名稱、符文名稱或定位（例如：修道士、驚異、驚雷、輸出、坦克）..." aria-label="搜尋職業、符文或定位" />
+        <div class="filter-tabs" id="filterTabs">
+          <button type="button" class="tab-btn active" data-fam="all">全部 19 職</button>
+          <button type="button" class="tab-btn" data-fam="warrior">戰士系 (3)</button>
+          <button type="button" class="tab-btn" data-fam="archer">弓手系 (3)</button>
+          <button type="button" class="tab-btn" data-fam="mage">魔法師系 (4)</button>
+          <button type="button" class="tab-btn" data-fam="healer">治癒師系 (3)</button>
+          <button type="button" class="tab-btn" data-fam="bard">吟遊詩人系 (3)</button>
+          <button type="button" class="tab-btn" data-fam="thief">盜賊系 (3)</button>
+        </div>
+      </div>
+
+      <!-- 19 Classes Grid -->
+      <div class="class-grid" id="classGrid">
+
+        <!-- 戰士系 -->
+        <div class="class-card" data-fam="warrior">
+          <div>
+            <div class="class-header">
+              <span class="class-name">1. 戰士 (Warrior)</span>
+              <span class="fam-tag fam-warrior">戰士系｜劍盾</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">前線坦克</span><span class="r-tag">頂尖破防</span><span class="r-tag">穩定近戰</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">崩壞+</span>
+                <span class="rune-pill">突擊+</span>
+                <span class="rune-pill">霸氣+</span>
+                <span class="rune-pill alt">替換：極點+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 以「崩壞+」取代舊版斬擊，配合蓄力突擊打出極高破防與單體爆發，新手容錯率最高。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>武器帶「遺忘+」時可將波浪換成「悸動+」；多餘的擴散治療會自動轉化為攻擊傷害，單刷組隊兩相宜。</div>
-      </div>
 
-      <div class="class-card" data-fam="healer">
-        <div>
-          <div class="class-header">
-            <span class="class-name">12. 祭司 (Priest)</span>
-            <span class="fam-tag fam-healer">治癒師系｜純補／神聖輸出</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">團本核心純補</span><span class="r-tag">雙流派切換</span><span class="r-tag">團隊護盾增益</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">補師：犧牲+／羽翼+／連結+</span>
-              <span class="rune-pill alt">輸出：連結+／審判+／聖戰+</span>
+        <div class="class-card" data-fam="warrior">
+          <div>
+            <div class="class-header">
+              <span class="class-name">2. 大劍戰士 (Great Sword)</span>
+              <span class="fam-tag fam-warrior">戰士系｜雙手大劍</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">範圍橫掃</span><span class="r-tag">蓄力重擊</span><span class="r-tag">高生存自回</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">彈力+</span>
+                <span class="rune-pill">狂戰士+</span>
+                <span class="rune-pill">截斷+</span>
+                <span class="rune-pill alt">過渡：會心+／旋轉+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>低投入高回報代表！復仇機制自帶高額攻擊力，彈力可加速其他技能蓄力階段，自動化表現極佳。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>高難團隊副本最搶手職業，透過 S1 記憶符文系統可一鍵在「純補支援套」與「神聖輸出套」之間無痛切換。</div>
-      </div>
 
-      <div class="class-card" data-fam="healer">
-        <div>
-          <div class="class-header">
-            <span class="class-name">13. 修道士 (Monk)</span>
-            <span class="fam-tag fam-healer">治癒師系｜近戰武僧</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">能打能補 T1</span><span class="r-tag">覺悟無限重置</span><span class="r-tag">團隊淨化護盾</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">因果+ (奔襲)</span>
-              <span class="rune-pill">雷震+ (霹靂)</span>
-              <span class="rune-pill">淨化+ (守護陣)</span>
-              <span class="rune-pill alt">過渡：報應+</span>
+        <div class="class-card" data-fam="warrior">
+          <div>
+            <div class="class-header">
+              <span class="class-name">3. 劍術士 (Swordmaster)</span>
+              <span class="fam-tag fam-warrior">戰士系｜單手劍術</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">單體爆發</span><span class="r-tag">劍氣疊層</span><span class="r-tag">高操作上限</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">貫通+ (技1)</span>
+                <span class="rune-pill">平靜+ (技4)</span>
+                <span class="rune-pill">一閃+ (技5)</span>
+                <span class="rune-pill alt">短期：猛烈+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>透過「平靜+」消耗專注疊滿 10 層劍氣（最高 +110% 增傷），技能特化優先洗滿 4 技秘劍、5 技看破、6 技一閃至 30 等。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>武器必配「驚異+」普攻減 CD；「因果+」讓奔襲視為普攻，同時觸發驚異減 CD 與 S1 引導真言 +70% 普攻增傷！</div>
-      </div>
 
-      <!-- 吟遊詩人系 -->
-      <div class="class-card" data-fam="bard">
-        <div>
-          <div class="class-header">
-            <span class="class-name">14. 吟遊詩人 (Bard)</span>
-            <span class="fam-tag fam-bard">吟遊系｜旋律輔助</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">團隊全能 Buff</span><span class="r-tag">戰局節奏干擾</span><span class="r-tag">暴率暴傷加成</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">和弦+</span>
-              <span class="rune-pill">忘我+</span>
-              <span class="rune-pill">變奏+ 或 欺瞞+</span>
-              <span class="rune-pill alt">舊版留一：嘲弄+／機智+</span>
+        <!-- 弓手系 -->
+        <div class="class-card" data-fam="archer">
+          <div>
+            <div class="class-header">
+              <span class="class-name">4. 弓手 (Archer)</span>
+              <span class="fam-tag fam-archer">弓手系｜短弓</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">高機動風箏</span><span class="r-tag">單體優勢</span><span class="r-tag">移速轉攻擊</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">隼+</span>
+                <span class="rune-pill">錨+</span>
+                <span class="rune-pill">席捲+</span>
+                <span class="rune-pill alt">可選：致命性+／靈巧+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1「席捲+」優先級大幅躍升為核心；武器適合搭配「席捲狂風」（普攻疊攻）或「萬道水流」。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 以新符文「忘我+」替換舊版嘲弄或機智其中一顆；因自帶高額暴率暴傷，徽章用「遙遠之光／燦爛」效益極高。</div>
-      </div>
 
-      <div class="class-card" data-fam="bard">
-        <div>
-          <div class="class-header">
-            <span class="class-name">15. 樂師 (Musician)</span>
-            <span class="fam-tag fam-bard">吟遊系｜豎琴法傷</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">音樂主力輸出</span><span class="r-tag">弱化疊層爆發</span><span class="r-tag">高頻連擊</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">終章+</span>
-              <span class="rune-pill">調律+</span>
-              <span class="rune-pill">速奏+</span>
-              <span class="rune-pill alt">可選：二重奏+</span>
+        <div class="class-card" data-fam="archer">
+          <div>
+            <div class="class-header">
+              <span class="class-name">5. 弩手 (Crossbowman)</span>
+              <span class="fam-tag fam-archer">弓手系｜連弩</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">中近程砲台</span><span class="r-tag">BOSS 爆發天花板</span><span class="r-tag">單群兼備</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">連鎖+</span>
+                <span class="rune-pill">散彈+</span>
+                <span class="rune-pill">火藥+</span>
+                <span class="rune-pill alt">電弩流：反轉+／觸電+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 韓服主流採用「連鎖+散彈+火藥」；若走獵系／破防流，韓服推薦搭配防具符文「鉤爪+」（破防傷 +24%）。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>「終章+」將技 5 轉為超高倍率單體爆發，S1 以「調律+」替換共鳴，武器適合「激怒+」或「千把劍」。</div>
-      </div>
 
-      <div class="class-card" data-fam="bard">
-        <div>
-          <div class="class-header">
-            <span class="class-name">16. 舞者 (Dancer)</span>
-            <span class="fam-tag fam-bard">吟遊系｜高速舞步</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">越打越快疊層</span><span class="r-tag">高頻位移連擊</span><span class="r-tag">靈活輸出</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">喝采+</span>
-              <span class="rune-pill">轉換+</span>
-              <span class="rune-pill">腳步+</span>
+        <div class="class-card" data-fam="archer">
+          <div>
+            <div class="class-header">
+              <span class="class-name">6. 長弓兵 (Longbowman)</span>
+              <span class="fam-tag fam-archer">弓手系｜長弓狙擊</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">最遠射程</span><span class="r-tag">定點蓄力狙擊</span><span class="r-tag">全隊暴率 Buff</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">超音波+</span>
+                <span class="rune-pill">颶風+</span>
+                <span class="rune-pill">內傷+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 以新符文「颶風+」替換舊版集中，配合「內傷+」疊加創傷流血，防具可搭「狙擊+」與「吸血+」。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 大幅翻新配置，以新符文「轉換+」與「腳步+」取代舊版蝴蝶與清爽，配合大師徽章疊層速度更快。</div>
-      </div>
 
-      <!-- 盜賊系 -->
-      <div class="class-card" data-fam="thief">
-        <div>
-          <div class="class-header">
-            <span class="class-name">17. 盜賊 (Thief)</span>
-            <span class="fam-tag fam-thief">盜賊系｜匕首暗殺</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">潛行切入爆發</span><span class="r-tag">劇毒持續傷</span><span class="r-tag">減 CD 循環</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">毒霧+</span>
-              <span class="rune-pill">暮色+</span>
-              <span class="rune-pill">爆炸+</span>
+        <!-- 魔法師系 -->
+        <div class="class-card" data-fam="mage">
+          <div>
+            <div class="class-header">
+              <span class="class-name">7. 魔法師 (Mage)</span>
+              <span class="fam-tag fam-mage">魔法師系｜三元素</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">三元素交替</span><span class="r-tag">大師徽章強化矢</span><span class="r-tag">破防＋群傷</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">雷鳴+</span>
+                <span class="rune-pill">隕石+</span>
+                <span class="rune-pill">霜刺+</span>
+                <span class="rune-pill alt">輔助向：山崩+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 大師徽章將被動替換為「元素魔法組合」，交替施放不同屬性魔法會額外發射無視部分防禦的強化元素箭。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 以新符文「爆炸+」替換舊版縝密，透過「暮色+」縮短全技能冷卻，適合喜歡高速切入切出的手操玩家。</div>
-      </div>
 
-      <div class="class-card" data-fam="thief">
-        <div>
-          <div class="class-header">
-            <span class="class-name">18. 格鬥家 (Fighter)</span>
-            <span class="fam-tag fam-thief">盜賊系｜雙拳套武術</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">貼身硬派連打</span><span class="r-tag">極度吃重冷卻</span><span class="r-tag">強擊弱點爆發</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">前進+</span>
-              <span class="rune-pill">強擊+ 或 熱血+</span>
-              <span class="rune-pill">弱點+</span>
+        <div class="class-card" data-fam="mage">
+          <div>
+            <div class="class-header">
+              <span class="class-name">8. 火焰術士 (Fire Mage)</span>
+              <span class="fam-tag fam-mage">魔法師系｜火系爆發</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">AoE 清怪第一</span><span class="r-tag">過熱減 CD</span><span class="r-tag">穩定灼傷</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">噴發+</span>
+                <span class="rune-pill">青焰+</span>
+                <span class="rune-pill">灰燼+ 或 火柱+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 大師徽章「過熱+」依熱量階段提供最高 20% CD 縮減，消耗最高熱量後最高可疊 5 層 +30% 攻擊力，打王清怪皆強。</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 兩顆核心「強擊+」與「弱點+」非常吃冷卻縮減！<strong>武器務必搭配「遺忘+」</strong>（若無遺忘+，防具需補誠心／妖精群）。</div>
-      </div>
 
-      <div class="class-card" data-fam="thief">
-        <div>
-          <div class="class-header">
-            <span class="class-name">19. 雙刀客 (Dual Blades)</span>
-            <span class="fam-tag fam-thief">盜賊系｜雙劍連斬</span>
-          </div>
-          <div class="role-tags">
-            <span class="r-tag">極限攻速連斬</span><span class="r-tag">爆發傷害強化</span><span class="r-tag">高操作感</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">S1 畢業飾品符文</span>
-            <div class="rune-pills">
-              <span class="rune-pill">千針+</span>
-              <span class="rune-pill">疾馳+</span>
-              <span class="rune-pill">強化+</span>
+        <div class="class-card" data-fam="mage">
+          <div>
+            <div class="class-header">
+              <span class="class-name">9. 冰霜術士 (Ice Mage)</span>
+              <span class="fam-tag fam-mage">魔法師系｜法坦控場</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">法師型坦克</span><span class="r-tag">挑釁減傷</span><span class="r-tag">團本熱門</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">冰劍+</span>
+                <span class="rune-pill">冰川+</span>
+                <span class="rune-pill">北風+</span>
+                <span class="rune-pill alt">可選：極光+</span>
+              </div>
             </div>
           </div>
+          <div class="note-mini"><strong>養成重點：</strong>飾品帶「北風+」頻繁挑釁，搭配防具「突擊隊長+」（挑釁時目標易傷 +10%、自身攻擊 +20%）可達成常駐增傷！</div>
         </div>
-        <div class="note-mini"><strong>養成重點：</strong>S1 以「千針+」替換舊版業傷，大師徽章替換原有被動並大幅強化主力爆發，維持連斬節奏即可打出極高秒傷。</div>
+
+        <div class="class-card" data-fam="mage">
+          <div>
+            <div class="class-header">
+              <span class="class-name">10. 電擊術士 (Lightning Mage)</span>
+              <span class="fam-tag fam-mage">魔法師系｜高頻電擊</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">過充電循環</span><span class="r-tag">高速蓄力引導</span><span class="r-tag">群體感電</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">導管+</span>
+                <span class="rune-pill">閃光+</span>
+                <span class="rune-pill">雷霆+ 或 霹靂+</span>
+                <span class="rune-pill alt">傳統：力場+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>「導管+」為核心回魔引擎；S1 大師徽章讓滿蓄力減引導 CD 8 秒，引導後有機率讓下次蓄力速度 +100% 且零魔耗。</div>
+        </div>
+
+        <!-- 治癒師系 -->
+        <div class="class-card" data-fam="healer">
+          <div>
+            <div class="class-header">
+              <span class="class-name">11. 治癒師 (Healer)</span>
+              <span class="fam-tag fam-healer">治癒師系｜全能輔助</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">全隊擴散補血</span><span class="r-tag">溢補轉傷害</span><span class="r-tag">副職首選</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">波浪+</span>
+                <span class="rune-pill">光輪+</span>
+                <span class="rune-pill">誓約+ 或 開花+</span>
+                <span class="rune-pill alt">破防場合：壓抑+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>武器帶「遺忘+」時可將波浪換成「悸動+」；多餘的擴散治療會自動轉化為攻擊傷害，單刷組隊兩相宜。</div>
+        </div>
+
+        <div class="class-card" data-fam="healer">
+          <div>
+            <div class="class-header">
+              <span class="class-name">12. 祭司 (Priest)</span>
+              <span class="fam-tag fam-healer">治癒師系｜純補／神聖輸出</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">團本核心純補</span><span class="r-tag">雙流派切換</span><span class="r-tag">團隊護盾增益</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">補師：犧牲+／羽翼+／連結+</span>
+                <span class="rune-pill alt">輸出：連結+／審判+／聖戰+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>高難團隊副本最搶手職業，透過 S1 記憶符文系統可一鍵在「純補支援套」與「神聖輸出套」之間無痛切換。</div>
+        </div>
+
+        <div class="class-card" data-fam="healer">
+          <div>
+            <div class="class-header">
+              <span class="class-name">13. 修道士 (Monk)</span>
+              <span class="fam-tag fam-healer">治癒師系｜近戰武僧</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">能打能補 T1</span><span class="r-tag">覺悟無限重置</span><span class="r-tag">團隊淨化護盾</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">因果+ (奔襲)</span>
+                <span class="rune-pill">雷震+ (霹靂)</span>
+                <span class="rune-pill">淨化+ (守護陣)</span>
+                <span class="rune-pill alt">過渡：報應+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>武器必配「驚異+」普攻減 CD；「因果+」讓奔襲視為普攻，同時觸發驚異減 CD 與 S1 引導真言 +70% 普攻增傷！</div>
+        </div>
+
+        <!-- 吟遊詩人系 -->
+        <div class="class-card" data-fam="bard">
+          <div>
+            <div class="class-header">
+              <span class="class-name">14. 吟遊詩人 (Bard)</span>
+              <span class="fam-tag fam-bard">吟遊系｜旋律輔助</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">團隊全能 Buff</span><span class="r-tag">戰局節奏干擾</span><span class="r-tag">暴率暴傷加成</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">和弦+</span>
+                <span class="rune-pill">忘我+</span>
+                <span class="rune-pill">變奏+ 或 欺瞞+</span>
+                <span class="rune-pill alt">舊版留一：嘲弄+／機智+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 以新符文「忘我+」替換舊版嘲弄或機智其中一顆；因自帶高額暴率暴傷，徽章用「遙遠之光／燦爛」效益極高。</div>
+        </div>
+
+        <div class="class-card" data-fam="bard">
+          <div>
+            <div class="class-header">
+              <span class="class-name">15. 樂師 (Musician)</span>
+              <span class="fam-tag fam-bard">吟遊系｜豎琴法傷</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">音樂主力輸出</span><span class="r-tag">弱化疊層爆發</span><span class="r-tag">高頻連擊</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">終章+</span>
+                <span class="rune-pill">調律+</span>
+                <span class="rune-pill">速奏+</span>
+                <span class="rune-pill alt">可選：二重奏+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>「終章+」將技 5 轉為超高倍率單體爆發，S1 以「調律+」替換共鳴，武器適合「激怒+」或「千把劍」。</div>
+        </div>
+
+        <div class="class-card" data-fam="bard">
+          <div>
+            <div class="class-header">
+              <span class="class-name">16. 舞者 (Dancer)</span>
+              <span class="fam-tag fam-bard">吟遊系｜高速舞步</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">越打越快疊層</span><span class="r-tag">高頻位移連擊</span><span class="r-tag">靈活輸出</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">喝采+</span>
+                <span class="rune-pill">轉換+</span>
+                <span class="rune-pill">腳步+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 大幅翻新配置，以新符文「轉換+」與「腳步+」取代舊版蝴蝶與清爽，配合大師徽章疊層速度更快。</div>
+        </div>
+
+        <!-- 盜賊系 -->
+        <div class="class-card" data-fam="thief">
+          <div>
+            <div class="class-header">
+              <span class="class-name">17. 盜賊 (Thief)</span>
+              <span class="fam-tag fam-thief">盜賊系｜匕首暗殺</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">潛行切入爆發</span><span class="r-tag">劇毒持續傷</span><span class="r-tag">減 CD 循環</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">毒霧+</span>
+                <span class="rune-pill">暮色+</span>
+                <span class="rune-pill">爆炸+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 以新符文「爆炸+」替換舊版縝密，透過「暮色+」縮短全技能冷卻，適合喜歡高速切入切出的手操玩家。</div>
+        </div>
+
+        <div class="class-card" data-fam="thief">
+          <div>
+            <div class="class-header">
+              <span class="class-name">18. 格鬥家 (Fighter)</span>
+              <span class="fam-tag fam-thief">盜賊系｜雙拳套武術</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">貼身硬派連打</span><span class="r-tag">極度吃重冷卻</span><span class="r-tag">強擊弱點爆發</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">前進+</span>
+                <span class="rune-pill">強擊+ 或 熱血+</span>
+                <span class="rune-pill">弱點+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 兩顆核心「強擊+」與「弱點+」非常吃冷卻縮減！<strong>武器務必搭配「遺忘+」</strong>（若無遺忘+，防具需補誠心／妖精群）。</div>
+        </div>
+
+        <div class="class-card" data-fam="thief">
+          <div>
+            <div class="class-header">
+              <span class="class-name">19. 雙刀客 (Dual Blades)</span>
+              <span class="fam-tag fam-thief">盜賊系｜雙劍連斬</span>
+            </div>
+            <div class="role-tags">
+              <span class="r-tag">極限攻速連斬</span><span class="r-tag">爆發傷害強化</span><span class="r-tag">高操作感</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">S1 畢業飾品符文</span>
+              <div class="rune-pills">
+                <span class="rune-pill">千針+</span>
+                <span class="rune-pill">疾馳+</span>
+                <span class="rune-pill">強化+</span>
+              </div>
+            </div>
+          </div>
+          <div class="note-mini"><strong>養成重點：</strong>S1 以「千針+」替換舊版業傷，大師徽章替換原有被動並大幅強化主力爆發，維持連斬節奏即可打出極高秒傷。</div>
+        </div>
+
       </div>
 
-    </div>
+      <div class="empty-state" id="emptyState">找不到符合條件的職業或符文，請嘗試其他關鍵字或切換職業系別。</div>
 
-    <div class="empty-state" id="emptyState">找不到符合條件的職業或符文，請嘗試其他關鍵字或切換職業系別。</div>
-
-    <!-- Quick Selection Guide -->
-    <div class="card">
-      <h2>S1 玩家快速選職／副職雙修建議</h2>
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 30%;">遊玩需求</th>
-            <th style="width: 70%;">S1 最推薦職業選擇</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong class="hl-emerald">單刷省水／無課微課</strong></td>
-            <td><strong>大劍戰士、修道士</strong>（自帶回血與減傷，自動戰鬥與深淵單刷最穩定）。</td>
-          </tr>
-          <tr>
-            <td><strong class="hl-rose">追求極致 DPS 輸出</strong></td>
-            <td><strong>火焰術士</strong>（AoE 清場與過熱爆發兼備）、<strong>弩手</strong>（王戰單體天花板）、<strong>劍術士／雙刀客</strong>（高操作上限）。</td>
-          </tr>
-          <tr>
-            <td><strong class="hl-cyan">高難團本搶手熱門</strong></td>
-            <td><strong>祭司、治癒師、冰霜術士</strong>（團本剛需，且治癒師只需湊 4 星波浪＋誓約＋包覆即可隨時兼職副補）。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <!-- Quick Selection Guide -->
+      <div class="card">
+        <h2>S1 玩家快速選職／副職雙修建議</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">遊玩需求</th>
+              <th style="width: 70%;">S1 最推薦職業選擇</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="hl-emerald">單刷省水／無課微課</strong></td>
+              <td><strong>大劍戰士、修道士</strong>（自帶回血與減傷，自動戰鬥與深淵單刷最穩定）。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-rose">追求極致 DPS 輸出</strong></td>
+              <td><strong>火焰術士</strong>（AoE 清場與過熱爆發兼備）、<strong>弩手</strong>（王戰單體天花板）、<strong>劍術士／雙刀客</strong>（高操作上限）。</td>
+            </tr>
+            <tr>
+              <td><strong class="hl-cyan">高難團本搶手熱門</strong></td>
+              <td><strong>祭司、治癒師、冰霜術士</strong>（團本剛需，且治癒師只需湊 4 星波浪＋誓約＋包覆即可隨時兼職副補）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <div class="footer">
-      整理製作｜資料整合自《瑪奇 Mobile》台服 S1 實裝公告、巴哈姆特哈啦板、愛爾琳網與 C.K.魁桑 19 職符文解析（2026 年 12 月基準）
+      v2.0 完整攻略版｜資料整合自《瑪奇 Mobile》台服 S1 實裝公告、巴哈姆特哈啦板、愛爾琳網與 C.K.魁桑 19 職符文解析（2026 年 12 月基準）
     </div>
   </div>
 
   <script>
+    // 1. Main Section Tabs with URL Hash Support
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.section-panel');
+    const validSections = ['newbie', 'daily', 'growth', 'life', 'classes'];
+
+    function switchSection(sectionId, updateHash = true) {
+      if (!validSections.includes(sectionId)) sectionId = 'newbie';
+      navBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-section') === sectionId);
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'sec-' + sectionId);
+      });
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', '#' + sectionId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchSection(btn.getAttribute('data-section')));
+    });
+
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => switchSection(btn.getAttribute('data-jump')));
+    });
+
+    function initFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (validSections.includes(hash)) {
+        switchSection(hash, false);
+      }
+    }
+    window.addEventListener('hashchange', initFromHash);
+    initFromHash();
+
+    // 2. Interactive Daily Checklist (persisted in localStorage per day)
+    const STORAGE_KEY = 'mabi_s1_daily_checklist_v2';
+    const checkInputs = document.querySelectorAll('#dailyChecklist input[type="checkbox"]');
+    const progressEl = document.getElementById('checkProgress');
+    const resetBtn = document.getElementById('resetChecklist');
+
+    function getTodayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function updateProgress() {
+      let done = 0;
+      checkInputs.forEach(input => {
+        const row = input.closest('.check-row');
+        if (row) row.classList.toggle('checked', input.checked);
+        if (input.checked) done++;
+      });
+      progressEl.textContent = '今日進度：' + done + ' / ' + checkInputs.length;
+    }
+
+    function saveChecklist() {
+      try {
+        const checkedIds = [];
+        checkInputs.forEach(input => {
+          if (input.checked) checkedIds.push(input.getAttribute('data-id'));
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: getTodayKey(), items: checkedIds }));
+      } catch (e) {}
+    }
+
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.date === getTodayKey() && Array.isArray(parsed.items)) {
+            checkInputs.forEach(input => {
+              input.checked = parsed.items.includes(input.getAttribute('data-id'));
+            });
+          }
+        }
+      } catch (e) {}
+      updateProgress();
+    }
+
+    checkInputs.forEach(input => {
+      input.addEventListener('change', () => {
+        updateProgress();
+        saveChecklist();
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      checkInputs.forEach(input => { input.checked = false; });
+      updateProgress();
+      saveChecklist();
+    });
+
+    loadChecklist();
+
+    // 3. 19 Classes Filter & Search
     const tabs = document.querySelectorAll('.tab-btn');
     const cards = document.querySelectorAll('.class-card');
     const searchInput = document.getElementById('searchInput');
