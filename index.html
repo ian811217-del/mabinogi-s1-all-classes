@@ -938,6 +938,16 @@
     }
     .sim-build-note.tier-6 { border-left-color: #ffffff; }
     .sim-build-note.tier-8 { border-left-color: #fde047; }
+    .sim-btn.alt-trigger {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      border-color: rgba(56, 189, 248, 0.52);
+    }
+    .sim-btn.alt-trigger:hover, .sim-btn.alt-trigger.active {
+      background: rgba(56, 189, 248, 0.28);
+      color: #fff;
+      border-color: var(--accent-cyan);
+    }
     .sim-btn.danger {
       background: rgba(251, 113, 133, 0.14);
       color: var(--accent-rose);
@@ -979,14 +989,173 @@
       border: 1px solid rgba(96, 165, 250, 0.45);
       color: #fff;
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 4px 7px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       max-width: 100%;
+    }
+
+    .slot-chip-main {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      padding: 1px 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .slot-chip-act {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--accent-cyan);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .slot-chip-act:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+    .slot-chip-act.del { color: var(--accent-rose); border-color: rgba(251, 113, 133, 0.4); }
+    .slot-chip-act.del:hover { background: rgba(251, 113, 133, 0.25); color: #fff; }
+
+    /* Similar / Alternative Rune Recommendation Panel */
+    .alt-panel {
+      background: linear-gradient(155deg, #0d1629 0%, #15213a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 13px;
+      padding: 14px;
+      margin: 12px 0 14px;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    .alt-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .alt-panel-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .alt-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .alt-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .alt-quick-btn {
+      background: #0b1120;
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .alt-quick-btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.2);
+      color: #fff;
+    }
+
+    .alt-target-box {
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .alt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .alt-card {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .alt-card.star-6 { border-top: 2px solid rgba(255, 255, 255, 0.55); }
+    .alt-card.star-8 { border-top: 2px solid rgba(250, 204, 21, 0.7); }
+
+    .alt-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .alt-reason-pill {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--accent-emerald);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .alt-reason-pill.warn {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--accent-gold);
+    }
+
+    .alt-mini-btn {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-sub);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 5px 9px;
+      min-height: 34px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .alt-mini-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-cyan);
+      color: #fff;
     }
 
     .slot-chip.mythic { border-color: rgba(251, 191, 36, 0.7); color: var(--accent-gold); background: rgba(251, 191, 36, 0.12); }
@@ -1358,8 +1527,8 @@
         <span class="badge badge-s1">S1 第一賽季</span>
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
-        <span class="badge badge-new">NEW 全20職 8★黃字／6★白字 配裝建議</span>
-        <span class="badge badge-ver">v6.3</span>
+        <span class="badge badge-new">NEW 全20職 8★/6★ 配裝＆類似替代符文推薦</span>
+        <span class="badge badge-ver">v6.4</span>
       </div>
       <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
       <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派與 563 顆 8★／6★ 符文配裝模擬器。</p>
@@ -1580,7 +1749,7 @@
         <h2>✅ 每日／每週必做互動清單（可打勾記錄）</h2>
         <p class="lead">每天上線不知從何開始？照這張表跟朋友一起清就對了！勾選狀態會自動保存在你的手機瀏覽器裡。</p>
         <div class="check-toolbar">
-          <span class="progress-pill" id="checkProgress">今日必做：0 / 7</span>
+          <span class="progress-pill" id="checkProgress">今日必做：0 / 8</span>
           <button type="button" class="reset-btn" id="resetChecklist">🔄 重置今日勾選</button>
         </div>
         <div class="checklist" id="dailyChecklist">
@@ -1633,22 +1802,22 @@
               <div class="check-desc">黑色坑洞每日最多挑戰 3 次（週一重置發放較多次數），<strong>紅色坑洞獎勵最好優先打滿</strong>；定時打野外王拿首殺獎勵與魔物討伐證明。</div>
             </div>
           </label>
+          <label class="check-row">
+            <input type="checkbox" data-id="d9" />
+            <div class="check-body">
+              <div class="check-title">8. 堤爾克那「每日牛奶換聖水」（凱琳 → 梅文／安黛莉）</div>
+              <div class="check-desc">準備 10 牛奶去食品店找凱琳換 3 個全麥麵包 → 教會內找梅文用 1 麵包換 1 聖水 → 剩下 2 麵包累積滿 10 個找教會外安黛莉換 10 罐聖水（裝備解咒／淨化剛需，每天必囤）！</div>
+            </div>
+          </label>
         </div>
 
         <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-color);">
           <div class="check-toolbar" style="margin-bottom:8px;">
             <h3 style="margin:0;color:var(--accent-cyan);font-size:0.98rem;">✨ 有空再做：選做加分項目（可做可不做）</h3>
-            <span class="progress-pill" id="optionalProgress" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:var(--accent-cyan);">選做加分：0 / 6</span>
+            <span class="progress-pill" id="optionalProgress" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:var(--accent-cyan);">選做加分：0 / 5</span>
           </div>
-          <p class="lead" style="margin-bottom:10px;font-size:0.84rem;">時間充裕、想多囤聖水／鋼錠、衝 65 等高難或省去大量農生活材料時間再做即可，沒做也不會卡主線！</p>
+          <p class="lead" style="margin-bottom:10px;font-size:0.84rem;">時間充裕、想多囤鋼錠、衝 65 等高難或省去大量農生活材料時間再做即可，沒做也不會卡主線！</p>
           <div class="checklist" id="optionalChecklist">
-            <label class="check-row">
-              <input type="checkbox" data-id="d9" />
-              <div class="check-body">
-                <div class="check-title">［選做］堤爾克那「每日牛奶換聖水」（凱琳 → 梅文／安黛莉）</div>
-                <div class="check-desc">準備 10 牛奶去食品店找凱琳換 3 個全麥麵包 → 教會內找梅文用 1 麵包換 1 聖水 → 剩下 2 麵包累積滿 10 個找教會外安黛莉換 10 罐聖水！</div>
-              </div>
-            </label>
             <label class="check-row">
               <input type="checkbox" data-id="d10" />
               <div class="check-body">
@@ -1727,7 +1896,7 @@
       </div>
 
       <div class="card">
-        <h2>🥛 每日牛奶換聖水完整流程（堤爾克那・有空推薦）</h2>
+        <h2>🥛 每日牛奶換聖水完整流程（堤爾克那・每日必做）</h2>
         <p class="lead">聖水用於裝備解咒與淨化黑色團塊，後期需求極大；每天順路跑一趟堤爾克那就能把便宜好拿的牛奶穩定轉成聖水：</p>
         <div class="roadmap">
           <div class="step-box">
@@ -2294,17 +2463,29 @@
 
       <div class="card">
         <h2>🧪 我的 10 槽符文配裝模擬器（含全 20 職 ★8 畢業 ＆ ★6 白字過渡建議）</h2>
-        <p class="lead">先選職業，點上方黃字 <strong class="star-8-txt">★8 畢業</strong> 或白字 <strong class="star-6-txt">★6 過渡</strong> 按鈕即可一鍵帶入整套推薦配裝並即時算數值，也能點下方符文圖鑑自由替換手上現有符文比對！</p>
+        <p class="lead">先選職業，點上方黃字 <strong class="star-8-txt">★8 畢業</strong> 或白字 <strong class="star-6-txt">★6 過渡</strong> 按鈕即可一鍵套用並即時算數值；如果<strong>6★ 自選箱裡沒有某顆符文</strong>或手上缺件，直接點槽位上的 <strong>「🔍 替代」</strong> 就能秒找類似替代符文並一鍵替換！</p>
 
         <div class="sim-top-bar">
           <select id="simClassSelect" class="sim-select" aria-label="選擇配裝職業"></select>
           <div id="simPresetBtns" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          <button type="button" class="sim-btn alt-trigger" id="simOpenAltBtn">🔍 找類似替代符文</button>
           <button type="button" class="sim-btn danger" id="simClearBtn">🗑️ 清空 10 槽</button>
         </div>
 
         <div id="simActiveBuildNote" class="sim-build-note" style="display:none;"></div>
 
         <div class="slot-groups" id="simSlots"></div>
+
+        <div id="simAltPanel" class="alt-panel" style="display:none;">
+          <div class="alt-panel-head">
+            <span class="alt-panel-title">🔍 類似符文替代建議（6★ 自選箱缺件／過渡替換專用）</span>
+            <button type="button" class="reset-btn" id="altCloseBtn" style="min-height:30px;padding:3px 10px;">✕ 收起</button>
+          </div>
+          <div class="alt-picker-row">
+            <input type="text" id="altSearchInput" class="search-box" style="margin-bottom:0;flex:1 1 220px;min-height:38px;padding:7px 11px;font-size:16px;" placeholder="輸入想找替代的符文名稱（如：茉麗安、千把劍、睿智、席捲）..." aria-label="搜尋欲尋找替代的符文" />
+          </div>
+          <div id="altPanelDynamic"></div>
+        </div>
 
         <div class="stat-summary-box">
           <div class="stat-summary-head">
@@ -2364,7 +2545,7 @@
     </section>
 
     <div class="footer">
-      v6.3 每日必做首頁 × 新手／老手深層深淵 × 全 20 職 8★／6★ 符文配裝模擬器｜
+      v6.4 每日必做首頁（含聖水）× 新手／老手深淵 × 全 20 職 8★／6★ 配裝＆類似符文替代推薦｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -2921,6 +3102,11 @@
     const simClassSelect = document.getElementById('simClassSelect');
     const simPresetBtns = document.getElementById('simPresetBtns');
     const simActiveBuildNote = document.getElementById('simActiveBuildNote');
+    const simOpenAltBtn = document.getElementById('simOpenAltBtn');
+    const simAltPanel = document.getElementById('simAltPanel');
+    const altCloseBtn = document.getElementById('altCloseBtn');
+    const altSearchInput = document.getElementById('altSearchInput');
+    const altPanelDynamic = document.getElementById('altPanelDynamic');
     const simClearBtn = document.getElementById('simClearBtn');
     const simSlotsEl = document.getElementById('simSlots');
     const simStatGrid = document.getElementById('simStatGrid');
@@ -2948,6 +3134,494 @@
     let selectedAttrTags = new Set();
     let simLoadoutsByClass = {};
     let simActivePresetByClass = {};
+
+    // Similar / Alternative Rune Recommendation Engine
+    const FAM_EXCLUSIVE_MAP = {
+      '(戰士系職業專用)': 'warrior',
+      '(弓手系職業專用)': 'archer',
+      '(魔法師系職業專用)': 'mage',
+      '(治癒師系職業專用)': 'healer',
+      '(吟遊詩人系職業專用)': 'bard',
+      '(盜賊系職業專用)': 'thief'
+    };
+    const classById = {};
+    classList.forEach(c => { classById[c.id] = c; });
+
+    const canonicalSkillSlotMap = {};
+    runeList.forEach(r => {
+      if (r.slot === 'accessory' && r.skillSlot) {
+        const base = r.name.replace(/\+$/, '');
+        canonicalSkillSlotMap[(r.jobId || 'SHARED') + '::' + base] = r.skillSlot;
+      }
+    });
+
+    function getCanonicalSkillSlot(r) {
+      if (!r || r.slot !== 'accessory') return null;
+      if (r.skillSlot) return r.skillSlot;
+      const base = r.name.replace(/\+$/, '');
+      if (canonicalSkillSlotMap[(r.jobId || 'SHARED') + '::' + base]) {
+        return canonicalSkillSlotMap[(r.jobId || 'SHARED') + '::' + base];
+      }
+      const m = (r.effect || '').match(/【([^】]+)】/);
+      return m ? ('SKILL:' + m[1].split('→')[0].trim()) : null;
+    }
+
+    function isRuneUsableForClass(r, classId) {
+      if (!r) return false;
+      if (r.slot === 'accessory') {
+        return r.jobId === classId || r.jobId === null;
+      }
+      const cls = classById[classId];
+      if (!cls) return true;
+      const eff = r.effect || '';
+      for (const [label, reqFam] of Object.entries(FAM_EXCLUSIVE_MAP)) {
+        if (eff.includes(label) && cls.fam !== reqFam) return false;
+      }
+      return true;
+    }
+
+    function getRuneAllStats(r) {
+      const merged = {};
+      if (r && r.st) Object.keys(r.st).forEach(k => { merged[k] = (merged[k] || 0) + Number(r.st[k] || 0); });
+      if (r && r.mx) Object.keys(r.mx).forEach(k => { merged[k] = (merged[k] || 0) + Number(r.mx[k] || 0); });
+      return merged;
+    }
+
+    const ALT_MECH_KEYWORDS = [
+      { key: '冷卻', label: '冷卻縮減', re: /冷卻.{0,6}(減少|縮短|加快|重置|−|-)/ },
+      { key: '護盾', label: '護盾生存', re: /護盾|吸收/ },
+      { key: '恢復', label: '回復／續航', re: /恢復|治癒/ },
+      { key: '免死', label: '防暴斃保命', re: /無法行動|不死/ },
+      { key: '減傷', label: '減傷防禦', re: /受到.*傷害.*−|防禦力/ },
+      { key: '破甲', label: '護甲破壞／破防', re: /護甲破壞|破防/ },
+      { key: '暴擊', label: '暴擊強化', re: /暴擊/ },
+      { key: '強擊', label: '強擊連動', re: /強擊/ },
+      { key: '連擊', label: '連擊連動', re: /連擊|連段/ },
+      { key: '蓄力', label: '施法／蓄力加速', re: /施法|蓄力/ },
+      { key: '攻速', label: '攻速／技速', re: /攻速|技能.*速度/ },
+      { key: '普攻', label: '普攻連動', re: /普攻/ },
+      { key: '絕招', label: '絕招爆發', re: /絕招/ },
+      { key: '移動', label: '移動／位移增傷', re: /移動/ },
+      { key: '站樁', label: '站樁增傷', re: /未移動|站在符文/ },
+      { key: '追擊', label: '追加打擊', re: /追加打擊|追加命中/ },
+      { key: '灼傷', label: '灼傷連動', re: /灼傷/ },
+      { key: '冰凍', label: '冰凍連動', re: /冰凍/ },
+      { key: '觸電', label: '觸電連動', re: /觸電/ },
+      { key: '中毒', label: '中毒連動', re: /中毒/ },
+      { key: '創傷', label: '創傷連動', re: /創傷/ },
+      { key: '恐懼', label: '恐懼連動', re: /恐懼/ },
+      { key: '絕望', label: '絕望連動', re: /絕望/ },
+      { key: '審判', label: '審判連動', re: /審判/ },
+      { key: '挑釁', label: '挑釁坦傷', re: /挑釁/ },
+      { key: '組隊', label: '組隊增益', re: /組隊|隊友/ }
+    ];
+
+    function cleanEffectForMatch(eff) {
+      return String(eff || '').replace(/[（(][^）)]*冷卻[^）)]*[）)]/g, '');
+    }
+
+    function getCleanTags(r) {
+      const cleaned = cleanEffectForMatch(r && r.effect);
+      const hasRealCd = /冷卻.{0,6}(減少|縮短|加快|重置|−|-)/.test(cleaned) || (r && r.st && r.st['冷卻時間減少'] > 0);
+      return (r && r.tags ? r.tags : []).filter(t => t !== '冷卻' || hasRealCd);
+    }
+
+    function findSimilarRunes(targetRune, classId, opts = {}) {
+      if (!targetRune) return [];
+      const scope = opts.scope || 'all'; // 'box6' | 'star6' | 'star8' | 'all'
+      const hideDefect = !!opts.hideDefect;
+      const ld = getCurrentLoadout();
+      const equippedIds = new Set([
+        ld.weapon, ld.emblem, ...(ld.accessory || []), ...(ld.armor || [])
+      ].filter(Boolean));
+      const otherAccSlots = new Set(
+        (ld.accessory || [])
+          .filter(id => id !== targetRune.id)
+          .map(id => getCanonicalSkillSlot(runeById[id]))
+          .filter(Boolean)
+      );
+
+      const tStats = getRuneAllStats(targetRune);
+      const tStatKeys = Object.keys(tStats).filter(k => tStats[k] > 0);
+      const tTags = new Set(getCleanTags(targetRune));
+      const tBase = targetRune.name.replace(/\+$/, '').replace(/\(原型\)$/, '');
+      const tSlotSkill = getCanonicalSkillSlot(targetRune);
+      const tEff = cleanEffectForMatch(targetRune.effect);
+      const tMechs = ALT_MECH_KEYWORDS.filter(m => m.re.test(tEff));
+      const cls = classById[classId];
+
+      const results = [];
+      runeList.forEach(c => {
+        if (c.id === targetRune.id) return;
+        if (c.slot !== targetRune.slot) return;
+        if (!isRuneUsableForClass(c, classId)) return;
+        if (hideDefect && c.hasDefect) return;
+
+        const isProto = c.name.includes('原型');
+        if (scope === 'box6' && !(c.star === 6 && c.season === 'S0' && c.rarity === '傳說' && !isProto)) return;
+        if (scope === 'star6' && c.star !== 6) return;
+        if (scope === 'star8' && c.star !== 8) return;
+
+        let score = 0;
+        const reasons = [];
+        const warnings = [];
+
+        const cBase = c.name.replace(/\+$/, '').replace(/\(原型\)$/, '');
+        if (cBase === tBase) {
+          score += 75;
+          reasons.push(c.star > targetRune.star ? '同系列 ★8 進階版' : (c.star < targetRune.star ? '同系列 ★6 平替版' : '同系列變體'));
+        }
+
+        // Stat overlap
+        const cStats = getRuneAllStats(c);
+        let sharedStatCount = 0;
+        tStatKeys.forEach(k => {
+          if (cStats[k] && cStats[k] > 0) {
+            sharedStatCount++;
+            const closeness = Math.max(0, 1 - Math.abs(cStats[k] - tStats[k]) / Math.max(tStats[k], cStats[k], 1));
+            score += 28 + Math.round(closeness * 14);
+            if (reasons.length < 3) {
+              reasons.push('同樣加 ' + k + ' (+' + cStats[k] + '%)');
+            }
+          }
+        });
+
+        // Offensive fallback equivalence (攻擊力 <-> 對敵傷害)
+        const tHasOff = (tStats['攻擊力'] > 0) || (tStats['對敵傷害'] > 0);
+        const cHasOff = (cStats['攻擊力'] > 0) || (cStats['對敵傷害'] > 0);
+        if (sharedStatCount === 0 && tHasOff && cHasOff) {
+          const val = cStats['攻擊力'] || cStats['對敵傷害'];
+          const lbl = cStats['攻擊力'] ? '攻擊力' : '對敵傷害';
+          score += 18 + Math.min(10, Math.round(val / 3));
+          reasons.push('同屬通用增傷（' + lbl + ' +' + val + '%）');
+        }
+
+        // Tag overlap
+        let sharedTags = [];
+        getCleanTags(c).forEach(t => {
+          if (tTags.has(t)) {
+            score += 12;
+            sharedTags.push(t);
+          }
+        });
+        if (sharedTags.length && reasons.length < 3) {
+          reasons.push('共同特性：' + sharedTags.slice(0, 2).join('／'));
+        }
+
+        // Mechanic keyword overlap
+        const cEff = cleanEffectForMatch(c.effect);
+        const matchedMechs = tMechs.filter(m => m.re.test(cEff));
+        if (matchedMechs.length) {
+          score += matchedMechs.length * 11;
+          if (reasons.length < 3) {
+            reasons.push('類似機制：' + matchedMechs.slice(0, 2).map(m => m.label).join('／'));
+          }
+        }
+
+        // Accessory skill-slot analysis
+        if (c.slot === 'accessory') {
+          const cSlotSkill = getCanonicalSkillSlot(c);
+          if (tSlotSkill && cSlotSkill && tSlotSkill === cSlotSkill && tSlotSkill !== '獨特裝備') {
+            score += 48;
+            reasons.unshift('同技能槽位直接替代');
+          } else if (c.jobId === classId) {
+            score += 22;
+            if (cSlotSkill && otherAccSlots.has(cSlotSkill)) {
+              score -= 18;
+              warnings.push('與目前已裝飾品同技能槽');
+            } else {
+              reasons.push('同職業無衝突飾品');
+            }
+          } else if (c.jobId === null) {
+            score += 10;
+            reasons.push('全職業共通獨特戒');
+          }
+        }
+
+        // Class-family exclusive armor bonus
+        if (cls && c.slot === 'armor') {
+          for (const [label, reqFam] of Object.entries(FAM_EXCLUSIVE_MAP)) {
+            if (cEff.includes(label) && cls.fam === reqFam) {
+              score += 12;
+              if (reasons.length < 3) reasons.push('本系職業專用強化');
+            }
+          }
+        }
+
+        // General usefulness tie-breaker (avoid empty low-value picks when score ties)
+        const totalPositiveStat = Object.values(cStats).reduce((s, v) => s + (v > 0 ? v : 0), 0);
+        score += Math.min(12, Math.round(totalPositiveStat / 4));
+        if (c.rarity === '傳說') score += 5;
+        if (c.rarity === '神話') score += 6;
+        if (c.rarity === '獨特') warnings.push('獨特裝（多數6★自選箱不含）');
+        if (c.hasDefect) { score -= 8; warnings.push('有缺陷效果'); }
+        if (isProto) { score -= 65; warnings.push('原型版數值較低'); }
+        if (equippedIds.has(c.id)) { score -= 12; warnings.push('已在其他槽位裝備'); }
+
+        if (reasons.length === 0) {
+          reasons.push(c.slot === 'accessory' ? '同職業可用飾品' : '同部位泛用替代');
+        }
+
+        results.push({ rune: c, score, reasons: reasons.slice(0, 3), warnings, alreadyEquipped: equippedIds.has(c.id) });
+      });
+
+      results.sort((a, b) =>
+        (b.score - a.score) ||
+        (b.rune.star - a.rune.star) ||
+        a.rune.name.localeCompare(b.rune.name, 'zh-Hant')
+      );
+      return results;
+    }
+
+    let altPanelOpen = false;
+    let altTargetRuneId = null;
+    let altScope = 'box6';
+    let altHideDefect = false;
+    let altSearchKw = '';
+    let altVisibleCount = 8;
+
+    function openAltPanel(runeId, shouldScroll = true) {
+      altPanelOpen = true;
+      altVisibleCount = 8;
+      if (runeId && runeById[runeId]) {
+        altTargetRuneId = runeId;
+        const t = runeById[runeId];
+        // Smart default scope: 6★ targets default to 6★ 傳說（自選箱友善）; 8★ targets default to 全部星級（含 6★ 平替）
+        altScope = (t.star === 6) ? 'box6' : 'all';
+        altSearchKw = '';
+        if (altSearchInput) altSearchInput.value = '';
+      } else {
+        const ld = getCurrentLoadout();
+        const firstEq = ld.weapon || ld.emblem || (ld.armor || [])[0] || (ld.accessory || [])[0] || null;
+        if (!altTargetRuneId || !runeById[altTargetRuneId]) {
+          altTargetRuneId = firstEq;
+          if (firstEq && runeById[firstEq]) {
+            altScope = (runeById[firstEq].star === 6) ? 'box6' : 'all';
+          }
+        }
+      }
+      if (simOpenAltBtn) simOpenAltBtn.classList.add('active');
+      renderAltPanel();
+      if (shouldScroll && simAltPanel) {
+        simAltPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function closeAltPanel() {
+      altPanelOpen = false;
+      if (simOpenAltBtn) simOpenAltBtn.classList.remove('active');
+      if (simAltPanel) simAltPanel.style.display = 'none';
+    }
+
+    function replaceRuneInSim(targetId, replacementObj) {
+      const ld = getCurrentLoadout();
+      if (!replacementObj) return;
+      if (replacementObj.slot === 'weapon') {
+        ld.weapon = replacementObj.id;
+      } else if (replacementObj.slot === 'emblem') {
+        ld.emblem = replacementObj.id;
+      } else if (replacementObj.slot === 'armor') {
+        const idx = (ld.armor || []).indexOf(targetId);
+        if (idx >= 0) ld.armor[idx] = replacementObj.id;
+        else if (ld.armor.length < 5) ld.armor.push(replacementObj.id);
+        else { ld.armor.shift(); ld.armor.push(replacementObj.id); }
+      } else if (replacementObj.slot === 'accessory') {
+        const idx = (ld.accessory || []).indexOf(targetId);
+        const repSlot = getCanonicalSkillSlot(replacementObj);
+        // Remove any other conflicting accessory on the same skill slot first
+        if (repSlot && repSlot !== '獨特裝備') {
+          ld.accessory = (ld.accessory || []).filter((id, i) => i === idx || getCanonicalSkillSlot(runeById[id]) !== repSlot);
+        }
+        const newIdx = (ld.accessory || []).indexOf(targetId);
+        if (newIdx >= 0) ld.accessory[newIdx] = replacementObj.id;
+        else if (ld.accessory.length < 3) ld.accessory.push(replacementObj.id);
+        else { ld.accessory.shift(); ld.accessory.push(replacementObj.id); }
+      }
+      altTargetRuneId = replacementObj.id;
+      saveSimStorage();
+      renderSimulator();
+      renderRuneLibrary();
+    }
+
+    function renderAltPanel() {
+      if (!simAltPanel) return;
+      if (!altPanelOpen) {
+        simAltPanel.style.display = 'none';
+        return;
+      }
+      simAltPanel.style.display = 'block';
+
+      const ld = getCurrentLoadout();
+      const equippedList = [
+        ld.weapon, ld.emblem, ...(ld.accessory || []), ...(ld.armor || [])
+      ].map(id => runeById[id]).filter(Boolean);
+
+      const target = (altTargetRuneId && runeById[altTargetRuneId]) ? runeById[altTargetRuneId] : (equippedList[0] || null);
+      if (target) altTargetRuneId = target.id;
+      const isTargetEquipped = target ? equippedList.some(r => r.id === target.id) : false;
+
+      // Quick pick from currently equipped runes
+      const quickEquippedHtml = equippedList.length
+        ? '<div class="alt-quick-chips"><span class="pill-group-lbl" style="align-self:center;">目前槽位快選：</span>' +
+            equippedList.map(r => {
+              const starCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
+              const act = (target && target.id === r.id) ? ' active' : '';
+              return '<button type="button" class="alt-quick-btn' + act + '" data-alt-target="' + escapeHtml(r.id) + '">' +
+                '<span class="' + starCls + '">' + escapeHtml(r.name) + ' ★' + r.star + '</span></button>';
+            }).join('') +
+          '</div>'
+        : '';
+
+      // Search any rune in database to check its alternatives
+      let searchMatchesHtml = '';
+      const kw = altSearchKw.trim().toLowerCase();
+      if (kw) {
+        const matches = runeList
+          .filter(r => isRuneUsableForClass(r, simClassId) && (r.name.toLowerCase().includes(kw) || (r.effect || '').toLowerCase().includes(kw)))
+          .slice(0, 8);
+        searchMatchesHtml = matches.length
+          ? '<div class="alt-quick-chips"><span class="pill-group-lbl" style="align-self:center;">點選欲查替代的符文：</span>' +
+              matches.map(r => {
+                const starCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
+                return '<button type="button" class="alt-quick-btn" data-alt-target="' + escapeHtml(r.id) + '">' +
+                  '<span class="' + starCls + '">' + escapeHtml(r.name) + ' ★' + r.star + '</span>（' + escapeHtml(r.rarity) + '）</button>';
+              }).join('') +
+            '</div>'
+          : '<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">找不到符合「' + escapeHtml(altSearchKw) + '」的本職可用符文。</div>';
+      }
+
+      const slotNames = { weapon: '武器', emblem: '徽章', armor: '防具', accessory: '飾品' };
+      const targetBoxHtml = target
+        ? '<div class="alt-target-box">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;">' +
+              '<span style="color:var(--text-muted);font-weight:700;">正在尋找替代：</span>' +
+              '<strong class="' + (target.star === 8 ? 'star-8-txt' : 'star-6-txt') + '" style="font-size:0.92rem;">' + escapeHtml(target.name) + ' ★' + target.star + '</strong>' +
+              '<span class="rar-tag ' + getRarityClass(target.rarity) + '">' + escapeHtml(target.rarity + ' ' + target.season) + '</span>' +
+              '<span class="r-tag">' + (slotNames[target.slot] || target.slot) + '</span>' +
+            '</div>' +
+            '<div style="color:var(--text-sub);line-height:1.5;">' + escapeHtml(target.effect) + '</div>' +
+            ((target.rarity === '獨特' || target.rarity === '神話')
+              ? '<div style="margin-top:5px;color:var(--accent-gold);font-size:0.77rem;">💡 提示：此顆為「' + escapeHtml(target.rarity) + '」符文，通常不會出現在 6★ 傳說自選箱中，建議優先從下方推薦的 6★ 傳說替代開始選！</div>'
+              : '') +
+          '</div>'
+        : '<div class="alt-target-box" style="color:var(--text-muted);">請先從上方輸入想找替代的符文名稱，或先套用任一套推薦流派再點槽位上的「🔍 替代」。</div>';
+
+      const scopeBtns = [
+        { k: 'box6', lbl: '📦 僅 6★ 傳說（自選箱友善）' },
+        { k: 'star6', lbl: '★6 白字全部' },
+        { k: 'star8', lbl: '★8 黃字全部' },
+        { k: 'all', lbl: '全部星級（8★＋6★）' }
+      ];
+      const filterBarHtml = target
+        ? '<div class="sub-filter-bar" style="margin-bottom:4px;">' +
+            '<div class="pill-group">' +
+              '<span class="pill-group-lbl">替代範圍：</span>' +
+              scopeBtns.map(b =>
+                '<button type="button" class="mini-pill-btn' + (altScope === b.k ? ' active' : '') + '" data-alt-scope="' + b.k + '">' + b.lbl + '</button>'
+              ).join('') +
+            '</div>' +
+            '<label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-sub);cursor:pointer;">' +
+              '<input type="checkbox" id="altHideDefectChk"' + (altHideDefect ? ' checked' : '') + ' style="width:15px;height:15px;accent-color:var(--accent-cyan);" /> 隱藏有缺陷' +
+            '</label>' +
+          '</div>'
+        : '';
+
+      let cardsHtml = '';
+      let moreHtml = '';
+      if (target) {
+        const ranked = findSimilarRunes(target, simClassId, { scope: altScope, hideDefect: altHideDefect });
+        if (ranked.length === 0) {
+          const hint = (altScope === 'box6' && target.slot === 'accessory' && simClassId === 'dark-wizard')
+            ? '暗黑術士為 S1 新職，無舊 S0 6★ 傳說專屬飾品；請點上方「全部星級（8★＋6★）」查看共通 6★ 獨特戒或 S1 8★ 專屬飾品！'
+            : '此篩選範圍內暫無其他可替代符文，請點上方「全部星級」或取消「隱藏有缺陷」查看更多選項。';
+          cardsHtml = '<div style="padding:12px;color:var(--text-muted);font-size:0.82rem;text-align:center;">' + hint + '</div>';
+        } else {
+          const shown = ranked.slice(0, altVisibleCount);
+          cardsHtml = '<div class="alt-grid">' +
+            shown.map((item, idx) => {
+              const r = item.rune;
+              const starCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
+              const starCardCls = r.star === 8 ? ' star-8' : ' star-6';
+              const rarCls = getRarityClass(r.rarity);
+              const reasonHtml = item.reasons.map(txt => '<span class="alt-reason-pill">' + escapeHtml(txt) + '</span>').join('') +
+                item.warnings.map(txt => '<span class="alt-reason-pill warn">' + escapeHtml(txt) + '</span>').join('');
+              const actionBtn = item.alreadyEquipped
+                ? '<button type="button" class="equip-btn active" disabled style="opacity:0.75;cursor:default;">✓ 已在槽位中</button>'
+                : '<button type="button" class="equip-btn" data-alt-replace="' + escapeHtml(r.id) + '">' +
+                    (isTargetEquipped ? '⇄ 替換 ' + escapeHtml(target.name) : '＋ 裝入模擬器') +
+                  '</button>';
+              return '<div class="alt-card' + starCardCls + '">' +
+                '<div>' +
+                  '<div class="rune-card-head" style="margin-bottom:5px;">' +
+                    '<span class="rune-card-name ' + starCls + '" style="font-size:0.9rem;">#' + (idx + 1) + ' ' + escapeHtml(r.name) + ' <span style="font-size:0.76rem;">★' + r.star + '</span></span>' +
+                    '<span class="rar-tag ' + rarCls + '">' + escapeHtml(r.rarity + ' ' + r.season) + '</span>' +
+                  '</div>' +
+                  '<div class="alt-reasons" style="margin-bottom:6px;">' + reasonHtml + '</div>' +
+                  '<div class="rune-effect-txt" style="margin-bottom:4px;font-size:0.8rem;">' + escapeHtml(r.effect) + '</div>' +
+                '</div>' +
+                '<div class="rune-card-foot" style="padding-top:6px;">' +
+                  '<span style="font-size:0.73rem;color:var(--text-muted);">' + escapeHtml((r.tags || []).slice(0, 3).join(' · ') || '通用機能') + '</span>' +
+                  actionBtn +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+          if (ranked.length > altVisibleCount) {
+            moreHtml = '<div style="text-align:center;margin-top:10px;">' +
+              '<button type="button" class="reset-btn" id="altShowMoreBtn">顯示更多替代建議（還有 ' + (ranked.length - altVisibleCount) + ' 顆）</button>' +
+            '</div>';
+          }
+        }
+      }
+
+      if (!altPanelDynamic) return;
+      altPanelDynamic.innerHTML =
+        searchMatchesHtml +
+        quickEquippedHtml +
+        targetBoxHtml +
+        filterBarHtml +
+        cardsHtml +
+        moreHtml;
+
+      altPanelDynamic.querySelectorAll('[data-alt-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openAltPanel(btn.getAttribute('data-alt-target'), false);
+        });
+      });
+
+      altPanelDynamic.querySelectorAll('[data-alt-scope]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          altScope = btn.getAttribute('data-alt-scope');
+          altVisibleCount = 8;
+          renderAltPanel();
+        });
+      });
+
+      const hdChk = document.getElementById('altHideDefectChk');
+      if (hdChk) {
+        hdChk.addEventListener('change', () => {
+          altHideDefect = hdChk.checked;
+          altVisibleCount = 8;
+          renderAltPanel();
+        });
+      }
+
+      altPanelDynamic.querySelectorAll('[data-alt-replace]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rep = runeById[btn.getAttribute('data-alt-replace')];
+          if (rep && target) replaceRuneInSim(target.id, rep);
+        });
+      });
+
+      const moreBtn = document.getElementById('altShowMoreBtn');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          altVisibleCount += 8;
+          renderAltPanel();
+        });
+      }
+    }
 
     function loadSimStorage() {
       try {
@@ -3132,8 +3806,13 @@
           if (!r) return '';
           equippedObjs.push(r);
           const starCls = r.star === 8 ? ' star-8' : ' star-6';
-          return '<button type="button" class="slot-chip' + starCls + '" data-unequip-slot="' + def.key + '" data-unequip-id="' + escapeHtml(r.id) + '" title="點擊卸下">' +
-            escapeHtml(r.name) + ' <span style="font-size:0.72rem;font-weight:800;">★' + r.star + '</span> <span style="opacity:0.75;">✕</span></button>';
+          return '<div class="slot-chip' + starCls + '">' +
+            '<button type="button" class="slot-chip-main" data-find-alt="' + escapeHtml(r.id) + '" title="點擊找類似替代符文">' +
+              escapeHtml(r.name) + ' <span style="font-size:0.72rem;font-weight:800;">★' + r.star + '</span>' +
+            '</button>' +
+            '<button type="button" class="slot-chip-act" data-find-alt="' + escapeHtml(r.id) + '" title="尋找類似替代符文">🔍替代</button>' +
+            '<button type="button" class="slot-chip-act del" data-unequip-slot="' + def.key + '" data-unequip-id="' + escapeHtml(r.id) + '" title="卸下">✕</button>' +
+          '</div>';
         }).join('');
 
         let emptyChips = '';
@@ -3151,6 +3830,12 @@
         btn.addEventListener('click', () => {
           setRuneSlotFilter(btn.getAttribute('data-pick-slot'));
           runeSearchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      simSlotsEl.querySelectorAll('[data-find-alt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openAltPanel(btn.getAttribute('data-find-alt'), true);
         });
       });
 
@@ -3172,6 +3857,7 @@
       const { pillsHtml, specHtml } = renderStatSummaryHtml(totals, specials);
       simStatGrid.innerHTML = pillsHtml;
       simSpecialList.innerHTML = specHtml;
+      if (altPanelOpen) renderAltPanel();
     }
 
     function matchesStarAndSeason(r) {
@@ -3281,15 +3967,37 @@
           '</div>' +
           '<div class="rune-card-foot">' +
             '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + tagHtml + '</div>' +
-            '<button type="button" class="equip-btn' + (isEquipped ? ' active' : '') + '">' + escapeHtml(btnLabel) + '</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">' +
+              '<button type="button" class="alt-mini-btn" data-card-alt="' + escapeHtml(r.id) + '" title="尋找類似替代符文">🔍 找替代</button>' +
+              '<button type="button" class="equip-btn' + (isEquipped ? ' active' : '') + '">' + escapeHtml(btnLabel) + '</button>' +
+            '</div>' +
           '</div>';
 
         card.querySelector('.equip-btn').addEventListener('click', () => toggleEquipRune(r));
+        card.querySelector('[data-card-alt]').addEventListener('click', () => openAltPanel(r.id, true));
         runeLibGrid.appendChild(card);
       });
     }
 
-    simClassSelect.addEventListener('change', () => selectSimClass(simClassSelect.value, true));
+    simClassSelect.addEventListener('change', () => {
+      altTargetRuneId = null;
+      selectSimClass(simClassSelect.value, true);
+    });
+    if (simOpenAltBtn) {
+      simOpenAltBtn.addEventListener('click', () => {
+        if (altPanelOpen) closeAltPanel();
+        else openAltPanel(null, true);
+      });
+    }
+    if (altCloseBtn) {
+      altCloseBtn.addEventListener('click', closeAltPanel);
+    }
+    if (altSearchInput) {
+      altSearchInput.addEventListener('input', () => {
+        altSearchKw = altSearchInput.value;
+        renderAltPanel();
+      });
+    }
     simClearBtn.addEventListener('click', () => {
       delete simActivePresetByClass[simClassId];
       simLoadoutsByClass[simClassId] = { weapon: null, emblem: null, accessory: [], armor: [] };
