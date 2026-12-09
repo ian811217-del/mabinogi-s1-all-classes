@@ -1158,6 +1158,242 @@
       color: #fff;
     }
 
+    /* 675 Account Total Class Level Planner */
+    .p675-wrap {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+    }
+
+    .p675-summary {
+      background: linear-gradient(145deg, #0d1629 0%, #16223d 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .p675-score-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .p675-big-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
+
+    .p675-big-num.reached {
+      color: var(--accent-emerald);
+    }
+
+    .p675-bar-track {
+      width: 100%;
+      height: 12px;
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .p675-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .p675-bar-fill.reached {
+      background: linear-gradient(90deg, #10b981, #34d399, #fde047);
+    }
+
+    .p675-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .p675-char-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .p675-char-btn {
+      background: #0b1120;
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 7px 11px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+
+    .p675-char-btn.active {
+      background: linear-gradient(135deg, #2563eb, #6d28d9);
+      color: #fff;
+      border-color: #93c5fd;
+    }
+
+    .p675-char-panel {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .p675-char-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .p675-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .p675-cls-pill {
+      background: #0b1120;
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 5px 9px;
+      min-height: 33px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .p675-cls-pill.picked {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .p675-cls-pill.other-has {
+      border-style: dashed;
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+
+    .p675-cls-pill.picked.dup {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: var(--accent-rose);
+      color: #fecdd3;
+    }
+
+    .p675-rows {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+      gap: 8px;
+    }
+
+    .p675-row {
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .p675-row.is-dup {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.06);
+    }
+
+    .p675-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p675-row-ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .p675-lvl-input {
+      width: 64px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .p675-qbtn {
+      background: var(--bg-card-alt);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 3px 7px;
+      min-height: 28px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .p675-qbtn:hover { background: rgba(56, 189, 248, 0.22); color: #fff; }
+
+    .p675-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .p675-mcell {
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 7px;
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .p675-mcell.filled {
+      border-color: rgba(52, 211, 153, 0.48);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .p675-mcell.dup {
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
     .slot-chip.mythic { border-color: rgba(251, 191, 36, 0.7); color: var(--accent-gold); background: rgba(251, 191, 36, 0.12); }
     .slot-chip.empty {
       border: 1px dashed #3b4d6b;
@@ -1528,7 +1764,7 @@
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
         <span class="badge badge-new">NEW 全20職 8★/6★ 配裝＆類似替代符文推薦</span>
-        <span class="badge badge-ver">v6.5</span>
+        <span class="badge badge-ver">v6.6</span>
       </div>
       <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
       <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派與 563 顆 8★／6★ 符文配裝模擬器。</p>
@@ -1699,6 +1935,33 @@
         <div class="callout warn">
           <strong>🚨 最多新手踩的超級大坑（務必記住！）：</strong><br>
           武器 <strong>「千把劍（6 個劍職達 Lv.40）」</strong>與 <strong>「萬道水流（多職達 Lv.50）」</strong>的職業等級疊加都是看<strong>「同一隻角色」</strong>！想吃滿這兩把神武效果，副職業<strong>務必集中練在本尊身上</strong>，千萬別分散練在不同分身裡白浪費經驗！
+        </div>
+
+        <div class="p675-wrap" id="planner675Section">
+          <h3 style="color:var(--accent-cyan);margin-bottom:6px;font-size:1.05rem;">🧮 帳號總職業等級 675（多才多藝稱號）本尊＆分身規劃模擬器</h3>
+          <p class="lead" style="margin-bottom:10px;font-size:0.84rem;">
+            依官方實際規則計算：<strong>同帳號本尊＋分身合計達 675 等</strong>即解鎖常駐全帳號被動稱號（<strong>不需配戴常駐 攻擊力 +275／防禦力 +275</strong>）。⚠️ <strong>同一職業若在多隻角色重複練，系統只採計最高等級</strong>，下表會自動幫你抓出重複浪費的等級！（設定會自動存於瀏覽器）
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            <button type="button" class="sim-btn primary" id="p675PresetBalanced">🎯 範例：本尊＋2分身湊滿 675</button>
+            <button type="button" class="sim-btn preset-8" id="p675PresetSword">⚔️ 範例：本尊6職Lv.40＋2分身675</button>
+            <button type="button" class="sim-btn danger" id="p675ResetBtn">🗑️ 清空重算</button>
+          </div>
+
+          <div class="p675-summary" id="p675Summary"></div>
+
+          <div class="p675-char-tabs" id="p675CharTabs"></div>
+
+          <div class="p675-char-panel" id="p675CharPanel"></div>
+
+          <div style="background:var(--bg-inner);border:1px solid var(--border-color);border-radius:12px;padding:11px 12px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+              <strong style="color:var(--accent-gold);font-size:0.86rem;">📊 全帳號 20 職業最高採計總覽（點擊灰色未練職業可快速加入目前角色）</strong>
+              <span style="font-size:0.75rem;color:var(--text-muted);">綠框＝已涵蓋｜黃框＝多角重複</span>
+            </div>
+            <div class="p675-matrix" id="p675Matrix"></div>
+          </div>
         </div>
       </div>
 
@@ -2545,7 +2808,7 @@
     </section>
 
     <div class="footer">
-      v6.5 每日必做首頁（含聖水＆佛格斯換料）× 新手／老手深淵 × 全 20 職 8★／6★ 配裝＆類似符文替代推薦｜
+      v6.6 每日必做首頁 × 新手 675 總職等分身模擬器 × 老手深淵 × 全 20 職 8★／6★ 配裝＆類似符文替代推薦｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -4077,8 +4340,392 @@
       }
     }
 
+    // 5. Account Total Class Level 675 Planner (Main + Alts, max-per-job rule)
+    const P675_STORAGE_KEY = 'mabi_s1_675_planner_v1';
+    const P675_TARGET = 675;
+    const P675_MAX_CHARS = 6;
+    const P675_MAX_LVL = 65;
+
+    let p675State = null;
+
+    function createDefaultP675State() {
+      return {
+        activeCharId: 'main',
+        chars: [
+          { id: 'main', name: '👑 本尊', isMain: true, jobs: { firemage: 45, mage: 35 } },
+          { id: 'alt1', name: '🌱 分身 1', isMain: false, jobs: { icemage: 35 } },
+          { id: 'alt2', name: '🌱 分身 2', isMain: false, jobs: {} }
+        ]
+      };
+    }
+
+    function saveP675State() {
+      try { localStorage.setItem(P675_STORAGE_KEY, JSON.stringify(p675State)); } catch (e) {}
+    }
+
+    function loadP675State() {
+      try {
+        const raw = localStorage.getItem(P675_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.chars) && parsed.chars.length > 0) {
+            p675State = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      p675State = createDefaultP675State();
+    }
+
+    function computeP675Stats(state) {
+      const perJobBest = {}; // classId -> { maxLvl, ownerName, ownerId, entries: [{charId, charName, lvl}] }
+      let rawSum = 0;
+      const charRawSums = {};
+
+      (state.chars || []).forEach(ch => {
+        let cSum = 0;
+        const jobs = ch.jobs || {};
+        Object.keys(jobs).forEach(cid => {
+          const lvl = Math.max(1, Math.min(P675_MAX_LVL, Number(jobs[cid]) || 1));
+          cSum += lvl;
+          rawSum += lvl;
+          if (!perJobBest[cid]) {
+            perJobBest[cid] = { maxLvl: lvl, ownerName: ch.name, ownerId: ch.id, entries: [] };
+          }
+          perJobBest[cid].entries.push({ charId: ch.id, charName: ch.name, lvl });
+          if (lvl > perJobBest[cid].maxLvl) {
+            perJobBest[cid].maxLvl = lvl;
+            perJobBest[cid].ownerName = ch.name;
+            perJobBest[cid].ownerId = ch.id;
+          }
+        });
+        charRawSums[ch.id] = cSum;
+      });
+
+      let effectiveTotal = 0;
+      const dupJobs = [];
+      Object.keys(perJobBest).forEach(cid => {
+        effectiveTotal += perJobBest[cid].maxLvl;
+        if (perJobBest[cid].entries.length > 1) dupJobs.push(cid);
+      });
+
+      const wastedLevels = rawSum - effectiveTotal;
+      const remaining = Math.max(0, P675_TARGET - effectiveTotal);
+      const coveredCount = Object.keys(perJobBest).length;
+      const uncoveredCount = Math.max(0, classList.length - coveredCount);
+
+      // Main character Lv.40+ / Lv.50+ counters (for weapon runes like 千把劍 / 萬道水流)
+      const mainChar = (state.chars || []).find(c => c.isMain) || (state.chars || [])[0];
+      const mainJobs = (mainChar && mainChar.jobs) ? mainChar.jobs : {};
+      let mainLv40 = 0;
+      let mainLv50 = 0;
+      Object.values(mainJobs).forEach(v => {
+        const lv = Number(v) || 0;
+        if (lv >= 40) mainLv40++;
+        if (lv >= 50) mainLv50++;
+      });
+
+      return {
+        perJobBest,
+        charRawSums,
+        rawSum,
+        effectiveTotal,
+        wastedLevels,
+        remaining,
+        coveredCount,
+        uncoveredCount,
+        dupJobs,
+        mainLv40,
+        mainLv50
+      };
+    }
+
+    function renderP675OverviewOnly() {
+      const summaryEl = document.getElementById('p675Summary');
+      const tabsEl = document.getElementById('p675CharTabs');
+      const matrixEl = document.getElementById('p675Matrix');
+      if (!summaryEl || !tabsEl || !matrixEl || !p675State) return;
+
+      const stats = computeP675Stats(p675State);
+      const pct = Math.min(100, Math.round((stats.effectiveTotal / P675_TARGET) * 100));
+      const reached = stats.effectiveTotal >= P675_TARGET;
+
+      let tipLine = '';
+      if (reached) {
+        tipLine = '<span style="color:var(--accent-emerald);font-weight:800;">🎉 已達成 675 門檻！解鎖「多才多藝」全帳號常駐 攻擊力 +275 ／ 防禦力 +275（不需配戴生效）！</span>';
+      } else if (stats.uncoveredCount > 0) {
+        const avgNeed = Math.ceil(stats.remaining / stats.uncoveredCount);
+        const avgHint = avgNeed <= P675_MAX_LVL
+          ? '若把剩下 ' + stats.uncoveredCount + ' 個未練職業拉到平均 <strong>Lv.' + avgNeed + '</strong> 即可達標（或把現有職業往上拉）。'
+          : '除練滿剩下 ' + stats.uncoveredCount + ' 個未練職業外，也需把已選職業再拉高等級。';
+        tipLine = '<span style="color:var(--text-sub);">還差 <strong class="hl-gold">' + stats.remaining + ' 等</strong> 達 675：' + avgHint + '</span>';
+      } else {
+        tipLine = '<span style="color:var(--text-sub);">全 20 職皆已納入規劃，還差 <strong class="hl-gold">' + stats.remaining + ' 等</strong>，平均每職再升約 ' + Math.ceil(stats.remaining / 20) + ' 等即可達 675！</span>';
+      }
+
+      const dupPill = stats.wastedLevels > 0
+        ? '<span class="stat-pill neg">⚠️ 重複職業浪費 ' + stats.wastedLevels + ' 等（' + stats.dupJobs.map(id => classById[id] ? classById[id].name : id).join('、') + '）</span>'
+        : '<span class="stat-pill">✓ 零重複浪費</span>';
+
+      summaryEl.innerHTML =
+        '<div class="p675-score-row">' +
+          '<div><span class="p675-big-num' + (reached ? ' reached' : '') + '">' + stats.effectiveTotal + ' / ' + P675_TARGET + '</span> <span style="font-size:0.82rem;color:var(--text-muted);">有效總職等（' + pct + '%）</span></div>' +
+          '<div style="font-size:0.8rem;color:var(--accent-cyan);font-weight:700;">涵蓋 ' + stats.coveredCount + ' / ' + classList.length + ' 職業</div>' +
+        '</div>' +
+        '<div class="p675-bar-track"><div class="p675-bar-fill' + (reached ? ' reached' : '') + '" style="width:' + pct + '%;"></div></div>' +
+        '<div style="font-size:0.81rem;margin-bottom:8px;">' + tipLine + '</div>' +
+        '<div class="p675-metrics">' +
+          dupPill +
+          '<span class="stat-pill" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.4);color:var(--accent-cyan);">本尊 Lv.40+：' + stats.mainLv40 + ' 職（千把劍需本尊6劍職）</span>' +
+          '<span class="stat-pill" style="background:rgba(192,132,252,0.14);border-color:rgba(192,132,252,0.4);color:var(--accent-purple);">本尊 Lv.50+：' + stats.mainLv50 + ' 職（萬道水流）</span>' +
+        '</div>';
+
+      // Character tabs
+      const addAltBtn = p675State.chars.length < P675_MAX_CHARS
+        ? '<button type="button" class="p675-char-btn" id="p675AddAltBtn" style="border-style:dashed;color:var(--accent-cyan);">＋ 新增分身（' + p675State.chars.length + '/' + P675_MAX_CHARS + '）</button>'
+        : '';
+
+      tabsEl.innerHTML = p675State.chars.map(ch => {
+        const cnt = Object.keys(ch.jobs || {}).length;
+        const sum = stats.charRawSums[ch.id] || 0;
+        const act = (ch.id === p675State.activeCharId) ? ' active' : '';
+        return '<button type="button" class="p675-char-btn' + act + '" data-p675-char="' + escapeHtml(ch.id) + '">' +
+          escapeHtml(ch.name) + ' <span style="font-size:0.74rem;opacity:0.85;">(' + cnt + '職 / ' + sum + '等)</span></button>';
+      }).join('') + addAltBtn;
+
+      tabsEl.querySelectorAll('[data-p675-char]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          p675State.activeCharId = btn.getAttribute('data-p675-char');
+          saveP675State();
+          renderPlanner675();
+        });
+      });
+
+      const addBtn = document.getElementById('p675AddAltBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          if (p675State.chars.length >= P675_MAX_CHARS) return;
+          const altIdx = p675State.chars.filter(c => !c.isMain).length + 1;
+          const newId = 'alt_' + Date.now();
+          p675State.chars.push({ id: newId, name: '🌱 分身 ' + altIdx, isMain: false, jobs: {} });
+          p675State.activeCharId = newId;
+          saveP675State();
+          renderPlanner675();
+        });
+      }
+
+      // 20-class Account Max Matrix
+      matrixEl.innerHTML = classList.map(cls => {
+        const info = stats.perJobBest[cls.id];
+        const isDup = info && info.entries.length > 1;
+        const cellCls = 'p675-mcell' + (info ? ' filled' : '') + (isDup ? ' dup' : '');
+        const sub = info
+          ? '<span style="color:' + (isDup ? 'var(--accent-gold)' : 'var(--accent-emerald)') + ';font-weight:800;">Lv.' + info.maxLvl + '</span>' +
+            '<span style="color:var(--text-muted);font-size:0.68rem;">' + escapeHtml(info.ownerName) + (isDup ? ' (重複)' : '') + '</span>'
+          : '<span style="color:var(--text-muted);">未練（點加入）</span>';
+        return '<button type="button" class="' + cellCls + '" data-p675-quickadd="' + escapeHtml(cls.id) + '" title="點擊切換加入／移除目前角色">' +
+          '<strong style="color:' + (info ? '#fff' : 'var(--text-sub)') + ';">' + escapeHtml(cls.name) + '</strong>' + sub +
+        '</button>';
+      }).join('');
+
+      matrixEl.querySelectorAll('[data-p675-quickadd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-p675-quickadd');
+          const cur = p675State.chars.find(c => c.id === p675State.activeCharId) || p675State.chars[0];
+          if (!cur) return;
+          if (!cur.jobs) cur.jobs = {};
+          if (cur.jobs[cid]) delete cur.jobs[cid];
+          else cur.jobs[cid] = 35;
+          saveP675State();
+          renderPlanner675();
+        });
+      });
+    }
+
+    function renderPlanner675() {
+      const panelEl = document.getElementById('p675CharPanel');
+      if (!panelEl || !p675State) return;
+      renderP675OverviewOnly();
+
+      let activeChar = p675State.chars.find(c => c.id === p675State.activeCharId);
+      if (!activeChar) {
+        activeChar = p675State.chars[0];
+        p675State.activeCharId = activeChar.id;
+      }
+      const stats = computeP675Stats(p675State);
+      const curJobs = activeChar.jobs || {};
+
+      const delBtnHtml = !activeChar.isMain
+        ? '<button type="button" class="reset-btn" id="p675DelCharBtn" style="min-height:30px;padding:3px 9px;color:var(--accent-rose);border-color:rgba(251,113,133,0.4);">✕ 刪除此分身</button>'
+        : '<span style="font-size:0.75rem;color:var(--accent-gold);font-weight:700;">💡 本尊負責主力推等＆千把劍／萬道水流</span>';
+
+      const pickerHtml = classList.map(cls => {
+        const picked = curJobs[cls.id] !== undefined;
+        const best = stats.perJobBest[cls.id];
+        const otherHas = best && best.entries.some(e => e.charId !== activeChar.id);
+        const dup = picked && otherHas;
+        const pCls = 'p675-cls-pill' + (picked ? ' picked' : '') + (otherHas ? ' other-has' : '') + (dup ? ' dup' : '');
+        const tag = dup ? ' ⚠️重複' : (picked ? ' ✓' : (otherHas ? ' (' + best.ownerName.replace(/^[^\s]+\s/, '') + '已有)' : ''));
+        return '<button type="button" class="' + pCls + '" data-p675-toggle="' + escapeHtml(cls.id) + '">' + escapeHtml(cls.name + tag) + '</button>';
+      }).join('');
+
+      const pickedIds = Object.keys(curJobs);
+      const rowsHtml = pickedIds.length
+        ? '<div class="p675-rows">' +
+            pickedIds.map(cid => {
+              const cls = classById[cid];
+              if (!cls) return '';
+              const lvl = Math.max(1, Math.min(P675_MAX_LVL, Number(curJobs[cid]) || 1));
+              const best = stats.perJobBest[cid];
+              const isDup = best && best.entries.length > 1;
+              const dupNote = isDup
+                ? '<span style="font-size:0.72rem;color:var(--accent-gold);font-weight:700;">⚠️ 多角重複，系統採計最高 Lv.' + best.maxLvl + '（' + escapeHtml(best.ownerName) + '）</span>'
+                : '<span style="font-size:0.72rem;color:var(--accent-emerald);font-weight:700;">✓ 獨立採計 +' + lvl + ' 等</span>';
+              return '<div class="p675-row' + (isDup ? ' is-dup' : '') + '">' +
+                '<div class="p675-row-top">' +
+                  '<strong style="color:#fff;font-size:0.86rem;">' + escapeHtml(cls.name) + ' <span style="font-size:0.73rem;color:var(--text-muted);font-weight:600;">' + escapeHtml(cls.famLabel.split('｜')[0]) + '</span></strong>' +
+                  '<button type="button" class="slot-chip-act del" data-p675-remove="' + escapeHtml(cid) + '">移除</button>' +
+                '</div>' +
+                '<div class="p675-row-ctrl">' +
+                  '<span style="font-size:0.77rem;color:var(--text-sub);font-weight:700;">Lv.</span>' +
+                  '<input type="number" class="p675-lvl-input" min="1" max="' + P675_MAX_LVL + '" value="' + lvl + '" data-p675-input="' + escapeHtml(cid) + '" aria-label="' + escapeHtml(cls.name) + '等級" />' +
+                  [25, 35, 40, 45, 50, 65].map(v =>
+                    '<button type="button" class="p675-qbtn" data-p675-set="' + escapeHtml(cid) + '" data-p675-val="' + v + '">' + v + '</button>'
+                  ).join('') +
+                '</div>' +
+                '<div>' + dupNote + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>'
+        : '<div style="padding:12px;text-align:center;font-size:0.82rem;color:var(--text-muted);border:1px dashed var(--border-color);border-radius:10px;">此角色尚未選取職業，請點上方 20 職業按鈕點選要練的職業！</div>';
+
+      panelEl.innerHTML =
+        '<div class="p675-char-head">' +
+          '<strong style="color:#fff;font-size:0.93rem;">正在規劃：' + escapeHtml(activeChar.name) + '（點下方職業按鈕開關，預設新增為 Lv.35）</strong>' +
+          delBtnHtml +
+        '</div>' +
+        '<div class="p675-picker-grid">' + pickerHtml + '</div>' +
+        rowsHtml;
+
+      const delCharBtn = document.getElementById('p675DelCharBtn');
+      if (delCharBtn) {
+        delCharBtn.addEventListener('click', () => {
+          p675State.chars = p675State.chars.filter(c => c.id !== activeChar.id);
+          p675State.activeCharId = p675State.chars[0].id;
+          saveP675State();
+          renderPlanner675();
+        });
+      }
+
+      panelEl.querySelectorAll('[data-p675-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-p675-toggle');
+          if (!activeChar.jobs) activeChar.jobs = {};
+          if (activeChar.jobs[cid] !== undefined) delete activeChar.jobs[cid];
+          else activeChar.jobs[cid] = 35;
+          saveP675State();
+          renderPlanner675();
+        });
+      });
+
+      panelEl.querySelectorAll('[data-p675-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-p675-remove');
+          if (activeChar.jobs) delete activeChar.jobs[cid];
+          saveP675State();
+          renderPlanner675();
+        });
+      });
+
+      panelEl.querySelectorAll('[data-p675-set]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-p675-set');
+          const v = Number(btn.getAttribute('data-p675-val')) || 35;
+          activeChar.jobs[cid] = v;
+          saveP675State();
+          renderPlanner675();
+        });
+      });
+
+      panelEl.querySelectorAll('[data-p675-input]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const cid = inp.getAttribute('data-p675-input');
+          const rawVal = parseInt(inp.value, 10);
+          if (!isNaN(rawVal)) {
+            activeChar.jobs[cid] = Math.max(1, Math.min(P675_MAX_LVL, rawVal));
+            saveP675State();
+            renderP675OverviewOnly();
+          }
+        });
+        inp.addEventListener('change', () => {
+          const cid = inp.getAttribute('data-p675-input');
+          const rawVal = parseInt(inp.value, 10);
+          const clamped = isNaN(rawVal) ? 1 : Math.max(1, Math.min(P675_MAX_LVL, rawVal));
+          activeChar.jobs[cid] = clamped;
+          inp.value = clamped;
+          saveP675State();
+          renderPlanner675();
+        });
+      });
+    }
+
+    function initPlanner675() {
+      loadP675State();
+      const btnBal = document.getElementById('p675PresetBalanced');
+      const btnSwd = document.getElementById('p675PresetSword');
+      const btnRst = document.getElementById('p675ResetBtn');
+
+      if (btnBal) {
+        btnBal.addEventListener('click', () => {
+          p675State = {
+            activeCharId: 'main',
+            chars: [
+              { id: 'main', name: '👑 本尊', isMain: true, jobs: { firemage: 50, mage: 40, icemage: 40, lightningmage: 35, healer: 35, priest: 35 } },
+              { id: 'alt1', name: '🌱 分身 1', isMain: false, jobs: { greatsword: 45, warrior: 35, swordmaster: 35, archer: 35, crossbowman: 35, longbowman: 35 } },
+              { id: 'alt2', name: '🌱 分身 2', isMain: false, jobs: { bard: 45, musician: 35, dancer: 35, thief: 35, fighter: 35, dualblades: 35 } }
+            ]
+          };
+          saveP675State();
+          renderPlanner675();
+        });
+      }
+
+      if (btnSwd) {
+        btnSwd.addEventListener('click', () => {
+          p675State = {
+            activeCharId: 'main',
+            chars: [
+              { id: 'main', name: '👑 本尊', isMain: true, jobs: { swordmaster: 55, warrior: 40, greatsword: 40, dualblades: 40, thief: 40, fighter: 40 } },
+              { id: 'alt1', name: '🌱 分身 1', isMain: false, jobs: { icemage: 35, mage: 35, firemage: 35, lightningmage: 35, healer: 35, priest: 35 } },
+              { id: 'alt2', name: '🌱 分身 2', isMain: false, jobs: { archer: 35, crossbowman: 35, longbowman: 35, bard: 35, musician: 35, dancer: 35 } }
+            ]
+          };
+          saveP675State();
+          renderPlanner675();
+        });
+      }
+
+      if (btnRst) {
+        btnRst.addEventListener('click', () => {
+          p675State = {
+            activeCharId: 'main',
+            chars: [
+              { id: 'main', name: '👑 本尊', isMain: true, jobs: {} },
+              { id: 'alt1', name: '🌱 分身 1', isMain: false, jobs: {} },
+              { id: 'alt2', name: '🌱 分身 2', isMain: false, jobs: {} }
+            ]
+          };
+          saveP675State();
+          renderPlanner675();
+        });
+      }
+
+      renderPlanner675();
+    }
+
     renderClassCards();
     initSimUI();
+    initPlanner675();
     window.addEventListener('hashchange', initFromHash);
     initFromHash();
   </script>
