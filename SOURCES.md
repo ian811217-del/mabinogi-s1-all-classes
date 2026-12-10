@@ -30,6 +30,7 @@
   - 【攻略】八星符文解析！取得方式、合成、符文之語與符文記憶一次搞懂（作者 bright）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=3745
 - **YouTube 實戰教學參考**：
   - 阿翊｜睡覺也能提升生活技能（自動釣魚、採集、掛機攻略）：https://www.youtube.com/watch?v=Iyo5OKSLaGU
+  - 阿翊｜最狂 1500 次無差別自動採集＆全 13 種黃金材料、5 種材料立即直接用攻略：https://www.youtube.com/watch?v=KB1O01C4z4A
 - **ErinnData（韓服 S2 職業別符文配置速查表參考）**：https://erinndata.pages.dev/cheatsheet/
 
 ---
