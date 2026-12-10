@@ -906,14 +906,14 @@
       border-color: #93c5fd;
     }
     .sim-btn.preset-8 {
-      background: rgba(250, 204, 21, 0.14);
-      color: #fde047;
-      border-color: rgba(250, 204, 21, 0.55);
+      background: rgba(251, 146, 60, 0.15);
+      color: #fb923c;
+      border-color: rgba(251, 146, 60, 0.58);
     }
     .sim-btn.preset-8:hover, .sim-btn.preset-8.active {
-      background: rgba(250, 204, 21, 0.28);
-      color: #fef08a;
-      border-color: #fde047;
+      background: rgba(251, 146, 60, 0.28);
+      color: #fed7aa;
+      border-color: #fb923c;
     }
     .sim-btn.preset-6 {
       background: rgba(255, 255, 255, 0.08);
@@ -937,7 +937,7 @@
       line-height: 1.6;
     }
     .sim-build-note.tier-6 { border-left-color: #ffffff; }
-    .sim-build-note.tier-8 { border-left-color: #fde047; }
+    .sim-build-note.tier-8 { border-left-color: #fb923c; }
     .sim-btn.alt-trigger {
       background: rgba(56, 189, 248, 0.16);
       color: var(--accent-cyan);
@@ -1154,8 +1154,11 @@
       min-width: 0;
     }
 
-    .alt-card.star-6 { border-top: 2px solid rgba(255, 255, 255, 0.55); }
-    .alt-card.star-8 { border-top: 2px solid rgba(250, 204, 21, 0.7); }
+    .alt-card.rune-s8-mythic { border-top: 2px solid rgba(250, 204, 21, 0.85); }
+    .alt-card.rune-s8-legend { border-top: 2px solid rgba(251, 146, 60, 0.82); }
+    .alt-card.rune-s6-legend { border-top: 2px solid rgba(255, 255, 255, 0.58); }
+    .alt-card.rune-s6-elite  { border-top: 2px solid rgba(192, 132, 252, 0.72); }
+    .alt-card.rune-s6-unique { border-top: 2px solid rgba(244, 114, 182, 0.75); }
 
     .alt-reasons {
       display: flex;
@@ -1603,33 +1606,66 @@
       white-space: nowrap;
     }
 
-    .rar-mythic { background: rgba(251, 191, 36, 0.2); color: var(--accent-gold); border: 1px solid rgba(251, 191, 36, 0.55); }
-    .rar-legend { background: rgba(192, 132, 252, 0.2); color: var(--accent-purple); border: 1px solid rgba(192, 132, 252, 0.5); }
-    .rar-epic { background: rgba(56, 189, 248, 0.18); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.45); }
-    .rar-unique { background: rgba(251, 146, 60, 0.2); color: var(--accent-orange); border: 1px solid rgba(251, 146, 60, 0.55); }
-    .rar-defect { background: rgba(251, 113, 133, 0.2); color: var(--accent-rose); border: 1px solid rgba(251, 113, 133, 0.5); }
+    .rar-mythic   { background: rgba(250, 204, 21, 0.2); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.6); }
+    .rar-legend-8 { background: rgba(251, 146, 60, 0.2); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.6); }
+    .rar-legend-6 { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.52); }
+    .rar-elite-6  { background: rgba(192, 132, 252, 0.2); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.55); }
+    .rar-unique-6 { background: rgba(244, 114, 182, 0.2); color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.55); }
+    .rar-defect   { background: rgba(251, 113, 133, 0.2); color: var(--accent-rose); border: 1px solid rgba(251, 113, 133, 0.5); }
 
-    /* In-game Star Color Convention: 6★ White vs 8★ Yellow */
+    /* In-game Rune Star & Rarity Color Convention:
+       8★ 神話 = 金色 (#fde047)
+       8★ 傳說 = 橘色 (#fb923c)
+       6★ 傳說 = 白色 (#ffffff)
+       6★ 精英 = 紫色 (#c084fc)
+       6★ 獨特 = 粉紅 (#f472b6) */
+    .rune-s8-mythic-txt { color: #fde047 !important; }
+    .rune-s8-legend-txt { color: #fb923c !important; }
+    .rune-s6-legend-txt { color: #ffffff !important; }
+    .rune-s6-elite-txt  { color: #c084fc !important; }
+    .rune-s6-unique-txt { color: #f472b6 !important; }
     .star-6-txt { color: #ffffff !important; }
-    .star-8-txt { color: #fde047 !important; }
+    .star-8-txt { color: #fb923c !important; }
+    .star-8-mythic-txt { color: #fde047 !important; }
 
-    .slot-chip.star-6 {
+    .slot-chip.rune-s8-mythic {
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.72);
+      background: rgba(250, 204, 21, 0.14);
+    }
+
+    .slot-chip.rune-s8-legend {
+      color: #fb923c;
+      border-color: rgba(251, 146, 60, 0.65);
+      background: rgba(251, 146, 60, 0.13);
+    }
+
+    .slot-chip.rune-s6-legend {
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.5);
+      border-color: rgba(255, 255, 255, 0.52);
       background: rgba(255, 255, 255, 0.08);
     }
 
-    .slot-chip.star-8 {
-      color: #fde047;
-      border-color: rgba(250, 204, 21, 0.6);
-      background: rgba(250, 204, 21, 0.12);
+    .slot-chip.rune-s6-elite {
+      color: #c084fc;
+      border-color: rgba(192, 132, 252, 0.6);
+      background: rgba(192, 132, 252, 0.13);
     }
 
-    .rune-card.star-6 { border-top: 2px solid rgba(255, 255, 255, 0.45); }
-    .rune-card.star-8 { border-top: 2px solid rgba(250, 204, 21, 0.65); }
+    .slot-chip.rune-s6-unique {
+      color: #f472b6;
+      border-color: rgba(244, 114, 182, 0.6);
+      background: rgba(244, 114, 182, 0.13);
+    }
+
+    .rune-card.rune-s8-mythic { border-top: 2px solid rgba(250, 204, 21, 0.85); }
+    .rune-card.rune-s8-legend { border-top: 2px solid rgba(251, 146, 60, 0.8); }
+    .rune-card.rune-s6-legend { border-top: 2px solid rgba(255, 255, 255, 0.55); }
+    .rune-card.rune-s6-elite  { border-top: 2px solid rgba(192, 132, 252, 0.72); }
+    .rune-card.rune-s6-unique { border-top: 2px solid rgba(244, 114, 182, 0.75); }
 
     .mini-pill-btn[data-rstar="6"] { color: #ffffff; }
-    .mini-pill-btn[data-rstar="8"] { color: #fde047; }
+    .mini-pill-btn[data-rstar="8"] { color: #fb923c; }
 
     .sub-filter-bar {
       display: flex;
@@ -1747,8 +1783,8 @@
     }
 
     .build-tab-btn.tier-8 {
-      border-color: rgba(250, 204, 21, 0.45);
-      color: #fde047;
+      border-color: rgba(251, 146, 60, 0.5);
+      color: #fb923c;
     }
 
     .build-tab-btn.tier-6 {
@@ -1763,9 +1799,9 @@
     }
 
     .build-tab-btn.tier-8.active {
-      background: rgba(250, 204, 21, 0.24);
-      color: #fef08a;
-      border-color: #fde047;
+      background: rgba(251, 146, 60, 0.24);
+      color: #fed7aa;
+      border-color: #fb923c;
     }
 
     .build-tab-btn.tier-6.active {
@@ -1804,7 +1840,7 @@
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
         <span class="badge badge-new">NEW 1500次無差別採集＆全13黃金材料｜符文替代篩選升級</span>
-        <span class="badge badge-ver">v6.7</span>
+        <span class="badge badge-ver">v6.8</span>
       </div>
       <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
       <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派與 563 顆 8★／6★ 符文配裝模擬器。</p>
@@ -2345,7 +2381,7 @@
             <tr>
               <td><strong class="hl-rose">85 等滿等終局</strong><br>Lv.85<br><span style="font-size:0.76rem;color:var(--text-muted);">戰力 2～3.5 萬+</span></td>
               <td><strong>Lv.85 貝隆古墳 (困難 2-3)</strong><br><strong>Lv.85 南方廢墟深層 (2-3)</strong><br><strong>巴里深淵 (週常)</strong></td>
-              <td><strong>掉落：</strong>直掉 <strong class="star-8-txt">8★ 橘色傳說／8★ 金色神話符文</strong>、最高經驗與大量秘術骰；巴里深淵產「深淵的魔石」。<br><strong>怎麼刷：</strong><strong>目前版本最高效益日常農點！</strong>每日貢品優先刷滿 Lv.85 南方廢墟深層 2-3 與貝隆古墳困難 2-3（經驗與秘術骰皆優於非困難巴里）。</td>
+              <td><strong>掉落：</strong>直掉 <strong class="rune-s8-legend-txt">8★ 橘色傳說</strong>／<strong class="rune-s8-mythic-txt">8★ 金色神話符文</strong>、最高經驗與大量秘術骰；巴里深淵產「深淵的魔石」。<br><strong>怎麼刷：</strong><strong>目前版本最高效益日常農點！</strong>每日貢品優先刷滿 Lv.85 南方廢墟深層 2-3 與貝隆古墳困難 2-3（經驗與秘術骰皆優於非困難巴里）。</td>
             </tr>
           </tbody>
         </table>
@@ -2830,8 +2866,8 @@
           <tbody>
             <tr>
               <td><strong class="hl-emerald">遊戲內字體顏色</strong></td>
-              <td><strong class="star-6-txt">6★ 白色字體（白字）</strong>：遊戲內 6 星符文以白字呈現，一眼可分辨。</td>
-              <td><strong class="star-8-txt">8★ 黃色字體（黃字）</strong>：遊戲內 8 星符文以黃字呈現；下方配裝模擬器與符文庫皆同步比照<strong>「6★ 白字／8★ 黃字」</strong>顯示！</td>
+              <td><strong class="rune-s6-legend-txt">6★ 傳說＝白色字體</strong>（<strong class="rune-s6-unique-txt">6★ 獨特＝粉紅字</strong>）：遊戲內 S0 舊 6★ 傳說以白字顯示，一眼區分舊季符文。</td>
+              <td><strong class="rune-s8-mythic-txt">8★ 神話＝金色字體</strong>、<strong class="rune-s8-legend-txt">8★ 傳說＝橘色字體</strong>、<strong class="rune-s6-elite-txt">6★ 精英＝紫色字體</strong>；下方配裝模擬器與符文圖鑑皆 <strong>100% 同步遊戲內配色</strong>！</td>
             </tr>
             <tr>
               <td><strong class="hl-gold">星級與品階上限</strong></td>
@@ -2873,8 +2909,8 @@
       </div>
 
       <div class="card">
-        <h2>🧪 我的 10 槽符文配裝模擬器（含全 20 職 ★8 畢業 ＆ ★6 白字過渡建議）</h2>
-        <p class="lead">先選職業，點上方黃字 <strong class="star-8-txt">★8 畢業</strong> 或白字 <strong class="star-6-txt">★6 過渡</strong> 按鈕即可一鍵套用並即時算數值；想換掉某顆符文或填補空槽，直接點槽位上的 <strong>「🔍 篩選替代」</strong> 或空槽 <strong>「＋ 選…」</strong>，就會在模擬器原位開啟獨立篩選替換面板（不會跳到下方圖鑑，連點切換多個槽位也很順暢）！</p>
+        <h2>🧪 我的 10 槽符文配裝模擬器（含全 20 職 <span class="rune-s8-mythic-txt">8★金神話</span>／<span class="rune-s8-legend-txt">8★橘傳說</span> ＆ <span class="rune-s6-legend-txt">6★白傳說</span>過渡）</h2>
+        <p class="lead">先選職業，點上方 <strong class="rune-s8-legend-txt">★8 畢業（金神話／橘傳說）</strong> 或 <strong class="rune-s6-legend-txt">★6 白字傳說過渡</strong> 按鈕即可一鍵套用並即時算數值；想換掉某顆符文或填補空槽，直接點槽位上的 <strong>「🔍 替代」</strong> 或空槽 <strong>「＋ 選…」</strong>，就會在模擬器原位開啟獨立篩選替換面板（不會跳到下方圖鑑，連點切換多個槽位也很順暢）！</p>
 
         <div class="sim-top-bar">
           <select id="simClassSelect" class="sim-select" aria-label="選擇配裝職業"></select>
@@ -2932,8 +2968,8 @@
           <div class="pill-group" id="runeStarTabs">
             <span class="pill-group-lbl">星級：</span>
             <button type="button" class="mini-pill-btn active" data-rstar="all">全部（8★＋6★）</button>
-            <button type="button" class="mini-pill-btn" data-rstar="8">★8 黃字</button>
-            <button type="button" class="mini-pill-btn" data-rstar="6">★6 白字</button>
+            <button type="button" class="mini-pill-btn" data-rstar="8">★8 金神話／橘傳說</button>
+            <button type="button" class="mini-pill-btn" data-rstar="6">★6 白傳說／紫精英</button>
           </div>
           <div class="pill-group" id="runeSeasonTabs">
             <span class="pill-group-lbl">賽季：</span>
@@ -2966,7 +3002,7 @@
     </section>
 
     <div class="footer">
-      v6.7 每日必做首頁 × 1,500 次無差別採集＆全 13 黃金材料 × 新手 675 模擬器 × 全 20 職符文篩選模擬器＆純圖鑑｜
+      v6.8 每日必做首頁 × 1,500 次無差別採集＆全 13 黃金材料 × 新手 675 模擬器 × 全 20 職符文篩選模擬器＆純圖鑑（遊戲內金／橘／白字配色）｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -3113,11 +3149,22 @@
         .replace(/"/g, '&quot;');
     }
 
-    function getRarityClass(rarity) {
+    function getRuneColorTier(r) {
+      if (!r) return 'rune-s6-legend';
+      if (r.star === 8 && r.rarity === '神話') return 'rune-s8-mythic'; // 8★ 神話：金色
+      if (r.star === 8) return 'rune-s8-legend';                        // 8★ 傳說：橘色
+      if (r.rarity === '精英') return 'rune-s6-elite';                  // 6★ 精英：紫色
+      if (r.rarity === '獨特') return 'rune-s6-unique';                 // 6★ 獨特：粉紅
+      return 'rune-s6-legend';                                          // 6★ 傳說：白色
+    }
+
+    function getRarityClass(runeOrRarity, starOpt) {
+      const rarity = (runeOrRarity && typeof runeOrRarity === 'object') ? runeOrRarity.rarity : runeOrRarity;
+      const star = (runeOrRarity && typeof runeOrRarity === 'object') ? runeOrRarity.star : starOpt;
       if (rarity === '神話') return 'rar-mythic';
-      if (rarity === '傳說') return 'rar-legend';
-      if (rarity === '獨特') return 'rar-unique';
-      return 'rar-epic';
+      if (rarity === '傳說') return (star === 6) ? 'rar-legend-6' : 'rar-legend-8';
+      if (rarity === '獨特') return 'rar-unique-6';
+      return 'rar-elite-6';
     }
 
     function getClassAccessoryPool(classId) {
@@ -3290,17 +3337,17 @@
 
       const renderRuneMini = r => {
         if (!r) return '';
-        const rarCls = getRarityClass(r.rarity);
-        const starCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
+        const rarCls = getRarityClass(r);
+        const tierCls = getRuneColorTier(r);
         return '<div style="margin-bottom:6px;font-size:0.82rem;">' +
           '<span class="rar-tag ' + rarCls + '" style="margin-right:5px;">' + escapeHtml(r.rarity + ' ' + r.season) + '</span>' +
-          '<strong class="' + starCls + '">' + escapeHtml(r.name) + ' ★' + r.star + '</strong>' +
+          '<strong class="' + tierCls + '-txt">' + escapeHtml(r.name) + ' ★' + r.star + '</strong>' +
           '<div style="color:var(--text-muted);font-size:0.77rem;margin-top:2px;">' + escapeHtml(r.effect) + '</div>' +
         '</div>';
       };
 
       return '<div class="modal-section" id="modalBuildSection">' +
-        '<h3>🎯 推薦流派＆ 10 槽配裝（含 <span class="star-8-txt">★8 畢業</span> ／ <span class="star-6-txt">★6 白字過渡</span>）</h3>' +
+        '<h3>🎯 推薦流派＆ 10 槽配裝（含 <span class="rune-s8-mythic-txt">8★金神話</span>／<span class="rune-s8-legend-txt">8★橘傳說</span> ＆ <span class="rune-s6-legend-txt">6★白傳說過渡</span>）</h3>' +
         switcherHtml +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
           '<div><strong style="color:#fff;font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
@@ -3310,8 +3357,8 @@
           '<div class="rune-slot-box"><strong class="slot-hd">🗡️ 武器 (1 槽)</strong>' + renderRuneMini(wRune) + '</div>' +
           '<div class="rune-slot-box"><strong class="slot-hd">🏅 徽章刻印 (1 槽)</strong>' + renderRuneMini(eRune) + '</div>' +
           '<div class="rune-slot-box"><strong class="slot-hd">💍 飾品・改造技能 (3 槽)</strong>' + accObjs.map(renderRuneMini).join('') + '</div>' +
-          '<div class="rune-slot-box"><strong class="slot-hd">🛡️ 防具 (5 槽)</strong>' + aRunes.map(r => '<span class="slot-chip ' + (r.star === 8 ? 'star-8' : 'star-6') + '" style="margin:0 5px 5px 0;cursor:default;">' + escapeHtml(r.name) + ' ★' + r.star + '</span>').join('') +
-            '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">點上方「帶入配裝器」可逐顆檢視 8★黃字／6★白字 防具詳細屬性與替換比較！</div></div>' +
+          '<div class="rune-slot-box"><strong class="slot-hd">🛡️ 防具 (5 槽)</strong>' + aRunes.map(r => '<span class="slot-chip ' + getRuneColorTier(r) + '" style="margin:0 5px 5px 0;cursor:default;">' + escapeHtml(r.name) + ' ★' + r.star + '</span>').join('') +
+            '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">點上方「帶入配裝器」可逐顆檢視 8★金神話／8★橘傳說／6★白傳說 防具詳細屬性與替換比較！</div></div>' +
         '</div>' +
         '<div class="stat-summary-box">' +
           '<div class="stat-summary-head">' +
@@ -4060,9 +4107,9 @@
           quickSlots.map(qs => {
             const act = (qs.slot === altTargetSlot && qs.idx === altTargetIdx) ? ' active' : '';
             if (qs.rune) {
-              const starCls = qs.rune.star === 8 ? 'star-8-txt' : 'star-6-txt';
+              const tierTxtCls = getRuneColorTier(qs.rune) + '-txt';
               return '<button type="button" class="alt-quick-btn' + act + '" data-alt-slot="' + qs.slot + '" data-alt-idx="' + qs.idx + '">' +
-                qs.icon + ' <span class="' + starCls + '">' + escapeHtml(qs.rune.name) + ' ★' + qs.rune.star + '</span></button>';
+                qs.icon + ' <span class="' + tierTxtCls + '">' + escapeHtml(qs.rune.name) + ' ★' + qs.rune.star + '</span></button>';
             }
             return '<button type="button" class="alt-quick-btn' + act + '" data-alt-slot="' + qs.slot + '" data-alt-idx="' + qs.idx + '" style="border-style:dashed;">' +
               qs.icon + ' 空' + qs.label + (qs.max > 1 ? '#' + (qs.idx + 1) : '') + '</button>';
@@ -4077,8 +4124,8 @@
         ? '<div class="alt-target-box">' +
             '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;">' +
               '<span style="color:var(--text-muted);font-weight:700;">目前槽位（' + slotTitleLabel + '）：</span>' +
-              '<strong class="' + (target.star === 8 ? 'star-8-txt' : 'star-6-txt') + '" style="font-size:0.92rem;">' + escapeHtml(target.name) + ' ★' + target.star + '</strong>' +
-              '<span class="rar-tag ' + getRarityClass(target.rarity) + '">' + escapeHtml(target.rarity + ' ' + target.season) + '</span>' +
+              '<strong class="' + getRuneColorTier(target) + '-txt" style="font-size:0.92rem;">' + escapeHtml(target.name) + ' ★' + target.star + '</strong>' +
+              '<span class="rar-tag ' + getRarityClass(target) + '">' + escapeHtml(target.rarity + ' ' + target.season) + '</span>' +
               toastHtml +
             '</div>' +
             '<div style="color:var(--text-sub);line-height:1.5;">' + escapeHtml(target.effect) + '</div>' +
@@ -4099,9 +4146,9 @@
       // 2. Filter controls (mode + scope + season + defect + attribute tags)
       const scopeBtns = [
         { k: 'all', lbl: '全部（8★＋6★）' },
-        { k: 'box6', lbl: '📦 僅 6★ 傳說（自選箱）' },
-        { k: 'star6', lbl: '★6 白字' },
-        { k: 'star8', lbl: '★8 黃字' }
+        { k: 'box6', lbl: '📦 僅 6★ 傳說（白字自選箱）' },
+        { k: 'star6', lbl: '★6 全部（白／紫／粉）' },
+        { k: 'star8', lbl: '★8 全部（金神話＋橘傳說）' }
       ];
       const seasonBtns = [
         { k: 'all', lbl: '全部' },
@@ -4167,9 +4214,10 @@
       const cardsHtml = '<div class="alt-grid-scroll"><div class="alt-grid" style="margin-top:0;">' +
         shown.map((item, idx) => {
           const r = item.rune;
-          const starCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
-          const starCardCls = r.star === 8 ? ' star-8' : ' star-6';
-          const rarCls = getRarityClass(r.rarity);
+          const tier = getRuneColorTier(r);
+          const starCls = tier + '-txt';
+          const starCardCls = ' ' + tier;
+          const rarCls = getRarityClass(r);
           const rankPrefix = (altMode === 'similar' && target) ? '#' + (idx + 1) + ' ' : '';
           const reasonHtml = item.reasons.map(txt => '<span class="alt-reason-pill">' + escapeHtml(txt) + '</span>').join('') +
             item.warnings.map(txt => '<span class="alt-reason-pill warn">' + escapeHtml(txt) + '</span>').join('');
@@ -4420,8 +4468,8 @@
           simActiveBuildNote.style.display = 'block';
           simActiveBuildNote.className = 'sim-build-note ' + (isSix ? 'tier-6' : 'tier-8');
           simActiveBuildNote.innerHTML =
-            '<div style="margin-bottom:4px;"><strong class="' + (isSix ? 'star-6-txt' : 'star-8-txt') + '">' +
-              (isSix ? '★6 白字過渡建議' : '★8 黃字畢業建議') + '｜' + escapeHtml(activeBuild.title) +
+            '<div style="margin-bottom:4px;"><strong class="' + (isSix ? 'rune-s6-legend-txt' : 'rune-s8-legend-txt') + '">' +
+              (isSix ? '★6 白字傳說過渡建議' : '★8 金神話／橘傳說畢業建議') + '｜' + escapeHtml(activeBuild.title) +
             '</strong> <span class="r-tag" style="margin-left:4px;">' + escapeHtml(activeBuild.styleTag) + '</span></div>' +
             '<div><strong>屬性優先：</strong>' + escapeHtml(activeBuild.statPriority) + '</div>' +
             '<div><strong>養成／升級建議：</strong>' + escapeHtml(activeBuild.upgradeNote) + '</div>' +
@@ -4445,9 +4493,9 @@
           const r = runeById[id];
           if (!r) return '';
           equippedObjs.push(r);
-          const starCls = r.star === 8 ? ' star-8' : ' star-6';
+          const tierCls = ' ' + getRuneColorTier(r);
           const isPicking = altPanelOpen && altTargetSlot === def.key && altTargetIdx === i;
-          return '<div class="slot-chip' + starCls + (isPicking ? ' picking' : '') + '" data-slot-key="' + def.key + '" data-slot-idx="' + i + '">' +
+          return '<div class="slot-chip' + tierCls + (isPicking ? ' picking' : '') + '" data-slot-key="' + def.key + '" data-slot-idx="' + i + '">' +
             '<button type="button" class="slot-chip-main" data-pick-slot="' + def.key + '" data-pick-idx="' + i + '" title="點擊在模擬器內篩選替代符文">' +
               escapeHtml(r.name) + ' <span style="font-size:0.72rem;font-weight:800;">★' + r.star + '</span>' +
             '</button>' +
@@ -4567,10 +4615,11 @@
       runeLibGrid.innerHTML = '';
       shown.forEach(r => {
         const card = document.createElement('div');
-        const starCardCls = r.star === 8 ? ' star-8' : ' star-6';
-        const starTxtCls = r.star === 8 ? 'star-8-txt' : 'star-6-txt';
+        const tier = getRuneColorTier(r);
+        const starCardCls = ' ' + tier;
+        const starTxtCls = tier + '-txt';
         card.className = 'rune-card' + starCardCls;
-        const rarCls = getRarityClass(r.rarity);
+        const rarCls = getRarityClass(r);
         const defectBadge = r.hasDefect ? ' <span class="rar-tag rar-defect">有缺陷</span>' : '';
         const jobBadge = (r.slot === 'accessory')
           ? ' <span class="r-tag" style="color:var(--accent-cyan);">' + escapeHtml(r.job || '全職共通') + '</span>'
