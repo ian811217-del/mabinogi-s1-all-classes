@@ -28,6 +28,7 @@
 - **星月酒館（game-db.tw）— S1 符文數值與品質資料庫**：https://game-db.tw/
 - **巴哈姆特《瑪奇 Mobile》哈啦板**：社群攻略、新手避坑與配裝討論
   - 【攻略】八星符文解析！取得方式、合成、符文之語與符文記憶一次搞懂（作者 bright）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=3745
+  - 玩家社群「耶比TM」《追蹤素材推薦表 ver.3.3》（8 大生活採集追蹤素材與粉色框「圖鑑支援材料箱免農直用」實戰分類參考）
 - **YouTube 實戰教學參考**：
   - 阿翊｜睡覺也能提升生活技能（自動釣魚、採集、掛機攻略）：https://www.youtube.com/watch?v=Iyo5OKSLaGU
   - 阿翊｜最狂 1500 次無差別自動採集＆全 13 種黃金材料、5 種材料立即直接用攻略：https://www.youtube.com/watch?v=KB1O01C4z4A

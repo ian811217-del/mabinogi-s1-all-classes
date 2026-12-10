@@ -1810,7 +1810,396 @@
       border-color: #ffffff;
     }
 
+    /* Visual Gathering Tracking Recommendation Chart */
+    .gt-chart-wrap {
+      background: linear-gradient(155deg, #0b1326 0%, #131f3a 55%, #0e1930 100%);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.5);
+    }
+
+    .gt-header-bar {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .gt-main-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 0 4px 0;
+    }
+
+    .gt-sub-warn {
+      font-size: 0.81rem;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+
+    .gt-pink-callout {
+      background: rgba(244, 114, 182, 0.12);
+      border: 2px solid #f472b6;
+      border-radius: 11px;
+      padding: 9px 12px;
+      box-shadow: 0 0 16px rgba(244, 114, 182, 0.18);
+    }
+
+    .gt-pink-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #fbcfe8;
+      margin-bottom: 3px;
+    }
+
+    .gt-pink-path {
+      font-size: 0.77rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .gt-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .gt-pink-pill {
+      border-color: rgba(244, 114, 182, 0.55);
+      color: #f9a8d4;
+    }
+
+    .gt-pink-pill.active {
+      background: linear-gradient(135deg, #db2777, #ec4899) !important;
+      border-color: #f9a8d4 !important;
+      color: #fff !important;
+    }
+
+    .gt-skill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gt-skill-card {
+      background: rgba(11, 17, 32, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .gt-skill-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .gt-ring-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+    }
+
+    .gt-ring-svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    .gt-ring-icon {
+      position: absolute;
+      inset: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gt-ring-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .gt-skill-name {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .gt-skill-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .gt-items-row {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 6px;
+      row-gap: 12px;
+      padding-top: 4px;
+    }
+
+    .gt-item-tile {
+      position: relative;
+      flex: 1 1 68px;
+      min-width: 66px;
+      max-width: 96px;
+      background: linear-gradient(160deg, #162238, #0d1526);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 7px 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gt-item-tile.is-golden {
+      background: linear-gradient(160deg, rgba(161, 98, 7, 0.25), rgba(15, 23, 42, 0.92));
+      border-color: rgba(250, 204, 21, 0.52);
+    }
+
+    .gt-item-tile.is-codex,
+    .gt-daily-item.is-codex {
+      border: 2px solid #f472b6 !important;
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.34);
+    }
+
+    .gt-chart-wrap.codex-focus .gt-item-tile[data-codex="0"],
+    .gt-chart-wrap.codex-focus .gt-daily-item[data-codex="0"] {
+      opacity: 0.24;
+      filter: grayscale(0.7);
+    }
+
+    .gt-codex-tag {
+      position: absolute;
+      top: -7px;
+      right: -4px;
+      background: #ec4899;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.3;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(236, 72, 153, 0.45);
+    }
+
+    .gt-gold-tag {
+      position: absolute;
+      top: -7px;
+      right: -4px;
+      background: rgba(202, 138, 4, 0.95);
+      color: #fef9c3;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .gt-codex-tag.inline,
+    .gt-gold-tag.inline {
+      position: static;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+    }
+
+    .gt-item-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gt-item-icon.sm {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+    }
+
+    .gt-item-icon svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+    }
+
+    .gt-item-name {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .gt-item-tile.is-golden .gt-item-name {
+      color: #fde047;
+    }
+
+    .gt-skill-note {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      line-height: 1.48;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+
+    .gt-daily-section {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .gt-daily-head {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      margin-bottom: 9px;
+    }
+
+    .gt-daily-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .gt-daily-item {
+      background: linear-gradient(160deg, #131f37, #0b1120);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: opacity 0.2s ease;
+    }
+
+    .gt-daily-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .gt-daily-src {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .gt-daily-mid {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .gt-daily-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #fde047;
+      line-height: 1.2;
+    }
+
+    .gt-daily-grade {
+      font-size: 0.69rem;
+      color: var(--accent-emerald);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .gt-daily-tip {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .gt-qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .gt-qa-card {
+      background: rgba(11, 17, 32, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    .gt-qa-card.border-pink {
+      border-left-color: #f472b6;
+    }
+
+    .gt-qa-card h4 {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 0 6px 0;
+    }
+
+    .gt-qa-card p {
+      font-size: 0.79rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin: 0 0 8px 0;
+    }
+
+    .gt-step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .gt-step {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .gt-credit {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    @media (max-width: 960px) {
+      .gt-header-bar { grid-template-columns: 1fr; }
+      .gt-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gt-daily-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gt-qa-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 600px) {
+      .gt-chart-wrap { padding: 12px 10px; }
+      .gt-skill-grid { grid-template-columns: 1fr; }
+      .gt-daily-grid { grid-template-columns: 1fr; }
       body { padding: 10px; }
       .hero { padding: 18px 14px; }
       h1 { font-size: 1.26rem; }
@@ -1839,8 +2228,8 @@
         <span class="badge badge-s1">S1 第一賽季</span>
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
-        <span class="badge badge-new">NEW 1500次無差別採集＆全13黃金材料｜符文替代篩選升級</span>
-        <span class="badge badge-ver">v6.8</span>
+        <span class="badge badge-new">NEW 8大採集視覺追蹤圖表｜符文篩選＆金橘白配色</span>
+        <span class="badge badge-ver">v6.9</span>
       </div>
       <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
       <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派與 563 顆 8★／6★ 符文配裝模擬器。</p>
@@ -2537,8 +2926,10 @@
       </div>
 
       <div class="card" id="afkGatheringGuide">
-        <h2>🛏️ 掛機採集＆自動釣魚完整實戰教學（1,500 次無差別掛機 × 全 13 種黃金材料）</h2>
-        <p class="lead">剛玩很容易踩坑「直接點採集原木／藥草，採滿 10 次角色就停著罰站」！以下整合阿翊實戰攻略與玩家實測，從<strong>事前準備</strong>、<strong>免黃金材料也能馬上用的 5 種製作高倍率掛機</strong>，到<strong>全 13 種黃金材料無限掛機表</strong>與<strong>1,500 次無差別合作採集</strong>一次搞懂：</p>
+        <h2>🛏️ 掛機採集＆自動釣魚完整實戰教學（追蹤素材推薦圖表 × 1,500 次無差別掛機）</h2>
+        <p class="lead">剛玩很容易踩坑「直接點採集原木／藥草，採滿 10 次角色就停著罰站」！先看下方<strong>「8 大生活採集追蹤素材視覺推薦圖表」</strong>（<strong>粉色框免先刷、圖鑑材料箱直接用</strong>），再搭配事前準備、5 大掛機法與全 13 種黃金材料對照表一次搞懂：</p>
+
+        <div id="gatherVisualChart" class="gt-chart-wrap"></div>
 
         <h3 style="color:var(--accent-gold);margin-bottom:8px;">🔧 一、掛機前必做 4 項準備（沒準備會掛一半卡死！）</h3>
         <div class="info-grid two-col" style="margin-bottom:14px;">
@@ -3002,7 +3393,7 @@
     </section>
 
     <div class="footer">
-      v6.8 每日必做首頁 × 1,500 次無差別採集＆全 13 黃金材料 × 新手 675 模擬器 × 全 20 職符文篩選模擬器＆純圖鑑（遊戲內金／橘／白字配色）｜
+      v6.9 每日必做首頁 × 8 大採集視覺追蹤圖表＆1,500 次無差別掛機 × 新手 675 模擬器 × 全 20 職符文篩選＆純圖鑑｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -3029,6 +3420,7 @@
 
   <script src="./classes-data.js"></script>
   <script src="./runes-data.js"></script>
+  <script src="./gather-chart.js"></script>
   <script>
     // 1. Main Section Tabs with URL Hash Support
     const navBtns = document.querySelectorAll('.nav-btn');
