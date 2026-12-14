@@ -1,0 +1,671 @@
+// Bidirectional Crafting & Material Codex (Forward: Product -> Materials + Recursive Base Tree; Reverse: Material -> All Recipes + Barter + Gathering Spot)
+(function () {
+  const norm = s => String(s || '').replace(/＋/g, '+').trim();
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Map raw material names to matching gather-lookup entries in window.MABI_GATHER_CATEGORIES
+  const GATHER_KEYWORD_OVERRIDES = {
+    '原木': 'wood_normal',
+    '高級原木': 'wood_high',
+    '高級原木+': 'wood_high_plus',
+    '堅硬原木': 'wood_hard',
+    '柔軟原木': 'wood_soft',
+    '最高級原木+': 'wood_thunder_tea',
+    '樹液': 'wood_high',
+    '茶葉': 'wood_thunder_tea',
+    '遭雷擊的樹枝': 'wood_thunder_tea',
+    '礦石': 'mine_iron',
+    '鐵礦石': 'mine_iron',
+    '石塊': 'mine_iron',
+    '煤炭': 'mine_coal',
+    '銅礦石': 'mine_copper',
+    '白銅礦石': 'mine_nickel_silver',
+    '銀礦石': 'mine_nickel_silver',
+    '蘊含魔力的石頭': 'mine_nickel_silver',
+    '隕鐵礦石': 'mine_meteor',
+    '四葉草': 'herb_life',
+    '生命藥草': 'herb_life',
+    '藥草': 'herb_life',
+    '紅藥草': 'herb_red',
+    '血紅藥草': 'herb_red',
+    '魔力藥草': 'herb_mana',
+    '淨淨蘑菇': 'herb_mushroom',
+    '壯壯蘑菇': 'herb_mushroom',
+    '咻咻蘑菇': 'herb_mushroom',
+    '新芽蘑菇': 'herb_mushroom',
+    '小麥': 'farm_crop',
+    '玉米': 'farm_crop',
+    '黃豆': 'farm_crop',
+    '馬鈴薯': 'farm_potato',
+    '厚實的馬鈴薯': 'farm_potato',
+    '厚皮馬鈴薯': 'farm_potato',
+    '貝殼': 'farm_shell',
+    '雞蛋': 'daily_egg',
+    '蜘蛛網': 'daily_web',
+    '牛奶': 'daily_milk',
+    '蘋果': 'daily_apple',
+    '裝水的瓶子': 'daily_water',
+    '羊毛': 'daily_wool',
+    '厚實羊毛': 'daily_wool',
+    '白花蝶': 'bug_lv1_lv5',
+    '幽靈螢火蟲': 'bug_lv1_lv5',
+    '滴答螢火蟲': 'bug_lv1_lv5',
+    '錢幣瓢蟲': 'bug_warm',
+    '夕陽蝴蝶': 'bug_warm',
+    '冬蛾': 'bug_cold',
+    '獨角仙': 'bug_barren',
+    '落葉蛾': 'bug_barren',
+    '鱸魚': 'fish_bass',
+    '香魚': 'fish_bass',
+    '彩虹鱒魚': 'fish_rainbow',
+    '鯰魚': 'fish_rainbow',
+    '鯖魚': 'fish_sea',
+    '鮭魚': 'fish_sea',
+    '生皮': 'hunt_hide',
+    '優質生皮': 'hunt_hide',
+    '高級生皮': 'hunt_hide',
+    '肉': 'hunt_hide'
+  };
+
+  function findGatherInfo(matName) {
+    const cats = Array.isArray(window.MABI_GATHER_CATEGORIES) ? window.MABI_GATHER_CATEGORIES : [];
+    const targetId = GATHER_KEYWORD_OVERRIDES[norm(matName)];
+    if (targetId) {
+      for (const c of cats) {
+        const hit = c.items.find(it => it.id === targetId);
+        if (hit) return { catId: c.id, item: hit };
+      }
+    }
+    const n = norm(matName);
+    if (n.length >= 2) {
+      for (const c of cats) {
+        const hit = c.items.find(it => norm(it.name).includes(n));
+        if (hit) return { catId: c.id, item: hit };
+      }
+    }
+    return null;
+  }
+
+  function initCraftingCodex() {
+    const root = document.getElementById('craftingCodexRoot');
+    if (!root) return;
+
+    const recipes = Array.isArray(window.MABI_RECIPES) ? window.MABI_RECIPES : [];
+    const barterUses = Array.isArray(window.MABI_BARTER_USES) ? window.MABI_BARTER_USES : [];
+
+    // Build normalized indexes
+    const recipesByNormProd = {};
+    const recipesByNormIng = {};
+    const displayNameByNorm = {};
+    const barterByNormMat = {};
+
+    recipes.forEach(r => {
+      const pn = norm(r.name);
+      if (!displayNameByNorm[pn]) displayNameByNorm[pn] = r.name;
+      (recipesByNormProd[pn] = recipesByNormProd[pn] || []).push(r);
+      (r.ings || []).forEach(ing => {
+        const inorm = norm(ing.n);
+        if (!displayNameByNorm[inorm]) displayNameByNorm[inorm] = ing.n;
+        (recipesByNormIng[inorm] = recipesByNormIng[inorm] || []).push({ recipe: r, qty: ing.q });
+      });
+    });
+
+    barterUses.forEach(b => {
+      const bn = norm(b.mat);
+      if (!displayNameByNorm[bn]) displayNameByNorm[bn] = b.mat;
+      (barterByNormMat[bn] = barterByNormMat[bn] || []).push(b);
+    });
+
+    // Prefer cleaner primary recipe when expanding (e.g., for 鐵錠 prefer 鐵礦石×10 over 礦石×20)
+    function pickPrimaryRecipe(normProd) {
+      const list = recipesByNormProd[normProd];
+      if (!list || !list.length) return null;
+      if (normProd === '鐵錠') {
+        return list.find(r => r.ings.some(i => i.n === '鐵礦石')) || list[0];
+      }
+      return list[0];
+    }
+
+    // Recursive base raw-material calculator (exact batch ceil for intermediate outputs)
+    function expandBaseMaterials(recipe, batches) {
+      const baseTotals = {}; // normName -> { name, qty }
+      const interSteps = []; // intermediate craftable steps summary
+
+      function walk(rcp, mult, visited) {
+        const rNorm = norm(rcp.name);
+        const nextVisited = new Set(visited);
+        nextVisited.add(rNorm);
+
+        (rcp.ings || []).forEach(ing => {
+          const inorm = norm(ing.n);
+          const needQty = ing.q * mult;
+          const subRcp = pickPrimaryRecipe(inorm);
+          if (subRcp && !nextVisited.has(inorm)) {
+            const subBatches = Math.ceil(needQty / Math.max(1, subRcp.out || 1));
+            interSteps.push({
+              name: subRcp.name,
+              needQty,
+              batches: subBatches,
+              produced: subBatches * (subRcp.out || 1),
+              fac: subRcp.fac
+            });
+            walk(subRcp, subBatches, nextVisited);
+          } else {
+            if (!baseTotals[inorm]) baseTotals[inorm] = { name: ing.n, qty: 0 };
+            baseTotals[inorm].qty += needQty;
+          }
+        });
+      }
+
+      walk(recipe, Math.max(1, batches), new Set());
+
+      // Merge duplicate intermediate steps by name
+      const mergedInter = {};
+      interSteps.forEach(st => {
+        const k = norm(st.name);
+        if (!mergedInter[k]) mergedInter[k] = { ...st };
+        else {
+          mergedInter[k].needQty += st.needQty;
+          mergedInter[k].batches += st.batches;
+          mergedInter[k].produced += st.produced;
+        }
+      });
+
+      return {
+        baseList: Object.values(baseTotals).sort((a, b) => b.qty - a.qty),
+        interList: Object.values(mergedInter)
+      };
+    }
+
+    // All unique materials sorted by usage count (recipes + barter)
+    const allMaterials = Object.keys(recipesByNormIng)
+      .concat(Object.keys(barterByNormMat))
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .map(nKey => ({
+        normKey: nKey,
+        name: displayNameByNorm[nKey] || nKey,
+        useCount: (recipesByNormIng[nKey] || []).length,
+        barterCount: (barterByNormMat[nKey] || []).length,
+        isCraftable: !!(recipesByNormProd[nKey] && recipesByNormProd[nKey].length),
+        hasGather: !!findGatherInfo(displayNameByNorm[nKey] || nKey)
+      }))
+      .sort((a, b) => (b.useCount + b.barterCount * 2) - (a.useCount + a.barterCount * 2) || a.name.localeCompare(b.name, 'zh-Hant'));
+
+    // UI State
+    let mode = 'product'; // 'product' | 'material'
+    let catFilter = 'all';
+    let subFilter = 'all';
+    let searchKw = '';
+    let selectedRecipeId = (recipes.find(r => r.name === '合金鋼錠') || recipes[0] || {}).id || null;
+    let selectedMatNorm = '鐵礦石';
+    let craftBatches = 1;
+    let visibleLimit = 36;
+
+    const CAT_DEFS = [
+      { k: 'all', lbl: '全部配方', count: recipes.length },
+      { k: 'processing', lbl: '⚒️ 加工', count: recipes.filter(r => r.cat === 'processing').length },
+      { k: 'cooking', lbl: '🍳 料理', count: recipes.filter(r => r.cat === 'cooking').length },
+      { k: 'pharmacy', lbl: '🧪 製藥', count: recipes.filter(r => r.cat === 'pharmacy').length },
+      { k: 'handicraft', lbl: '🛠️ 工具＆道具', count: recipes.filter(r => r.cat === 'handicraft').length }
+    ];
+
+    const QUICK_PRODUCTS = ['合金鋼錠', '銀合金錠', '高級木材＋', '奶油醬牛排', '蘋果鮮奶油蛋糕', '鱸魚辣魚湯', '沙威瑪', '暴擊秘藥', '熟練營火套組'];
+    const QUICK_MATERIALS = ['鐵礦石', '煤炭', '高級原木', '牛奶', '蘋果', '生皮', '鋼錠', '裝水的瓶子', '鱸魚', '四葉草'];
+
+    // Static shell (keeps search input outside dynamic re-renders so Zhuyin IME never breaks!)
+    root.innerHTML =
+      '<div class="cx-mode-bar" role="tablist" aria-label="雙向查詢模式">' +
+        '<button type="button" class="cx-mode-btn active" data-cx-mode="product">📦 查成品：這東西需要什麼材料？</button>' +
+        '<button type="button" class="cx-mode-btn" data-cx-mode="material">🔄 查材料：我這材料能做什麼？</button>' +
+      '</div>' +
+      '<div class="cx-search-row">' +
+        '<input type="text" id="cxSearchInput" class="search-box" style="margin-bottom:0;font-size:16px;" placeholder="🔍 搜尋成品或材料名稱（例：合金鋼錠、奶油醬牛排、鐵礦石、牛奶、暴擊秘藥）..." aria-label="搜尋配方或材料" />' +
+      '</div>' +
+      '<div id="cxQuickPills" class="alt-quick-chips" style="margin-top:8px;"></div>' +
+      '<div id="cxDynamicBody"></div>';
+
+    const modeBtns = root.querySelectorAll('[data-cx-mode]');
+    const searchInp = document.getElementById('cxSearchInput');
+    const quickPillsEl = document.getElementById('cxQuickPills');
+    const dynBody = document.getElementById('cxDynamicBody');
+
+    function jumpToGatherItem(catId, itemId) {
+      if (typeof window.switchSection === 'function') {
+        window.switchSection('life', true, true);
+      } else {
+        const lifeNav = document.querySelector('.nav-btn[data-section="life"]');
+        if (lifeNav) lifeNav.click();
+      }
+      setTimeout(() => {
+        const catSel = document.getElementById('gatherCatSelect');
+        const itemSel = document.getElementById('gatherItemSelect');
+        if (catSel && itemSel) {
+          catSel.value = catId;
+          catSel.dispatchEvent(new Event('change'));
+          itemSel.value = itemId;
+          itemSel.dispatchEvent(new Event('change'));
+          const card = document.getElementById('lifeLookupCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    }
+
+    function selectProductByNorm(nKey) {
+      const rcp = pickPrimaryRecipe(nKey);
+      if (!rcp) return;
+      mode = 'product';
+      selectedRecipeId = rcp.id;
+      craftBatches = 1;
+      modeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cx-mode') === 'product'));
+      renderAll();
+      const box = document.getElementById('cxDetailCard');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function selectMaterialByNorm(nKey) {
+      mode = 'material';
+      selectedMatNorm = nKey;
+      modeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cx-mode') === 'material'));
+      renderAll();
+      const box = document.getElementById('cxDetailCard');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderQuickPills() {
+      const list = mode === 'product' ? QUICK_PRODUCTS : QUICK_MATERIALS;
+      const lbl = mode === 'product' ? '🔥 熱門成品：' : '🔥 熱門材料：';
+      quickPillsEl.innerHTML =
+        '<span class="pill-group-lbl" style="align-self:center;">' + lbl + '</span>' +
+        list.map(name =>
+          '<button type="button" class="alt-quick-btn" data-cx-quick="' + esc(norm(name)) + '">' + esc(name) + '</button>'
+        ).join('');
+      quickPillsEl.querySelectorAll('[data-cx-quick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nk = btn.getAttribute('data-cx-quick');
+          if (mode === 'product') selectProductByNorm(nk);
+          else selectMaterialByNorm(nk);
+        });
+      });
+    }
+
+    function renderProductMode() {
+      const selRcp = recipes.find(r => r.id === selectedRecipeId) || recipes[0];
+      const selNorm = selRcp ? norm(selRcp.name) : '';
+      const altRecipes = selRcp ? (recipesByNormProd[selNorm] || []) : [];
+      const barterHits = selRcp ? (barterByNormMat[selNorm] || []) : [];
+
+      let detailHtml = '';
+      if (selRcp) {
+        const totalOut = (selRcp.out || 1) * craftBatches;
+        const { baseList, interList } = expandBaseMaterials(selRcp, craftBatches);
+
+        const directRows = (selRcp.ings || []).map(ing => {
+          const inorm = norm(ing.n);
+          const isCraftable = !!(recipesByNormProd[inorm] && recipesByNormProd[inorm].length);
+          const gInfo = findGatherInfo(ing.n);
+          const need = ing.q * craftBatches;
+          return '<div class="cx-ing-row">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<strong style="color:#fff;">' + esc(ing.n) + '</strong>' +
+              '<span class="cx-qty-badge">× ' + need + '</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              (isCraftable ? '<button type="button" class="cx-mini-link craft" data-cx-go-prod="' + esc(inorm) + '">📦 看怎麼做</button>' : '') +
+              (gInfo ? '<button type="button" class="cx-mini-link gather" data-cx-go-gather="' + esc(gInfo.catId) + '::' + esc(gInfo.item.id) + '">📍 去哪採集</button>' : '') +
+              '<button type="button" class="cx-mini-link rev" data-cx-go-mat="' + esc(inorm) + '">🔄 還能做什麼</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        const baseRows = baseList.map(b => {
+          const gInfo = findGatherInfo(b.name);
+          return '<div class="cx-base-chip">' +
+            '<span><strong>' + esc(b.name) + '</strong> <span class="hl-gold">×' + b.qty + '</span></span>' +
+            (gInfo ? '<button type="button" class="cx-mini-link gather" style="padding:1px 6px;min-height:22px;font-size:0.7rem;" data-cx-go-gather="' + esc(gInfo.catId) + '::' + esc(gInfo.item.id) + '">📍 採集點</button>' : '') +
+          '</div>';
+        }).join('');
+
+        const interSummary = interList.length
+          ? '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">需先製作中間半成品：' +
+              interList.map(x => '<strong style="color:var(--accent-cyan);">' + esc(x.name) + '</strong> ×' + x.needQty + '（' + x.batches + '批）').join('、') +
+            '</div>'
+          : '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">此配方直接消耗最底層材料，無需前置加工。</div>';
+
+        const altSwitcher = altRecipes.length > 1
+          ? '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;align-items:center;">' +
+              '<span style="font-size:0.76rem;color:var(--text-muted);font-weight:700;">此成品有多種配方：</span>' +
+              altRecipes.map((ar, idx) =>
+                '<button type="button" class="mini-pill-btn' + (ar.id === selRcp.id ? ' active' : '') + '" data-cx-pick-rcp="' + esc(ar.id) + '">配方 ' + (idx + 1) + '（' + esc(ar.ings[0].n) + '）</button>'
+              ).join('') +
+            '</div>'
+          : '';
+
+        const barterBanner = barterHits.length
+          ? '<div class="callout tip" style="margin-top:9px;margin-bottom:0;padding:8px 11px;">' +
+              '<strong>🔄 此成品可用於高 CP 以物易物：</strong>' +
+              barterHits.map(b => '<span style="display:inline-block;margin-right:10px;"><strong>' + esc(b.npc) + '</strong>：交 ×' + b.qty + ' → ' + esc(b.get) + '</span>').join('') +
+            '</div>'
+          : '';
+
+        detailHtml =
+          '<div class="cx-detail-card" id="cxDetailCard">' +
+            '<div class="cx-detail-head">' +
+              '<div>' +
+                '<span class="r-tag" style="margin-right:6px;">' + esc(selRcp.catLabel + '・' + selRcp.sub) + '</span>' +
+                '<strong style="color:#fff;font-size:1.06rem;">' + esc(selRcp.name) + '</strong> ' +
+                '<span class="hl-gold" style="font-size:0.9rem;">× ' + totalOut + '</span>' +
+                '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">' +
+                  '設施：' + esc(selRcp.fac || selRcp.sub) +
+                  (selRcp.skillLv ? ' ｜ ' + esc(selRcp.skillLv) : '') +
+                  (selRcp.time ? ' ｜ 單批時間：' + esc(selRcp.time) : '') +
+                  '（每批產出 ×' + (selRcp.out || 1) + '）' +
+                '</div>' +
+              '</div>' +
+              '<div class="cx-batch-ctrl">' +
+                '<span style="font-size:0.78rem;color:var(--text-sub);font-weight:700;">製作批數：</span>' +
+                [1, 5, 10].map(v =>
+                  '<button type="button" class="p675-qbtn' + (craftBatches === v ? ' active' : '') + '" data-cx-batch="' + v + '" style="' + (craftBatches === v ? 'background:rgba(56,189,248,0.28);color:#fff;border-color:var(--accent-cyan);' : '') + '">×' + v + '</button>'
+                ).join('') +
+                '<input type="number" id="cxBatchInput" class="p675-lvl-input" style="width:58px;" min="1" max="999" value="' + craftBatches + '" aria-label="自訂批數" />' +
+              '</div>' +
+            '</div>' +
+            altSwitcher +
+            '<div class="cx-detail-cols">' +
+              '<div class="cx-sub-box">' +
+                '<div class="cx-sub-title">📋 直接所需材料（共 ' + craftBatches + ' 批 → 產出 ' + totalOut + ' 個）</div>' +
+                '<div class="cx-ing-list">' + directRows + '</div>' +
+              '</div>' +
+              '<div class="cx-sub-box">' +
+                '<div class="cx-sub-title">🌳 自動展開：最底層原物料總計</div>' +
+                interSummary +
+                '<div class="cx-base-grid">' + baseRows + '</div>' +
+              '</div>' +
+            '</div>' +
+            barterBanner +
+          '</div>';
+      }
+
+      // Filter list of recipes
+      const kw = norm(searchKw).toLowerCase();
+      const catPool = recipes.filter(r => catFilter === 'all' || r.cat === catFilter);
+      const subNames = [...new Set(catPool.map(r => r.sub))];
+      if (subFilter !== 'all' && !subNames.includes(subFilter)) subFilter = 'all';
+
+      const filtered = catPool.filter(r => {
+        if (subFilter !== 'all' && r.sub !== subFilter) return false;
+        if (kw) {
+          const blob = norm(r.name + ' ' + r.catLabel + ' ' + r.sub + ' ' + r.fac + ' ' + r.ings.map(i => i.n).join(' ')).toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const shown = filtered.slice(0, visibleLimit);
+      const remaining = filtered.length - shown.length;
+
+      const catTabsHtml =
+        '<div class="filter-tabs" style="margin:12px 0 8px;">' +
+          CAT_DEFS.map(c =>
+            '<button type="button" class="tab-btn' + (catFilter === c.k ? ' active' : '') + '" data-cx-cat="' + c.k + '">' + c.lbl + ' (' + c.count + ')</button>'
+          ).join('') +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;">' +
+          '<select id="cxSubSelect" class="sim-select" style="min-height:36px;padding:6px 10px;font-size:0.84rem;">' +
+            '<option value="all">全部設施／工作台（' + catPool.length + ' 筆）</option>' +
+            subNames.map(sn => '<option value="' + esc(sn) + '"' + (subFilter === sn ? ' selected' : '') + '>' + esc(sn) + '</option>').join('') +
+          '</select>' +
+          '<span style="font-size:0.8rem;color:var(--accent-cyan);font-weight:700;">符合 ' + filtered.length + ' 筆配方（點擊卡片展開詳情＆底層材料）</span>' +
+        '</div>';
+
+      const gridHtml = shown.length
+        ? '<div class="cx-card-grid">' +
+            shown.map(r => {
+              const isSel = selRcp && r.id === selRcp.id;
+              return '<button type="button" class="cx-rcp-card' + (isSel ? ' active' : '') + '" data-cx-pick-rcp="' + esc(r.id) + '">' +
+                '<div class="cx-rcp-top">' +
+                  '<strong style="color:#fff;font-size:0.9rem;">' + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
+                  '<span class="r-tag">' + esc(r.catLabel) + '</span>' +
+                '</div>' +
+                '<div class="cx-rcp-meta">' + esc(r.fac || r.sub) + (r.time ? '・' + esc(r.time) : '') + '</div>' +
+                '<div class="cx-rcp-ings">' + r.ings.map(i => esc(i.n) + '×' + i.q).join('、') + '</div>' +
+              '</button>';
+            }).join('') +
+          '</div>'
+        : '<div class="empty-state visible" style="margin-top:8px;">找不到符合條件的配方，請換個關鍵字或切換「🔄 查材料」模式。</div>';
+
+      const moreHtml = remaining > 0
+        ? '<div class="load-more-wrap"><button type="button" class="load-more-btn" id="cxLoadMoreBtn">顯示更多配方（還有 ' + remaining + ' 筆）</button></div>'
+        : '';
+
+      dynBody.innerHTML = detailHtml + catTabsHtml + gridHtml + moreHtml;
+
+      // Bind product-mode events
+      dynBody.querySelectorAll('[data-cx-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catFilter = btn.getAttribute('data-cx-cat');
+          subFilter = 'all';
+          visibleLimit = 36;
+          renderAll();
+        });
+      });
+
+      const subSel = document.getElementById('cxSubSelect');
+      if (subSel) {
+        subSel.addEventListener('change', () => {
+          subFilter = subSel.value;
+          visibleLimit = 36;
+          renderAll();
+        });
+      }
+
+      dynBody.querySelectorAll('[data-cx-pick-rcp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedRecipeId = btn.getAttribute('data-cx-pick-rcp');
+          craftBatches = 1;
+          renderAll();
+          const box = document.getElementById('cxDetailCard');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      dynBody.querySelectorAll('[data-cx-batch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          craftBatches = Number(btn.getAttribute('data-cx-batch')) || 1;
+          renderAll();
+        });
+      });
+
+      const bInp = document.getElementById('cxBatchInput');
+      if (bInp) {
+        bInp.addEventListener('change', () => {
+          const v = parseInt(bInp.value, 10);
+          craftBatches = isNaN(v) ? 1 : Math.max(1, Math.min(999, v));
+          renderAll();
+        });
+      }
+
+      const moreBtn = document.getElementById('cxLoadMoreBtn');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          visibleLimit += 36;
+          renderAll();
+        });
+      }
+
+      bindCrossLinks();
+    }
+
+    function renderMaterialMode() {
+      const kw = norm(searchKw).toLowerCase();
+      const filteredMats = allMaterials.filter(m => !kw || norm(m.name).toLowerCase().includes(kw));
+
+      // Ensure selectedMatNorm is valid
+      if (!selectedMatNorm || (!recipesByNormIng[selectedMatNorm] && !barterByNormMat[selectedMatNorm])) {
+        selectedMatNorm = filteredMats[0] ? filteredMats[0].normKey : (allMaterials[0] ? allMaterials[0].normKey : '');
+      }
+
+      const matName = displayNameByNorm[selectedMatNorm] || selectedMatNorm;
+      const uses = recipesByNormIng[selectedMatNorm] || [];
+      const bUses = barterByNormMat[selectedMatNorm] || [];
+      const gInfo = findGatherInfo(matName);
+      const isCraftable = !!(recipesByNormProd[selectedMatNorm] && recipesByNormProd[selectedMatNorm].length);
+
+      // Group reverse recipe uses by category
+      const groups = { processing: [], cooking: [], pharmacy: [], handicraft: [] };
+      uses.forEach(u => {
+        if (groups[u.recipe.cat]) groups[u.recipe.cat].push(u);
+      });
+      const groupLabels = [
+        { k: 'processing', title: '⚒️ 可加工成半成品' },
+        { k: 'cooking', title: '🍳 可製作料理' },
+        { k: 'pharmacy', title: '🧪 可調製藥水／煉金' },
+        { k: 'handicraft', title: '🛠️ 可製作工具／實用道具' }
+      ];
+
+      const gatherBanner = gInfo
+        ? '<div class="cx-gather-banner">' +
+            '<div>' +
+              '<strong style="color:var(--accent-cyan);">📍 推薦採集點（' + esc(gInfo.item.name) + '）：</strong>' +
+              '<span style="color:var(--text-sub);">' + esc(gInfo.item.locations.replace(/\n/g, ' ／ ')) + '</span>' +
+              '<div style="font-size:0.77rem;color:var(--text-muted);margin-top:2px;">掛機追蹤：' + esc(gInfo.item.tracking.replace(/\n/g, ' ／ ')) + '</div>' +
+            '</div>' +
+            '<button type="button" class="cx-mini-link gather" data-cx-go-gather="' + esc(gInfo.catId) + '::' + esc(gInfo.item.id) + '">👉 看完整採集教學</button>' +
+          '</div>'
+        : '';
+
+      const barterHtml = bUses.length
+        ? '<div class="cx-sub-box" style="margin-bottom:10px;border-left:3px solid var(--accent-gold);">' +
+            '<div class="cx-sub-title" style="color:var(--accent-gold);">🔄 高 CP 以物易物 NPC 收購（' + bUses.length + ' 處）</div>' +
+            '<ul class="clean-list">' +
+              bUses.map(b => '<li><strong>' + esc(b.npc) + '</strong>：交付 <strong>×' + b.qty + '</strong> → 換取 <strong class="hl-emerald">' + esc(b.get) + '</strong></li>').join('') +
+            '</ul>' +
+          '</div>'
+        : '';
+
+      const groupsHtml = groupLabels
+        .filter(g => groups[g.k].length > 0)
+        .map(g =>
+          '<div class="cx-sub-box" style="margin-bottom:10px;">' +
+            '<div class="cx-sub-title">' + g.title + '（' + groups[g.k].length + ' 項・點擊成品看完整配方）</div>' +
+            '<div class="cx-rev-grid">' +
+              groups[g.k].map(u => {
+                const r = u.recipe;
+                return '<button type="button" class="cx-rev-item" data-cx-go-prod="' + esc(norm(r.name)) + '">' +
+                  '<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;">' +
+                    '<strong style="color:#fff;font-size:0.86rem;">' + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
+                    '<span class="cx-qty-badge">耗此料 ×' + u.qty + '</span>' +
+                  '</div>' +
+                  '<div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">' + esc(r.fac || r.sub) + '</div>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>'
+        ).join('');
+
+      const detailHtml =
+        '<div class="cx-detail-card" id="cxDetailCard">' +
+          '<div class="cx-detail-head">' +
+            '<div>' +
+              '<span class="r-tag" style="margin-right:6px;">🔄 材料反向查詢</span>' +
+              '<strong style="color:#fff;font-size:1.06rem;">' + esc(matName) + '</strong> ' +
+              '<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">共可用於 ' + uses.length + ' 種配方' + (bUses.length ? ' ＋ ' + bUses.length + ' 處以物易物' : '') + '</span>' +
+            '</div>' +
+            (isCraftable ? '<button type="button" class="sim-btn primary" style="min-height:34px;padding:5px 11px;font-size:0.78rem;" data-cx-go-prod="' + esc(selectedMatNorm) + '">📦 看「' + esc(matName) + '」怎麼製作 →</button>' : '') +
+          '</div>' +
+          gatherBanner +
+          barterHtml +
+          (groupsHtml || '<div style="font-size:0.82rem;color:var(--text-muted);">此材料目前主要用於上述以物易物或任務用途。</div>') +
+        '</div>';
+
+      const shownMats = filteredMats.slice(0, visibleLimit * 2);
+      const remMats = filteredMats.length - shownMats.length;
+      const matPickerHtml =
+        '<div style="margin:12px 0 6px;font-size:0.82rem;color:var(--accent-cyan);font-weight:700;">' +
+          '點選任一材料反查全部用途（共 ' + filteredMats.length + ' 種，依實用度排序）：' +
+        '</div>' +
+        '<div class="cx-mat-cloud">' +
+          shownMats.map(m => {
+            const act = m.normKey === selectedMatNorm ? ' active' : '';
+            return '<button type="button" class="cx-mat-pill' + act + '" data-cx-pick-mat="' + esc(m.normKey) + '">' +
+              esc(m.name) + ' <span style="opacity:0.75;font-size:0.72rem;">(' + (m.useCount + m.barterCount) + ')</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        (remMats > 0 ? '<div class="load-more-wrap"><button type="button" class="load-more-btn" id="cxLoadMoreMatBtn">顯示更多材料（還有 ' + remMats + ' 種）</button></div>' : '');
+
+      dynBody.innerHTML = detailHtml + matPickerHtml;
+
+      dynBody.querySelectorAll('[data-cx-pick-mat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMatNorm = btn.getAttribute('data-cx-pick-mat');
+          renderAll();
+          const box = document.getElementById('cxDetailCard');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      const moreMatBtn = document.getElementById('cxLoadMoreMatBtn');
+      if (moreMatBtn) {
+        moreMatBtn.addEventListener('click', () => {
+          visibleLimit += 36;
+          renderAll();
+        });
+      }
+
+      bindCrossLinks();
+    }
+
+    function bindCrossLinks() {
+      dynBody.querySelectorAll('[data-cx-go-prod]').forEach(btn => {
+        btn.addEventListener('click', () => selectProductByNorm(btn.getAttribute('data-cx-go-prod')));
+      });
+      dynBody.querySelectorAll('[data-cx-go-mat]').forEach(btn => {
+        btn.addEventListener('click', () => selectMaterialByNorm(btn.getAttribute('data-cx-go-mat')));
+      });
+      dynBody.querySelectorAll('[data-cx-go-gather]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [cid, iid] = btn.getAttribute('data-cx-go-gather').split('::');
+          if (cid && iid) jumpToGatherItem(cid, iid);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderQuickPills();
+      if (mode === 'product') renderProductMode();
+      else renderMaterialMode();
+    }
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        mode = btn.getAttribute('data-cx-mode') === 'material' ? 'material' : 'product';
+        visibleLimit = 36;
+        modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderAll();
+      });
+    });
+
+    if (searchInp) {
+      searchInp.addEventListener('input', () => {
+        searchKw = searchInp.value;
+        visibleLimit = 36;
+        renderAll();
+      });
+    }
+
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCraftingCodex);
+  } else {
+    initCraftingCodex();
+  }
+})();

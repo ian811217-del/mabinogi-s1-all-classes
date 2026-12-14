@@ -25,7 +25,9 @@
   - 11/25 維護公告存檔：https://erinn.tw/notices/3585880?v=3
 - **飯飯的魔法小屋｜瑪奇M 流派符文工具（介面互動與流派配裝架構參考）**：
   - https://mine-9woo.com/tools/mabimo/
-- **星月酒館（game-db.tw）— S1 符文數值與品質資料庫**：https://game-db.tw/
+- **星月酒館（starmoon.game-db.tw）— S1 符文數值與全生活配方資料庫**：
+  - 首頁／生活配方總覽：https://starmoon.game-db.tw/life/
+  - 全加工／全料理／全製藥／多用途製作台配方：https://starmoon.game-db.tw/life/processing/ 、`/life/cooking/`、`/life/pharmacy/`、`/life/handicraft/`
 - **巴哈姆特《瑪奇 Mobile》哈啦板**：社群攻略、新手避坑與配裝討論
   - 【攻略】八星符文解析！取得方式、合成、符文之語與符文記憶一次搞懂（作者 bright）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=3745
   - 【採集密技】無限自動採集＆全生活地點／黃金素材實測統整（作者 耶比TM，含 85 樓實測與追蹤素材推薦表 ver.3.3／光源昆蟲採集表）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=600
