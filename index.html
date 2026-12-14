@@ -2292,6 +2292,108 @@
       display: none;
     }
 
+    /* 2-Level Cascading Gathering Material Lookup */
+    .gl-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .gl-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gl-field label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .gl-select {
+      width: 100%;
+      background: #0b1120;
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 10px;
+      padding: 9px 11px;
+      min-height: 42px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gl-select:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+    }
+
+    .gl-res-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(109, 40, 217, 0.2));
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      border-radius: 11px;
+      margin-bottom: 10px;
+    }
+
+    .gl-res-cat {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .gl-res-name {
+      font-size: 1.02rem;
+      color: #fff;
+    }
+
+    .gl-res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gl-res-box {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-top-width: 3px;
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    .gl-res-box.border-gold { border-top-color: var(--accent-gold); }
+    .gl-res-box.border-cyan { border-top-color: var(--accent-cyan); }
+    .gl-res-box.border-emerald { border-top-color: var(--accent-emerald); }
+    .gl-res-box.border-purple { border-top-color: var(--accent-purple); }
+
+    .gl-res-lbl {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .gl-res-val {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      line-height: 1.62;
+    }
+
+    @media (max-width: 720px) {
+      .gl-controls, .gl-res-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 960px) {
       .gt-header-bar { grid-template-columns: 1fr; }
       .gt-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2332,7 +2434,7 @@
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
         <span class="badge badge-new">NEW 4人白魅魔＆8人小格團本完整攻略｜8大採集圖表</span>
-        <span class="badge badge-ver">v7.4</span>
+        <span class="badge badge-ver">v7.5</span>
       </div>
       <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
       <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派與 563 顆 8★／6★ 符文配裝模擬器。</p>
@@ -2843,6 +2945,7 @@
         <button type="button" class="mini-pill-btn" data-vet-scroll="deepDungeonGuide">🗺️ 深層＆古墳速查</button>
         <button type="button" class="mini-pill-btn" data-vet-scroll="bariAbyssGuide">🔥 S1 巴里深淵＆三關機制</button>
         <button type="button" class="mini-pill-btn" data-vet-scroll="undeadTowerGuide">🗼 亡靈之塔</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="campSocialGuide">🏕️ 營火＆組隊寵物</button>
       </div>
 
       <div class="card" id="raidGuideCard">
@@ -3147,116 +3250,156 @@
           <button type="button" class="jump-btn" data-jump="runes">👉 去符文庫配出你的團本 10 槽配裝</button>
         </div>
       </div>
-    </section>
 
-    <!-- ===================================================== -->
-    <!-- SECTION 4: 生活、負重、深淵副本與社群玩法                   -->
-    <!-- ===================================================== -->
-    <section id="sec-life" class="section-panel">
-      <div class="card">
-        <h2>🌿 生活技能全解析（採集 → 加工 → 製作）</h2>
-        <p class="lead">《瑪奇 Mobile》有高達 20 種生活技能，不只情懷滿滿，做出的裝備、料理、藥水與原物料也是賺德卡與補強戰力的重要來源：</p>
-        <div class="info-grid">
+      <div class="card" id="campSocialGuide">
+        <h2>🏕️ 營火、演奏、組隊與寵物坐騎小百科</h2>
+        <div class="info-grid two-col">
           <div class="mini-card border-emerald">
-            <h3>Step 1｜採集（Collection）</h3>
-            <p>包含伐木、採礦、藥草、剪羊毛、收割、鋤地、昆蟲採集、釣魚等。</p>
+            <h3>營火＆音樂演奏（瑪奇靈魂！）</h3>
             <ul class="clean-list">
-              <li><strong>省錢囤工具技巧：</strong>各類採集工具<strong>沒有重量（負重 0）</strong>，建議去雜貨店把各類工具<strong>一口氣各買幾十把備在身上</strong>，壞掉系統會自動換下一把；<strong>耐久歸零拿去修理比一直重買新工具更便宜！</strong></li>
-              <li><strong>生皮／皮革類</strong>需求極大且有限購，平時路過 NPC（如瓦爾特、麥爾坎）記得把限購買滿！</li>
+              <li><strong>進王房前必坐營火：</strong>深淵與團本王房前的營火可補充復活次數、變身次數或短暫 Buff，開荒千萬別直接衝進去！</li>
+              <li><strong>樂器演奏＆MML：</strong>可用吉他、手風琴、豎琴等輸入 MML 樂譜代碼，和朋友圍著營火合奏，部分活動還有額外經驗與社交獎勵。</li>
             </ul>
           </div>
           <div class="mini-card border-cyan">
-            <h3>Step 2｜加工（Processing）</h3>
-            <p>把原物料做成半成品（木材、金屬、布料、皮革、藥品、食材加工）。</p>
+            <h3>組隊鐵三角 ＆ 寵物坐騎</h3>
             <ul class="clean-list">
-              <li>點人物介面可<strong>自動尋路</strong>找對應加工台與 NPC。</li>
-              <li>設施等級提升後可解鎖更高階產物（如銀合金錠等）。</li>
+              <li><strong>高難組隊標配：</strong>必帶 1 補師＋至少 1～2 名遠程輸出（避免全員近戰堆疊一起吃範圍招），副本躲招少死拼 <strong>S 級評價</strong>拿完整獎勵。</li>
+              <li><strong>寵物＆坐騎：</strong>坐騎加速跑圖；特殊寵物（如部分流派畢業寵）與後期「寵物裝備製作／鑑定」能顯著增強特定職業戰力，抽寵資源建議先存著看流派需求。</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 4: 生活與掛機採集（獨立分區卡片＋材料速查器）         -->
+    <!-- ===================================================== -->
+    <section id="sec-life" class="section-panel">
+      <div class="vet-quick-bar" aria-label="生活採集章節快速跳轉">
+        <span class="vet-quick-lbl">🧭 快速定位：</span>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeLookupCard">🔍 材料雙層下拉速查</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeChartCard">🗺️ 8大採集視覺圖表</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="lifePrepCard">🔧 工具與事前準備</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeAfkMethodsCard">🚀 5大掛機＆魚餌表</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeGoldenCard">✨ 黃金材料獨立專區</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeBasicsCard">🌿 生活與負重賺錢</button>
+      </div>
+
+      <!-- Card 1: 2-Level Cascading Material Lookup -->
+      <div class="card" id="lifeLookupCard">
+        <h2>🧭 互動採集材料速查器（大類 → 細項雙層下拉選單）</h2>
+        <p class="lead">整合巴哈姆特實測精華串（耶比TM 85 樓＋留言實測）：先選<strong>材料大類</strong>（例如「伐木／木材類」），右側選單就會自動切換成各細項材料，立即顯示<strong>所需工具、網友推薦最佳地點、追蹤掛法與避坑技巧</strong>！</p>
+
+        <div class="gl-controls">
+          <div class="gl-field">
+            <label for="gatherCatSelect">Step 1｜選擇材料大類</label>
+            <select id="gatherCatSelect" class="gl-select"></select>
+          </div>
+          <div class="gl-field">
+            <label for="gatherItemSelect">Step 2｜選擇要採集的具體材料</label>
+            <select id="gatherItemSelect" class="gl-select"></select>
+          </div>
+        </div>
+
+        <input type="text" id="gatherQuickSearch" class="search-box" style="margin-bottom:8px;min-height:38px;padding:7px 11px;font-size:16px;" placeholder="🔍 或直接輸入關鍵字快搜（例：硬木、白銅、淨淨菇、荒蕪、雞蛋、雷擊木）..." aria-label="關鍵字搜尋採集材料" />
+        <div id="gatherSearchHits" class="alt-quick-chips" style="display:none;"></div>
+
+        <div id="gatherLookupResult"></div>
+      </div>
+
+      <!-- Card 2: Standalone Visual 8-Skill Tracking Chart -->
+      <div class="card" id="lifeChartCard">
+        <h2>🗺️ 8 大生活採集追蹤素材視覺圖表</h2>
+        <p class="lead">一圖看懂 8 大生活採集該追蹤什麼素材（<strong>🩷 粉色框＝圖鑑材料箱本來就有，免先打到即可直用</strong>）：</p>
+        <div id="gatherVisualChart" class="gt-chart-wrap" style="margin-bottom:0;"></div>
+      </div>
+
+      <!-- Card 3: Standalone Prep & Money-Saving Tool Tips -->
+      <div class="card" id="lifePrepCard">
+        <h2>🔧 掛機前必做準備 ＆ 省錢工具技巧</h2>
+        <div class="info-grid two-col">
           <div class="mini-card border-gold">
-            <h3>Step 3｜製作（Crafting）</h3>
-            <p>消耗半成品產出成品並提升熟練度：</p>
+            <h3>1. 工具「無重量」多買幾十把＋壞了用修最省！</h3>
+            <p>各類採集工具<strong>負重為 0</strong>（可配愛心幣工具背包整理），建議直接去雜貨店把斧頭、鎬頭、鐮刀、鋤頭、羊毛剪、捕蟲網、釣竿<strong>各買 30～50 把常備身上</strong>；耐久歸零系統會<strong>自動換下一把</strong>不中斷，掛完拿去鐵匠鋪或地下城貓商人<strong>修理比一直重買新工具便宜很多</strong>！</p>
+          </div>
+          <div class="mini-card border-cyan">
+            <h3>2. 綠／藍工具（刷黃金）vs 白工具（長掛省錢）</h3>
+            <p>按 <code>K</code> 開生產列表 → 右上「工具製造」（需囤鋼錠）：多用途台 Lv.1 做綠工具（Lv.25 裝）、Lv.2 做藍工具（Lv.45 裝），<strong>務必先鑑定並裝備才生效</strong>！前期沒黃金材料用綠藍工具加速刷出；<strong>拿到黃金後長掛改回雜貨店白工具最省維修費</strong>。</p>
+          </div>
+          <div class="mini-card border-emerald">
+            <h3>3. 生活等級上限、倉庫整理＆換頻刷新</h3>
             <ul class="clean-list">
-              <li>鍛造／木工／魔法工藝 → 武器</li>
-              <li>輕甲／重甲／布衣製作 → 防具</li>
-              <li>手工藝 → 飾品與工具</li>
-              <li>藥水調製／料理 → 補品與 Buff 食物</li>
+              <li><strong>等級上限：</strong>一般採集滿等 <strong>Lv.30</strong>；徒手日常採集目前上限 <strong>Lv.20</strong>。</li>
+              <li><strong>快速換頻免等重生：</strong>點附近玩家「前往附近」、按「重生石」後立刻取消（不耗石）、或進出狼人殺皆可換頻。</li>
+              <li><strong>鎖定黃金＋分身公倉：</strong>黃金材料綁定放背包鎖定（放進再拿出會置頂）；普通材料交分身公倉或 2600 分 MY HOME 材料傳送器管理。</li>
+            </ul>
+          </div>
+          <div class="mini-card border-rose">
+            <h3>4. 野區自動喝水＆防洗頻掛點心法</h3>
+            <ul class="clean-list">
+              <li><strong>主動怪野區：</strong>冰霜峽谷、山米爾等點掛機必設定自動喝<strong>高級恢復藥水</strong>防死亡中斷。</li>
+              <li><strong>避開洗頻神點：</strong>以杜巴頓為據點，點藥草／鐵礦／煤炭選第二地點到<strong>萊爾特丘陵</strong>，離月之門近且聊天室乾淨。</li>
+              <li><strong>長掛防過熱：</strong>睡覺掛整晚優先用 PC 版或模擬器保護手機電池。</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div class="card" id="afkGatheringGuide">
-        <h2>🛏️ 掛機採集＆自動釣魚完整實戰教學（追蹤素材推薦圖表 × 1,500 次無差別掛機）</h2>
-        <p class="lead">剛玩很容易踩坑「直接點採集原木／藥草，採滿 10 次角色就停著罰站」！先看下方<strong>「8 大生活採集追蹤素材視覺推薦圖表」</strong>（<strong>粉色框免先刷、圖鑑材料箱直接用</strong>），再搭配事前準備、5 大掛機法與全 13 種黃金材料對照表一次搞懂：</p>
+      <!-- Card 4: Standalone Concise 5 AFK Methods + Fishing Bait Table -->
+      <div class="card" id="lifeAfkMethodsCard">
+        <h2>🚀 5 大掛機採集法（精簡版）＆ 🎣 悠閒釣魚魚餌換算</h2>
+        <p class="lead">直接點採集點只會採 10 次就停；依自己目前進度挑這 5 種方式就能長時間自動掛採：</p>
 
-        <div id="gatherVisualChart" class="gt-chart-wrap"></div>
+        <div class="info-grid two-col" style="margin-bottom:12px;">
+          <div class="mini-card border-cyan">
+            <h3>方法 1｜製作台＆MY HOME「拉滿 ×10」過渡法</h3>
+            <p style="margin-bottom:6px;"><strong>2 步驟秒懂：</strong>① 先把身上已有的該材料<strong>存進倉庫</strong>（免扣額度）→ ② 打開製作台或 4 級 MY HOME 裝飾台，把下列高耗料配方拉到 <strong>×10</strong> 點缺料自動採！</p>
+            <table style="margin-top:4px;font-size:0.78rem;">
+              <tbody>
+                <tr><td><strong>原木／高木+</strong></td><td>4級家具 溫馨書架(B)／優雅衣櫃(A) ×10 ＝ <strong>450 個</strong></td></tr>
+                <tr><td><strong>鐵／銅／白銅</strong></td><td>4級家具 傳送裝器／傳送信標／音樂盒 ×10 ＝ <strong>500 個</strong></td></tr>
+                <tr><td><strong>石塊／鋤地</strong></td><td>熟練營火套組 ×10（100石）／出色壁爐 ×10（400石）</td></tr>
+                <tr><td><strong>藥草／淨菇</strong></td><td>暴擊秘藥 ×10（100四葉草）／最高級回血水 ×10（60淨菇）</td></tr>
+                <tr><td><strong>牛奶／蘋果</strong></td><td>馬鈴薯湯 ×10（50奶）／蘋果奶油蛋糕（120蘋果）</td></tr>
+                <tr><td><strong>玉米／馬鈴薯</strong></td><td>起司玉米 ×10（100玉米）／厚實的馬鈴薯 ×10（240綠薯）</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-        <h3 style="color:var(--accent-gold);margin-bottom:8px;">🔧 一、掛機前必做 4 項準備（沒準備會掛一半卡死！）</h3>
-        <div class="info-grid two-col" style="margin-bottom:14px;">
           <div class="mini-card border-gold">
-            <h3>1. 各類工具「沒有重量」直接各買幾十把備著＋壞了就修最省！</h3>
-            <p><strong>💡 玩家省錢必學：</strong>採集工具本身<strong>不佔負重（重量為 0）</strong>（搭配愛心幣買的「工具背包」更好分類），建議直接去雜貨店把斧頭、鎬頭、鐮刀、鋤頭、羊毛剪、捕蟲網、釣竿<strong>各買幾十把（30～50 把起）常備在身上</strong>，掛機不斷線！而且<strong>壞掉後拿去鐵匠鋪修理，比一直重買新工具便宜很多</strong>。</p>
-          </div>
-          <div class="mini-card border-cyan">
-            <h3>2. 工具會自動換＋「藍色工具 vs 入門工具」怎麼選？</h3>
-            <p>實測<strong>工具壞掉系統會自動替換包包裡的下一把</strong>（掛 400 次備約 30 把、掛 1,500 次備 100 把以上）。<strong>純農基礎材料</strong>盡早把多用途製作台升至 Lv.2+ 自製<strong>藍色工具</strong>效率最快；若專程想<strong>速刷還沒拿到的黃金材料</strong>，社群實測改用<strong>入門工具</strong>（單次產量較低、總揮動次數更多）較容易累積次數洗出黃金素材！</p>
-          </div>
-          <div class="mini-card border-emerald">
-            <h3>3. 清負重、上鎖黃金材料＆升級工作台</h3>
-            <p>睡前先分解舊裝、把料理與原料存進倉庫或 23 等分身共用保管箱；<strong>打到任何「黃金系列材料」第一時間務必上鎖</strong>防誤分解！同步盡早提升工作台階級以拉高連續處理上限。</p>
-          </div>
-          <div class="mini-card border-rose">
-            <h3>4. 野外防怪自動喝水＆長時間防過熱</h3>
-            <p>在<strong>冰山谷等會遭怪物主動攻擊的野外點位</strong>掛機，務必攜帶並設定自動使用<strong>高級恢復藥水</strong>防死亡中斷；睡覺長掛優先使用 <strong>PC 版／模擬器</strong>避免手機過熱傷電池。</p>
-          </div>
-        </div>
-
-        <h3 style="color:var(--accent-cyan);margin-bottom:8px;">🚀 二、破解「一般採集 10 次就停」的 5 大自動掛機法</h3>
-        <div class="info-grid two-col" style="margin-bottom:14px;">
-          <div class="mini-card border-cyan">
-            <h3>方法 1｜🔥 製作清單「高數量追蹤」立即掛機（免黃金材料・5 大必背配方！）</h3>
+            <h3>方法 2｜✨ 黃金材料＆圖鑑寶物箱長掛（最省心）</h3>
             <ul class="clean-list">
-              <li><strong>核心原理：</strong>別直接去點採集點（採 10 次就停）！打開 <code>製作／料理介面</code> → 選高材料消耗配方 → <strong>把製作數量拉到最高（例如 ×10）</strong> → 直接點裡面的缺少素材自動導航，就能連續大量採集，<strong>新手零黃金材料立刻能用，還能順便速刷對應黃金素材！</strong></li>
-              <li><strong>🌿 藥草（順刷黃金四葉草／黃金苔蘚）：</strong>打開製作選「<strong>暴擊秘藥</strong>」拉到 ×10 → 點藥草直接大掛採。</li>
-              <li><strong>🥛 牛奶（順刷黃金牛奶）：</strong>料理選「<strong>馬鈴薯湯</strong>」×10（一次可掛 <strong>50 瓶牛奶</strong>，比牛奶燉豬肉多 10 瓶！備足空瓶）或「牛奶燉豬肉」。</li>
-              <li><strong>🍎 蘋果（順刷黃金蘋果）：</strong>料理選「<strong>蘋果奶油蛋糕</strong>」→ 一次最高可掛 <strong>120 顆蘋果</strong>！</li>
-              <li><strong>🪨 石塊／原木（順刷黃金碎屑／黃金金龜子）：</strong>製作拉到底部選「<strong>熟練營火套組</strong>」等高需求配方一次大掛。</li>
-              <li><strong>🧶 羊毛／蜘蛛網（順刷黃金羊毛／黃金蜘蛛網）：</strong>紡織製作高階布料／絲綢拉滿數量 → 點原料自動大量收集。</li>
+              <li><strong>核心原理：</strong>黃金素材極難掉，設為追蹤後會為湊滿 10 個而無限採集普通素材（詳見下方「✨ 黃金材料獨立專區」）。</li>
+              <li><strong>務必先走去地點再追蹤：</strong>人先站到目標礦脈／樹林再開追蹤，否則會跑去低等點！</li>
+              <li><strong>採到一半發呆？</strong>只是該點暫時採光，等重生後會自動繼續採。</li>
             </ul>
           </div>
-          <div class="mini-card border-gold">
-            <h3>方法 2｜✨ 圖鑑「全 13 種黃金材料」無限掛機（最核心・掛到天亮！）</h3>
-            <ul class="clean-list">
-              <li><strong>無限掛機原理：</strong>「黃金系列材料」掉落機率極低，將其設為追蹤目標後，在還沒採滿目標前角色會<strong>無限重複採集對應普通素材</strong>，直接一路掛到天亮或工具耗盡！</li>
-              <li><strong>快速啟動路徑：</strong>打開 <code>選單 → 圖鑑 → 冒險日誌</code>（含各地區寶物材料箱內容物），點選黃金素材的「<strong>取得方法</strong>」即可自動尋路開掛；已持有黃金材料亦可直接透過背包／圖鑑追蹤。</li>
-              <li><strong>⚠️ 注意：</strong>中途<strong>別亂點移動或取消導航</strong>；取得任何黃金素材立刻<strong>上鎖</strong>！前期優先拚出「<strong>黃金碎屑、黃金金龜子、黃金四葉草</strong>」三大萬用神物。</li>
-            </ul>
-          </div>
+
           <div class="mini-card border-orange">
-            <h3>方法 3｜⚡ 最狂「1,500 次無差別自動採集」（好友／團隊合作挑戰）</h3>
+            <h3>方法 3｜⚡ 好友合作「1,500 次」無差別掛機</h3>
             <ul class="clean-list">
-              <li><strong>操作路徑：</strong>打開 <code>好友 → 合作挑戰</code>，挑選「<strong>採集道具 1,500 次</strong>」類型的每週合作任務 → <strong>先走到任何你想練的採集點附近</strong> → 再點任務引導啟動自動採集！</li>
-              <li><strong>為什麼叫無差別？</strong>不限特定種類，走到哪裡就自動幫你狂採哪裡的資源，搭配團隊輪流推進甚至可累計上萬次，順便狂噴生活經驗與黃金材料！</li>
-              <li><strong>⚠️ 兩大必看提醒：</strong>① 1,500 次合作任務隨每週清單刷新，並非每週必出；② 若其他玩家中途加入推進階段會強制中斷掛機，想穩掛整晚務必<strong>自己開獨立合作房</strong>並備妥 100 把以上工具。</li>
+              <li><strong>路徑：</strong><code>好友 → 合作挑戰 → 覺得會有幫助（採集 1,500 次）</code>，先走到目標點再啟用（自己沒刷到可加有任務的好友）。</li>
+              <li><strong>防亂跑神技：</strong>合作會採周圍所有資源，只要<strong>把不需要的工具（如斧頭）移出背包</strong>就能精準鎖定目標！</li>
+              <li><strong>注意：</strong>自開獨立合作房免被路人推階段中斷；特別好用於茶園、裝水與農田（不適用擠奶）。</li>
             </ul>
           </div>
+
           <div class="mini-card border-purple">
-            <h3>方法 4｜📋 活動面板「大基數次數任務」掛機（400 次＋）</h3>
+            <h3>方法 4｜📋 活動面板無限掛機（首推刷黃金牛奶！）</h3>
             <ul class="clean-list">
-              <li><strong>操作路徑：</strong>打開 <code>選單 (≡) → 活動</code>（PC 版快捷鍵 <code>V</code>）→ 挑選尚未完成的<strong>【製作、收集、裝飾】</strong>大次數採集任務，點擊「進行」。</li>
-              <li><strong>適合情境：</strong>備好 30～100 把對應工具或空瓶後啟動，只要中途不被打斷，角色就會自動循環直到次數達標或工具耗盡。</li>
+              <li><strong>路徑：</strong><code>選單 → 活動（PC 快捷鍵 V）</code>，點未完成採集活動的「進行」。</li>
+              <li><strong>超強特性：</strong>只要中途<strong>不手動打斷</strong>，即使超過活動要求的 150 次也不會停，會一路採到工具壞或滿包，<strong>最推拿來刷平時最難掉的「黃金牛奶」</strong>！</li>
             </ul>
           </div>
         </div>
 
-        <div class="mini-card border-emerald" style="margin-bottom:14px;">
-          <h3>方法 5｜🎣 悠閒釣魚掛機（最穩・睡覺首選・附魚餌每小時換算）</h3>
+        <div class="mini-card border-emerald" style="margin-bottom:0;">
+          <h3>方法 5｜🎣 悠閒釣魚掛機（睡覺最穩・附魚餌每小時換算）</h3>
           <ul class="clean-list" style="margin-bottom:10px;">
-            <li><strong>必切模式：</strong>去雜貨店買足釣竿（沒重量直接多備幾十把，壞了用修的更便宜）與魚餌 → 到水邊務必切換為<strong>「悠閒釣魚」模式</strong>（別選專心／手動模式），系統全程自動拋竿收竿、<strong>100% 不會失敗</strong>，也不受漁場豐足／不足影響。</li>
-            <li><strong>神級洗詞條：</strong>在<strong>多用途製作台 (Lv.2+)</strong> 自製<strong>藍色釣竿</strong>，隨機鑑定最強必洗<strong>「悠閒釣魚等待時間減少（最高 -30 秒～-45 秒）」</strong>，掛整晚效率直接翻倍！</li>
-            <li><strong>沒魚餌也能釣？</strong>可以，但不裝魚餌幾乎只釣出破布／鞋子等垃圾；想穩定拿好魚與稀有魚務必掛足魚餌。</li>
-            <li><em>手動補充：</em>平常想手衝經驗時看耐力條掉到約 1/3 準備回升瞬間拉竿；黑洞遇到 15 分鐘「未知的釣魚場」記得先關智慧羅盤再手動釣滿！</li>
+            <li><strong>必切「悠閒釣魚」模式：</strong>全程自動拋收、<strong>100% 不會失敗</strong>且不受漁場豐足影響；實測<strong> 2 把藍竿＋1 把綠竿可穩掛 7 小時以上</strong>（沒重量多備幾十把，壞了用修最便宜）。</li>
+            <li><strong>藍竿必洗詞條：</strong>多用途台 Lv.2+ 自製藍釣竿，必洗<strong>「悠閒釣魚等待時間減少（-30～-45 秒）」</strong>效率直接翻倍！</li>
+            <li><strong>魚餌提醒：</strong>不裝魚餌也能自動釣但幾乎只出破布／鞋子等雜物；想釣彩虹鱒魚、黃金鱒魚等好魚務必備足魚餌。</li>
           </ul>
           <div class="table-wrap">
             <table>
@@ -3291,152 +3434,179 @@
             </table>
           </div>
         </div>
+      </div>
 
-        <h3 style="color:var(--accent-gold);margin-bottom:8px;">💎 三、全 13 種黃金材料完整對照表（網友實測推薦對應點位＆取得捷徑）</h3>
-        <div class="table-wrap" style="margin-bottom:14px;">
+      <!-- Card 5: Dedicated Standalone Golden Materials Card -->
+      <div class="card" id="lifeGoldenCard">
+        <h2>✨ 黃金材料獨立專區：怎麼取得 × 全 14 種對照表</h2>
+        <p class="lead">黃金材料本身最大價值是當「無限自動採集鑰匙」——先分清哪些<strong>免打就能直接用圖鑑追蹤</strong>、哪些需要先刷出第 1 顆，再看下方完整 14 種總表：</p>
+
+        <div class="info-grid two-col" style="margin-bottom:14px;">
+          <div class="mini-card border-rose">
+            <h3>🩷 一、免先刷！圖鑑／任務箱直接白嫖追蹤（6 種）</h3>
+            <p style="font-size:0.81rem;margin-bottom:6px;">路徑：<code>選單 → 圖鑑 → 冒險日誌 → 圖鑑支援品 → 寶物材料箱 → 內容物資訊 → 獲得方法</code>（<strong>切記不要開箱！</strong>）：</p>
+            <ul class="clean-list">
+              <li><strong>Lv.3 堤爾克那寶物箱：</strong>黃金雞蛋、黃金蜘蛛網、黃金羊毛</li>
+              <li><strong>Lv.11 庫漢寶物箱：</strong>黃金金龜子（伐木／昆蟲）</li>
+              <li><strong>Lv.18 艾明馬夏寶物箱：</strong>黃金蜻蜓（Lv.25 荒涼昆蟲群）</li>
+              <li><strong>Lv.42 馬努斯任務「杜巴頓寶物箱」（別開箱！）：</strong>黃金雞蛋、黃金蝴蝶</li>
+            </ul>
+          </div>
+          <div class="mini-card border-gold">
+            <h3>⛏️ 二、需先刷出第 1 顆再上鎖（＆萬用判斷口訣）</h3>
+            <ul class="clean-list">
+              <li><strong>必先刷 3 大神物：</strong><code>黃金碎屑</code>（採礦/鋤地/貝殼）、<code>黃金四葉草</code>（藥草/裝水）、<code>黃金苔蘚</code>（僅菌菇類掉落）。</li>
+              <li><strong>進階 4 種：</strong><code>黃金牛奶</code>（趁採集活動無限擠最穩）、<code>黃金莖稈</code>（起司玉米×10）、<code>黃金蘋果</code>（蘋果蛋糕 120 顆）、<code>黃金樹枝</code>（好友 1500 掛茶園／5 級藥品台遭雷擊的樹枝）。</li>
+              <li><strong>🧠 判斷新素材用哪顆黃金？</strong>點該素材「獲得方法」看<strong>生活小圖示</strong>，圖示相同就能共用！（例：貝殼＝鋤地→黃金碎屑；黃豆＝收割→黃金莖稈）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:12px;">
           <table>
             <thead>
               <tr>
                 <th style="width:18%;">黃金材料＆優先度</th>
-                <th style="width:15%;">對應採集類型</th>
-                <th style="width:27%;">網友推薦最佳對應點／素材</th>
-                <th style="width:40%;">實戰注意事項＆免先刷替代方式</th>
+                <th style="width:16%;">對應採集類型</th>
+                <th style="width:28%;">網友推薦最佳地點／目標</th>
+                <th style="width:38%;">取得方式＆實戰避坑提醒</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong class="hl-gold">1. 黃金碎屑</strong><br><span class="hl-gold" style="font-size:0.75rem;">⭐⭐⭐ 必先拿</span></td>
-                <td>採礦、鋤地</td>
-                <td><strong>各地鐵礦／煤炭／銅礦／白銅／銀礦脈</strong>、石塊區；農田馬鈴薯／蔬菜／海邊貝殼</td>
-                <td><strong>涵蓋範圍最廣！</strong>採礦＋鋤地一顆搞定。未入手前先用製作台「<strong>熟練營火套組 ×10</strong>」點石塊自動狂挖兼刷。</td>
+                <td>採礦、鋤地、貝殼</td>
+                <td><strong>狼森 2 區東邊礦區／萊爾特丘陵</strong>、雲海 3 區銅礦、農田＆海邊貝殼</td>
+                <td>涵蓋最廣！未入手先用「熟練營火套組 ×10（100石）」或「厚實的馬鈴薯 ×10（240綠薯）」掛出。</td>
               </tr>
               <tr>
                 <td><strong class="hl-gold">2. 黃金金龜子</strong><br><span class="hl-gold" style="font-size:0.75rem;">⭐⭐⭐ 必先拿</span></td>
-                <td>伐木、昆蟲採集</td>
-                <td><strong>庫漢周邊／杜加德走廊東側伐木場／杜巴頓周邊</strong>（尖葉樹、粗壯樹、成材樹、甲冑樹）</td>
-                <td>🩷 <strong>圖鑑免農直用</strong>（<code>冒險日誌 → 圖鑑支援品 → Lv.11 庫漢寶物材料箱</code> 別開箱直接點追蹤）！狂刷原木、高級原木、樹液、獨角仙與幼蟲。</td>
+                <td>伐木、昆蟲光群</td>
+                <td><strong>杜加德走廊東側伐木場</strong>（樹液多）、庫漢、冰冷／荒蕪昆蟲群</td>
+                <td>🩷 <strong>圖鑑 Lv.11 庫漢箱直用！</strong>若只要純砍成材樹（高木）改追獨角仙／幼蟲更精準。</td>
               </tr>
               <tr>
                 <td><strong class="hl-gold">3. 黃金四葉草</strong><br><span class="hl-gold" style="font-size:0.75rem;">⭐⭐⭐ 必先拿</span></td>
-                <td>日常採集、藥草</td>
-                <td><strong>艾明馬夏／新手村水井旁（裝水）</strong>、各地基礎藥草叢</td>
-                <td>水井裝水與多數藥草萬用！未入手前可用製作台「<strong>暴擊秘藥 ×10</strong>」掛採藥草順刷。</td>
+                <td>藥草、裝水</td>
+                <td><strong>堤爾克那南邊傳點（純草）</strong>、灰色谷地左側（紅草）、提村溪邊「水」字處</td>
+                <td>未入手先用「暴擊秘藥 ×10（100四葉草）」掛出。⚠️ <strong>只採藥草不採蘑菇！</strong></td>
               </tr>
               <tr>
                 <td><strong class="hl-cyan">4. 黃金苔蘚</strong><br><span class="hl-cyan" style="font-size:0.75rem;">⭐⭐ 實用</span></td>
-                <td>藥草採集</td>
-                <td><strong>Lv.1～10 區域蘑菇叢</strong>（新芽蘑菇、壯壯蘑菇、咻咻蘑菇）</td>
-                <td>專掛香菇與孢子藥草，後期煉金藥水大宗；未入手前先用圖鑑粉色框「<strong>碎蘑菇孢子</strong>」直掛順洗。</td>
+                <td>藥草（限菌菇類）</td>
+                <td><strong>冰霜峽谷 8 區右上蘑菇群</strong>、Lv.1～10 蘑菇叢</td>
+                <td>僅由菌菇類掉落！過渡先用班克爾「閃閃發亮的苔蘚」（可放公倉）或圖鑑「新芽蘑菇孢子」。</td>
               </tr>
               <tr>
-                <td><strong class="hl-cyan">5. 黃金梗莖（莖桿）</strong><br><span class="hl-cyan" style="font-size:0.75rem;">⭐⭐ 實用</span></td>
-                <td>收割（農作）</td>
+                <td><strong class="hl-cyan">5. 黃金莖稈（梗莖）</strong><br><span class="hl-cyan" style="font-size:0.75rem;">⭐⭐ 實用</span></td>
+                <td>收割（小麥/玉米/黃豆）</td>
                 <td><strong>堤爾克那學校南邊農田</strong>（小麥田、玉米田）</td>
-                <td>農田單次採集很快停，拿到黃金莖桿即可長時間掛小麥／玉米衝料理與麵粉素材。</td>
+                <td>未入手用 2 級食物台「起司玉米 ×10」或好友 1,500 合作（把斧頭移出背包防砍樹）。</td>
               </tr>
               <tr>
                 <td><strong class="hl-cyan">6. 黃金樹枝</strong><br><span class="hl-cyan" style="font-size:0.75rem;">⭐⭐ 實用</span></td>
-                <td>特殊樹木採集</td>
-                <td><strong>艾明馬夏茶樹園</strong>（可透過好友合作挑戰前往）、<strong>山米爾平原雷擊樹（Lv.30）</strong></td>
-                <td>專對應茶樹與雷擊樹（產最高級原木），一般伐木無法取代；⚠️ 山米爾平原留意野怪干擾、備好自動喝水。</td>
+                <td>雷擊木、茶樹</td>
+                <td><strong>艾明馬夏茶樹園</strong>、山米爾平原 6～7 區雷擊樹（Lv.30）</td>
+                <td>① 好友 1,500 掛茶園洗出；② 藥品台 Lv.5「幻影粉末」追「遭雷擊的樹枝」掛出。</td>
               </tr>
               <tr>
                 <td><strong>7. 黃金羊毛</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐⭐ 紡織必備</span></td>
                 <td>剪羊毛</td>
-                <td><strong>艾明馬夏雲絮羊群</strong>、堤爾克那／草地牧場羊群</td>
-                <td>🩷 <strong>圖鑑免農直用！</strong>安全無怪、練生活極快，身上備足幾十把羊毛剪即可長掛高級羊毛。</td>
+                <td><strong>艾明馬夏雲絮羊群</strong>、草地牧場羊群</td>
+                <td>🩷 <strong>圖鑑 Lv.3 堤爾克那箱直用！</strong>安全無怪升生活超快，多備幾十把羊毛剪即可長掛。</td>
               </tr>
               <tr>
-                <td><strong>8. 黃金牛奶</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐⭐ 聖水／料理必備</span></td>
+                <td><strong>8. 黃金牛奶</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐⭐ 聖水必備</span></td>
                 <td>乳牛擠奶</td>
-                <td><strong>堤爾克那牧場乳牛群</strong>（完美銜接每日必做「牛奶換聖水」）</td>
-                <td>務必備足大量空瓶；尚未拿到前料理選「<strong>馬鈴薯湯 ×10（單次 50 瓶）</strong>」掛採順刷。</td>
+                <td><strong>堤爾克那牧場乳牛區</strong>（配每日必做換聖水）</td>
+                <td>極難掉！<strong>趁採集活動無限擠最穩</strong>；平時用「牛奶燉豬肉 ×10（40奶）＋分解還空瓶」循環刷。</td>
               </tr>
               <tr>
                 <td><strong>9. 黃金蜘蛛網</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐⭐ 免工具穩掛</span></td>
-                <td>蜘蛛網採集</td>
+                <td>蜘蛛網（日常）</td>
                 <td><strong>堤爾克那墓地周邊蜘蛛網點</strong></td>
-                <td>🩷 <strong>圖鑑免農直用＋徒手免耗工具！</strong>零成本也不怕工具壞掉，最穩純掛網衝生活點。</td>
+                <td>🩷 <strong>圖鑑 Lv.3 堤爾克那箱直用＋徒手免工具！</strong>零成本最穩掛點（日常上限 Lv.20）。</td>
               </tr>
               <tr>
-                <td><strong>10. 黃金蘋果</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 料理向</span></td>
-                <td>蘋果樹採集</td>
+                <td><strong>10. 黃金雞蛋</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 換點防踢</span></td>
+                <td>鳥巢（日常）</td>
+                <td><strong>🔥 杜巴頓「東邊巢穴」</strong>（掛 1.5h+ 完全不被公雞踢！）</td>
+                <td>🩷 <strong>圖鑑 Lv.3 箱／杜巴箱直用！</strong>別去提村教會巢（每 4～5 分鐘就被公雞踢飛斷掛）。</td>
+              </tr>
+              <tr>
+                <td><strong>11. 黃金蘋果</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 料理向</span></td>
+                <td>蘋果樹（日常）</td>
                 <td><strong>堤爾克那／各村莊蘋果樹群</strong></td>
-                <td>尚未拿到前直接用料理「<strong>蘋果奶油蛋糕（單次 120 顆）</strong>」掛採順刷。</td>
+                <td>圖鑑箱沒有；未入手用料理「蘋果鮮奶油蛋糕（120顆）」或「蘋果舒芙蕾 ×10（40顆）」順刷。</td>
               </tr>
               <tr>
-                <td><strong>11. 黃金雞蛋（金雞蛋）</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 避雷提醒</span></td>
-                <td>鳥巢／雞蛋</td>
-                <td><strong>各村莊遠離公雞巡邏路徑的雞巢</strong></td>
-                <td>🩷 <strong>圖鑑直用＋徒手免工具</strong>，但<strong>極易被公雞撞飛中斷</strong>！一直被打飛就換村莊或換遠離公雞的鳥巢。</td>
+                <td><strong>12. 黃金蝴蝶</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 光群專用</span></td>
+                <td>光群（Lv.1/5/10）</td>
+                <td><strong>普通光群、寧靜光群、溫暖光群</strong></td>
+                <td>🩷 <strong>Lv.42 馬努斯任務「杜巴頓寶物箱」別開箱直接追蹤！</strong>（掛溫暖光群改追錢幣瓢蟲更穩）。</td>
               </tr>
               <tr>
-                <td><strong>12. 黃金蝴蝶（／蜻蜓）</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 可選</span></td>
-                <td>昆蟲採集</td>
-                <td><strong>山米爾平原荒涼昆蟲群</strong>、各地花叢昆蟲點</td>
-                <td>🩷 藏於圖鑑<strong>杜巴頓寶物材料箱</strong>（不開箱點資訊可追蹤）；部分功能與黃金金龜子重疊，適合專練昆蟲與煉金素材。</td>
+                <td><strong>13. 黃金蜻蜓</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ S1 昆蟲新點</span></td>
+                <td>Lv.25 荒涼昆蟲群</td>
+                <td><strong>Lv.25 荒涼的昆蟲群</strong>（艾明馬夏／山米爾）</td>
+                <td>🩷 <strong>圖鑑 Lv.18 艾明馬夏寶物箱直用！</strong>注意別跟雲海 Lv.20「荒蕪」昆蟲群搞混。</td>
               </tr>
               <tr>
-                <td><strong>13. 黃金鯉魚（／鱒魚）</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 優先度最低</span></td>
+                <td><strong>14. 黃金鱒魚／鯉魚</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">⭐ 優先度最低</span></td>
                 <td>釣魚</td>
-                <td><strong>艾明馬夏東側／西側湖邊釣魚場</strong>、各釣魚洞</td>
-                <td>因「悠閒釣魚」本身已能無限自動長掛，作為掛機延長道具的必要性最低。</td>
+                <td><strong>艾明馬夏東／西側湖邊釣魚場</strong>、各釣魚洞</td>
+                <td>內建「悠閒釣魚」已能無限自動長掛，作掛機鑰匙的必要性最低。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="callout tip">
-          <strong>💬 新手掛機實測 QA（阿翊影片＆巴哈玩家精華）：</strong><br>
-          • <strong>工具壞掉要手動換嗎？該重買還是用修的？</strong> → <strong>不用手動換！</strong>工具<strong>完全沒有重量</strong>，建議各類工具一次各買個幾十把常備在身上，系統壞了會自動換下一把；<strong>掛完把壞掉的工具拿去鐵匠鋪修理，比一直重買新工具更便宜省金幣！</strong><br>
-          • <strong>掛金雞蛋一直被公雞打飛中斷怎麼辦？</strong> → 公雞有固定巡邏範圍，一直被打飛就換村莊或換遠離公雞的雞巢點位。<br>
-          • <strong>順便提醒兼職任務：</strong> 兼職任務有刷新時效，遇到送 5 瓶聖水之類的好康兼職<strong>看到就馬上解</strong>，拖到晚上可能會刷新消失！<br>
-          • <strong>想練戰鬥等級要掛野外打怪嗎？</strong> → <strong>不用掛機打怪</strong>，戰鬥衝等直接去刷「地下城／深層地下城」效率高得多！
+        <div class="callout tip" style="margin-bottom:0;">
+          <strong>🔗 社群原串與進階資料庫參考：</strong>
+          <a href="https://forum.gamer.com.tw/C.php?bsn=32564&snA=600" target="_blank" rel="noopener" style="color:var(--accent-cyan);">巴哈採集大全（耶比TM・snA=600）</a> ｜
+          <a href="https://forum.gamer.com.tw/C.php?bsn=32564&snA=3797" target="_blank" rel="noopener" style="color:var(--accent-cyan);">S1 艾明馬夏黃金速刷（snA=3797）</a> ｜
+          <a href="https://mabimobi.life/codex/items?q=%ED%99%A9%EA%B8%88" target="_blank" rel="noopener" style="color:var(--accent-cyan);">韓版黃金物品圖鑑（莫比Life）</a>
         </div>
       </div>
 
-      <div class="card">
-        <h2>🎒 負重爆倉解法 ＆ 拍賣場賺德卡心法</h2>
+      <!-- Card 6: Life 3-Step Basics + Weight & Auction House -->
+      <div class="card" id="lifeBasicsCard">
+        <h2>🌿 生活流程（採集 → 加工 → 製作）＆ 🎒 負重減重／拍賣場心法</h2>
+        <div class="info-grid" style="margin-bottom:12px;">
+          <div class="mini-card border-emerald">
+            <h3>Step 1｜採集（Collection）</h3>
+            <p>伐木、採礦、藥草、剪毛、收割、鋤地、昆蟲、釣魚；另<strong>生皮／皮革</strong>需求極大，平時路過雜貨商（瓦爾特、麥爾坎）必掃限購！</p>
+          </div>
+          <div class="mini-card border-cyan">
+            <h3>Step 2｜加工（Processing）</h3>
+            <p>把原物料做成半成品（木材、金屬、布料、皮革、藥品、食材），點人物介面可自動尋路，升級設施可解鎖高階產物（如銀合金錠）。</p>
+          </div>
+          <div class="mini-card border-gold">
+            <h3>Step 3｜製作（Crafting）</h3>
+            <p>鍛造／木工／魔法工藝做武器；輕／重／布衣做防具；手工藝做飾品與工具；藥水與料理做補品 Buff。</p>
+          </div>
+        </div>
         <div class="info-grid two-col">
           <div class="mini-card border-orange">
-            <h3>四大減重＆擴倉神技</h3>
+            <h3>🎒 四大減重＆擴倉神技</h3>
             <ul class="clean-list">
               <li><strong>箱子不開＝0 重量：</strong>材料箱、料理箱要用再開。</li>
-              <li><strong>料理與淘汰裝最重：</strong>料理只帶 5～10 份，舊裝直接分解。</li>
-              <li><strong>愛心幣買背包：</strong>去旅館／貓咪商人換冒險背包、工具背包（可讓特定工具重量歸零），另解鎖「安心裝置」加 20 負重。</li>
-              <li><strong>分身當行動倉庫：</strong>練 1 隻分身到約 <strong>23 等</strong>開共用保管箱／銀行，大量採集原物料全交給分身存！</li>
+              <li><strong>料理與舊裝最重：</strong>料理只帶 5～10 份，淘汰裝一律分解。</li>
+              <li><strong>愛心幣換背包：</strong>換冒險背包、工具背包，並解鎖「安心裝置」+20 負重。</li>
+              <li><strong>分身當倉庫：</strong>練 1 隻分身至約 <strong>23 等</strong>開共用保管箱存大量原料，或開 MY HOME 材料傳送器。</li>
             </ul>
           </div>
           <div class="mini-card border-gold">
-            <h3>拍賣場／交易行賺錢提醒</h3>
+            <h3>💰 拍賣場賺德卡＆實測提醒</h3>
             <ul class="clean-list">
-              <li>掛機採集多的木材、礦石、皮革加工後若用不到，盡快放交易行換德卡（Ducat）。</li>
-              <li>上架前先看遊戲內提供的<strong>歷史平均價格</strong>，別急著賤賣，也不要囤積冷門消耗品以免砸手裡。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>🏕️ 營火、演奏、組隊與寵物坐騎小百科</h2>
-        <div class="info-grid two-col">
-          <div class="mini-card border-emerald">
-            <h3>營火＆音樂演奏（瑪奇靈魂！）</h3>
-            <ul class="clean-list">
-              <li><strong>進王房前必坐營火：</strong>深淵王房前的營火可補充復活次數、變身次數或短暫 Buff，開荒千萬別直接衝進去！</li>
-              <li><strong>樂器演奏＆MML：</strong>可用吉他、手風琴、豎琴等輸入 MML 樂譜代碼，和朋友圍著營火合奏，部分活動還有額外經驗與社交獎勵。</li>
-            </ul>
-          </div>
-          <div class="mini-card border-cyan">
-            <h3>組隊鐵三角 ＆ 寵物坐騎</h3>
-            <ul class="clean-list">
-              <li><strong>高難組隊標配：</strong>必帶 1 補師＋至少 1～2 名遠程輸出（避免全員近戰堆疊一起吃範圍招），副本躲招少死拼 <strong>S 級評價</strong>拿完整獎勵。</li>
-              <li><strong>寵物＆坐騎：</strong>坐騎加速跑圖；特殊寵物（如部分流派畢業寵）與後期「寵物裝備製作／鑑定」能顯著增強特定職業戰力，抽寵資源建議先存著看流派需求。</li>
+              <li>掛機多的木材、礦石、皮革加工後上架換德卡（先查<strong>歷史平均價格</strong>別賤賣）。</li>
+              <li><strong>兼職別拖：</strong>遇到送 5 瓶聖水等好康兼職看到就解，晚了會刷新消失！</li>
+              <li><strong>衝戰鬥等別掛野外：</strong>練戰等直接去刷地下城／深層地下城效率高得多。</li>
             </ul>
           </div>
         </div>
         <div class="jump-bar">
-          <button type="button" class="jump-btn" data-jump="veteran">🔥 前往「老手進階＆深淵」看完整巴里深淵＆團本攻略</button>
+          <button type="button" class="jump-btn" data-jump="veteran">🔥 前往「老手進階＆深淵」看團本、巴里深淵與營火／寵物小百科</button>
         </div>
       </div>
     </section>
@@ -3672,7 +3842,7 @@
     </section>
 
     <div class="footer">
-      v7.4 每日必做首頁 × 兩大團本＆巴里深淵 × 採集黃金點位＆魚餌換算 × 全 20 職符文配裝｜
+      v7.5 每日必做首頁 × 老手團本深淵營火 × 生活採集雙層速查＆黃金專區 × 全 20 職符文配裝｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -3700,6 +3870,7 @@
   <script src="./classes-data.js"></script>
   <script src="./runes-data.js"></script>
   <script src="./gather-chart.js"></script>
+  <script src="./gather-lookup.js"></script>
   <script>
     // 1. Main Section Tabs with URL Hash Support
     const navBtns = document.querySelectorAll('.nav-btn');

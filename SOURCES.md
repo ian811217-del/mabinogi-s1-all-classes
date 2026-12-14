@@ -28,7 +28,10 @@
 - **星月酒館（game-db.tw）— S1 符文數值與品質資料庫**：https://game-db.tw/
 - **巴哈姆特《瑪奇 Mobile》哈啦板**：社群攻略、新手避坑與配裝討論
   - 【攻略】八星符文解析！取得方式、合成、符文之語與符文記憶一次搞懂（作者 bright）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=3745
-  - 玩家社群「耶比TM」《追蹤素材推薦表 ver.3.3》（8 大生活採集追蹤素材與粉色框「圖鑑支援材料箱免農直用」實戰分類參考）
+  - 【採集密技】無限自動採集＆全生活地點／黃金素材實測統整（作者 耶比TM，含 85 樓實測與追蹤素材推薦表 ver.3.3／光源昆蟲採集表）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=600
+  - S1 艾明馬夏新增黃金採集速刷教學（黃金樹枝／黃金蜻蜓／黃金鱒魚）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=3797
+  - 雲海曠野「荒蕪昆蟲群」穩定 5 點迴圈掛採教學：https://forum.gamer.com.tw/Co.php?bsn=32564&sn=13796
+  - 韓國瑪奇M 黃金系列物品資料庫（莫比 Life）：https://mabimobi.life/codex/items?q=%ED%99%A9%EA%B8%88
   - 團隊副本攻略整合（巴哈姆特／Nexon 台韓官方＆玩家實戰）：4 人團本「白魅魔（黑白魅魔）」2+2 入夢破防與擋紫玫瑰機制、8 人團本「格里斯貝恩」困難分攤與石像鬼 Break 機制
 - **YouTube 實戰教學參考**：
   - 阿翊｜睡覺也能提升生活技能（自動釣魚、採集、掛機攻略）：https://www.youtube.com/watch?v=Iyo5OKSLaGU
