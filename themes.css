@@ -1,6 +1,6 @@
 /* =====================================================================
-   Multi-Theme System for Mabinogi Mobile Guide (6 Switchable Styles)
-   maple | parchment | forest | astral | obsidian | classic
+   Multi-Theme System for Mabinogi Mobile Guide (3 Curated Styles)
+   maple (default) | parchment | obsidian
    ===================================================================== */
 
 /* Theme Switcher Strip in Hero */
@@ -26,9 +26,9 @@
   color: var(--text-sub);
   border: 1px solid rgba(148, 163, 184, 0.35);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   min-height: 30px;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
@@ -41,14 +41,14 @@
 }
 
 .theme-btn.active {
-  background: var(--theme-accent-grad, linear-gradient(135deg, #2563eb, #6d28d9));
+  background: var(--theme-accent-grad, linear-gradient(135deg, #e11d48, #b45309));
   color: #ffffff !important;
-  border-color: var(--theme-accent-border, #93c5fd);
+  border-color: var(--theme-accent-border, #fda4af);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
 /* ---------------------------------------------------------------------
-   1. MAPLE TAVERN (🍁 楓紅暖木酒館 — Warm Dark Crimson & Gold)
+   1. MAPLE TAVERN (🍁 楓紅酒館 — Warm Dark Crimson & Gold, Default)
    --------------------------------------------------------------------- */
 html[data-theme="maple"] {
   --bg-body: #160f10;
@@ -57,7 +57,7 @@ html[data-theme="maple"] {
   --bg-inner: #191112;
   --text-main: #faf0ec;
   --text-sub: #ddc6be;
-  --text-muted: #ae8f87;
+  --text-muted: #b5978f;
   --accent-gold: #fbbf24;
   --accent-cyan: #f59e0b;
   --accent-emerald: #34d399;
@@ -74,7 +74,7 @@ html[data-theme="maple"] {
 }
 
 /* ---------------------------------------------------------------------
-   2. ERINN PARCHMENT (📜 愛爾琳古羊皮卷 — Warm Fantasy Light)
+   2. ERINN PARCHMENT (📜 古羊皮卷 — Warm Fantasy Light, WCAG AA+ Audited)
    --------------------------------------------------------------------- */
 html[data-theme="parchment"] {
   --bg-body: #f4ede0;
@@ -82,14 +82,14 @@ html[data-theme="parchment"] {
   --bg-card-alt: #efe5d3;
   --bg-inner: #f8f1e4;
   --text-main: #2c1f14;
-  --text-sub: #54402d;
-  --text-muted: #7c654d;
-  --accent-gold: #b45309;
+  --text-sub: #4f3b28;
+  --text-muted: #6b553e;
+  --accent-gold: #9a4607;
   --accent-cyan: #0369a1;
-  --accent-emerald: #15803d;
+  --accent-emerald: #146c34;
   --accent-purple: #7e22ce;
   --accent-rose: #be123c;
-  --accent-orange: #c2410c;
+  --accent-orange: #b5380a;
   --border-color: #d6c2a3;
   --theme-hero-bg: linear-gradient(135deg, #fffaf0 0%, #f3e6cf 65%, #ead8bc 100%);
   --theme-hero-border: #cfa97c;
@@ -100,59 +100,7 @@ html[data-theme="parchment"] {
 }
 
 /* ---------------------------------------------------------------------
-   3. TIR CHONAILL FOREST (🌿 堤爾克那晨光森系 — Fresh Crisp Light)
-   --------------------------------------------------------------------- */
-html[data-theme="forest"] {
-  --bg-body: #edf4ef;
-  --bg-card: #ffffff;
-  --bg-card-alt: #e3f0e7;
-  --bg-inner: #f4f9f6;
-  --text-main: #142d22;
-  --text-sub: #355849;
-  --text-muted: #5d7c6e;
-  --accent-gold: #b45309;
-  --accent-cyan: #0284c7;
-  --accent-emerald: #047857;
-  --accent-purple: #7c3aed;
-  --accent-rose: #dc2626;
-  --accent-orange: #ea580c;
-  --border-color: #c4dccb;
-  --theme-hero-bg: linear-gradient(135deg, #ffffff 0%, #e4f4ea 60%, #d8efe2 100%);
-  --theme-hero-border: #86c7a4;
-  --theme-nav-bg: rgba(255, 255, 255, 0.96);
-  --theme-accent-grad: linear-gradient(135deg, #059669, #0284c7);
-  --theme-accent-border: #10b981;
-  --theme-panel-grad: linear-gradient(155deg, #ffffff 0%, #edf7f1 100%);
-}
-
-/* ---------------------------------------------------------------------
-   4. ASTRAL TEMPLE (🔮 星月秘術神殿 — Deep Midnight Violet & Gold)
-   --------------------------------------------------------------------- */
-html[data-theme="astral"] {
-  --bg-body: #0d0a1a;
-  --bg-card: #17122e;
-  --bg-card-alt: #221b42;
-  --bg-inner: #100c22;
-  --text-main: #f4f0ff;
-  --text-sub: #cec2ed;
-  --text-muted: #9889c2;
-  --accent-gold: #fbbf24;
-  --accent-cyan: #38bdf8;
-  --accent-emerald: #2dd4bf;
-  --accent-purple: #c084fc;
-  --accent-rose: #f472b6;
-  --accent-orange: #fb923c;
-  --border-color: #3a2d68;
-  --theme-hero-bg: linear-gradient(135deg, #21164a 0%, #140f2c 58%, #2e1846 100%);
-  --theme-hero-border: rgba(167, 139, 250, 0.5);
-  --theme-nav-bg: rgba(16, 12, 34, 0.94);
-  --theme-accent-grad: linear-gradient(135deg, #7c3aed, #4f46e5);
-  --theme-accent-border: #c4b5fd;
-  --theme-panel-grad: linear-gradient(155deg, #130e29 0%, #1e1640 100%);
-}
-
-/* ---------------------------------------------------------------------
-   5. OBSIDIAN CLEAN (🖤 極簡曜石質感 — Monochrome Dark + Crimson)
+   3. OBSIDIAN CLEAN (🖤 極簡曜石 — Monochrome Dark + Crimson)
    --------------------------------------------------------------------- */
 html[data-theme="obsidian"] {
   --bg-body: #09090b;
@@ -161,7 +109,7 @@ html[data-theme="obsidian"] {
   --bg-inner: #0e0e11;
   --text-main: #fafafa;
   --text-sub: #d4d4d8;
-  --text-muted: #90909a;
+  --text-muted: #9898a3;
   --accent-gold: #f59e0b;
   --accent-cyan: #60a5fa;
   --accent-emerald: #10b981;
@@ -177,20 +125,8 @@ html[data-theme="obsidian"] {
   --theme-panel-grad: linear-gradient(155deg, #121215 0%, #1b1b20 100%);
 }
 
-/* ---------------------------------------------------------------------
-   6. CLASSIC OCEAN (🌊 經典深海藍 — Original Default)
-   --------------------------------------------------------------------- */
-html[data-theme="classic"] {
-  --theme-hero-bg: linear-gradient(135deg, #172554 0%, #312e81 55%, #4c1d95 100%);
-  --theme-hero-border: rgba(192, 132, 252, 0.35);
-  --theme-nav-bg: rgba(15, 23, 42, 0.95);
-  --theme-accent-grad: linear-gradient(135deg, #2563eb, #6d28d9);
-  --theme-accent-border: #93c5fd;
-  --theme-panel-grad: linear-gradient(155deg, #0d1629 0%, #15223d 100%);
-}
-
 /* =====================================================================
-   Shared Theme Variable Bindings (All 6 Themes)
+   Shared Theme Variable Bindings (All 3 Themes)
    ===================================================================== */
 html[data-theme] .hero {
   background: var(--theme-hero-bg);
@@ -206,12 +142,16 @@ html[data-theme] .tab-btn.active,
 html[data-theme] .mini-pill-btn.active,
 html[data-theme] .mode-btn.active,
 html[data-theme] .sim-btn.primary,
+html[data-theme] .sim-btn.alt-trigger.active,
 html[data-theme] .p675-char-btn.active,
+html[data-theme] .p675-qbtn.active,
+html[data-theme] .attr-chip.active,
+html[data-theme] .alt-quick-btn.active,
 html[data-theme] .cx-mode-btn.active,
 html[data-theme] .cx-mat-pill.active,
 html[data-theme] .build-tab-btn.active {
-  background: var(--theme-accent-grad);
-  border-color: var(--theme-accent-border);
+  background: var(--theme-accent-grad) !important;
+  border-color: var(--theme-accent-border) !important;
   color: #ffffff !important;
 }
 
@@ -219,7 +159,8 @@ html[data-theme] .stat-summary-box,
 html[data-theme] .alt-panel,
 html[data-theme] .p675-summary,
 html[data-theme] .cx-detail-card,
-html[data-theme] .gt-chart-wrap {
+html[data-theme] .gt-chart-wrap,
+html[data-theme] .spotlight-card {
   background: var(--theme-panel-grad);
   border-color: var(--border-color);
 }
@@ -237,7 +178,8 @@ html[data-theme] .p675-lvl-input,
 html[data-theme] .alt-quick-btn,
 html[data-theme] .cx-mode-btn,
 html[data-theme] .cx-mat-pill,
-html[data-theme] .p675-bar-track {
+html[data-theme] .p675-bar-track,
+html[data-theme] .quick-chip {
   background: var(--bg-inner);
   border-color: var(--border-color);
   color: var(--text-main);
@@ -245,6 +187,8 @@ html[data-theme] .p675-bar-track {
 
 html[data-theme] .p675-row,
 html[data-theme] .cx-sub-box,
+html[data-theme] .cx-rcp-card,
+html[data-theme] .alt-filter-box,
 html[data-theme] .alt-target-box,
 html[data-theme] .sim-build-note,
 html[data-theme] .gt-skill-card,
@@ -261,10 +205,20 @@ html[data-theme] .cx-ing-row,
 html[data-theme] .cx-base-chip,
 html[data-theme] .cx-rev-item,
 html[data-theme] .gt-item-tile,
-html[data-theme] .gt-step {
+html[data-theme] .gt-step,
+html[data-theme] .raid-meta-pill {
   background: var(--bg-card-alt);
   border-color: var(--border-color);
   color: var(--text-main);
+}
+
+html[data-theme] .cx-rcp-card.active {
+  background: var(--bg-card-alt);
+  border-color: var(--accent-gold);
+}
+
+html[data-theme] .ver-log-list::-webkit-scrollbar-track {
+  background: var(--bg-card-alt);
 }
 
 html[data-theme] .modal-dialog {
@@ -279,35 +233,32 @@ html[data-theme] .modal-footer {
 }
 
 /* =====================================================================
-   Light-Theme High-Contrast Polish (parchment & forest)
+   📜 PARCHMENT LIGHT-THEME COMPLETE VISIBILITY & HIGH-CONTRAST POLISH
    ===================================================================== */
-html[data-theme="parchment"] .hero,
-html[data-theme="forest"] .hero {
-  box-shadow: 0 6px 20px rgba(30, 41, 59, 0.08);
+html[data-theme="parchment"] .hero {
+  box-shadow: 0 6px 20px rgba(68, 45, 22, 0.08);
 }
 
-html[data-theme="parchment"] .main-nav,
-html[data-theme="forest"] .main-nav {
-  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.1);
+html[data-theme="parchment"] .main-nav {
+  box-shadow: 0 6px 18px rgba(68, 45, 22, 0.1);
 }
 
-html[data-theme="parchment"] .card,
-html[data-theme="forest"] .card {
-  box-shadow: 0 2px 10px rgba(30, 41, 59, 0.05);
+html[data-theme="parchment"] .card {
+  box-shadow: 0 2px 10px rgba(68, 45, 22, 0.05);
 }
 
-html[data-theme="parchment"] .theme-btn,
-html[data-theme="forest"] .theme-btn {
-  background: rgba(255, 255, 255, 0.72);
+html[data-theme="parchment"] .theme-btn {
+  background: rgba(255, 255, 255, 0.78);
   color: var(--text-sub);
   border-color: var(--border-color);
 }
 
-/* Fix hardcoded #fff headings/text on light surfaces */
+/* 1. Headings, modal labels & primary titles */
 html[data-theme="parchment"] h1,
 html[data-theme="parchment"] h3,
 html[data-theme="parchment"] .class-name,
 html[data-theme="parchment"] .modal-title,
+html[data-theme="parchment"] .meta-v,
 html[data-theme="parchment"] .check-title,
 html[data-theme="parchment"] .pitfall-title,
 html[data-theme="parchment"] .raid-panel-title,
@@ -315,270 +266,377 @@ html[data-theme="parchment"] .gl-res-lbl,
 html[data-theme="parchment"] .gl-res-name,
 html[data-theme="parchment"] .gt-main-title,
 html[data-theme="parchment"] .gt-skill-name,
-html[data-theme="parchment"] .gt-daily-name,
 html[data-theme="parchment"] .gt-item-name,
-html[data-theme="parchment"] .gt-qa-card h4,
-html[data-theme="parchment"] .nav-btn:hover,
-html[data-theme="parchment"] .tab-btn:hover,
-html[data-theme="forest"] h1,
-html[data-theme="forest"] h3,
-html[data-theme="forest"] .class-name,
-html[data-theme="forest"] .modal-title,
-html[data-theme="forest"] .check-title,
-html[data-theme="forest"] .pitfall-title,
-html[data-theme="forest"] .raid-panel-title,
-html[data-theme="forest"] .gl-res-lbl,
-html[data-theme="forest"] .gl-res-name,
-html[data-theme="forest"] .gt-main-title,
-html[data-theme="forest"] .gt-skill-name,
-html[data-theme="forest"] .gt-daily-name,
-html[data-theme="forest"] .gt-item-name,
-html[data-theme="forest"] .gt-qa-card h4,
-html[data-theme="forest"] .nav-btn:hover,
-html[data-theme="forest"] .tab-btn:hover {
+html[data-theme="parchment"] .gt-qa-card h4 {
   color: var(--text-main) !important;
 }
 
-/* Override inline style="color:#fff" inside light cards while preserving dark-backed pills/active buttons */
+html[data-theme="parchment"] .modal-sub {
+  color: var(--text-sub) !important;
+}
+
+/* Safety net for any remaining inline white text on light cards/modals */
 html[data-theme="parchment"] .card [style*="color:#fff"],
 html[data-theme="parchment"] .card [style*="color: #fff"],
 html[data-theme="parchment"] .modal-body [style*="color:#fff"],
-html[data-theme="parchment"] .modal-body [style*="color: #fff"],
-html[data-theme="forest"] .card [style*="color:#fff"],
-html[data-theme="forest"] .card [style*="color: #fff"],
-html[data-theme="forest"] .modal-body [style*="color:#fff"],
-html[data-theme="forest"] .modal-body [style*="color: #fff"] {
+html[data-theme="parchment"] .modal-body [style*="color: #fff"] {
   color: var(--text-main) !important;
 }
 
-/* Fix tables, raid panels, badges, code, and checkboxes on light themes */
-html[data-theme="parchment"] th,
-html[data-theme="forest"] th {
+/* 2. All non-active button hover states stay dark & readable on parchment */
+html[data-theme="parchment"] .nav-btn:hover,
+html[data-theme="parchment"] .tab-btn:hover,
+html[data-theme="parchment"] .reset-btn:hover,
+html[data-theme="parchment"] .quick-chip:hover,
+html[data-theme="parchment"] .modal-nav-btn:hover,
+html[data-theme="parchment"] .jump-btn:hover,
+html[data-theme="parchment"] .sim-btn:hover,
+html[data-theme="parchment"] .p675-qbtn:hover,
+html[data-theme="parchment"] .load-more-btn:hover,
+html[data-theme="parchment"] .ver-log-toggle:hover,
+html[data-theme="parchment"] .cx-mini-link:hover,
+html[data-theme="parchment"] .alt-mini-btn:hover,
+html[data-theme="parchment"] .mini-pill-btn:hover {
+  color: var(--text-main) !important;
+}
+
+html[data-theme="parchment"] .sim-btn:not(.primary):not(.preset-6):not(.preset-8):not(.active):hover,
+html[data-theme="parchment"] .p675-qbtn:not(.active):hover,
+html[data-theme="parchment"] .jump-btn:hover,
+html[data-theme="parchment"] .load-more-btn:hover,
+html[data-theme="parchment"] .ver-log-toggle:hover,
+html[data-theme="parchment"] .alt-mini-btn:hover {
+  background: rgba(154, 70, 7, 0.14);
+  border-color: var(--accent-gold);
+}
+
+html[data-theme="parchment"] .cx-mini-link:hover {
+  filter: brightness(0.92);
+}
+
+/* 3. Tables, raid panels, cards, checkboxes, callouts & code */
+html[data-theme="parchment"] th {
   background: var(--bg-card-alt);
   color: var(--text-main);
 }
 
-html[data-theme="parchment"] td,
-html[data-theme="forest"] td {
+html[data-theme="parchment"] td {
   color: var(--text-sub);
   border-color: var(--border-color);
 }
 
-html[data-theme="parchment"] tr:nth-child(even) td,
-html[data-theme="forest"] tr:nth-child(even) td {
-  background: rgba(0, 0, 0, 0.02);
+html[data-theme="parchment"] tr:nth-child(even) td {
+  background: rgba(68, 45, 22, 0.03);
 }
 
-html[data-theme="parchment"] code,
-html[data-theme="forest"] code {
+html[data-theme="parchment"] code {
   background: var(--bg-card-alt);
   color: var(--accent-rose);
   border-color: var(--border-color);
 }
 
 html[data-theme="parchment"] .raid-panel,
-html[data-theme="forest"] .raid-panel {
+html[data-theme="parchment"] .check-row,
+html[data-theme="parchment"] .step-box,
+html[data-theme="parchment"] .pitfall-item,
+html[data-theme="parchment"] .meta-box {
   background: var(--bg-inner);
   border-color: var(--border-color);
 }
 
-html[data-theme="parchment"] .class-card,
-html[data-theme="forest"] .class-card {
+html[data-theme="parchment"] .class-card {
   background: var(--bg-card);
   border-color: var(--border-color);
-  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.06);
-}
-
-html[data-theme="parchment"] .check-row,
-html[data-theme="forest"] .check-row {
-  background: var(--bg-inner);
-  border-color: var(--border-color);
-}
-
-html[data-theme="parchment"] .step-box,
-html[data-theme="forest"] .step-box,
-html[data-theme="parchment"] .pitfall-item,
-html[data-theme="forest"] .pitfall-item,
-html[data-theme="parchment"] .meta-box,
-html[data-theme="forest"] .meta-box,
-html[data-theme="parchment"] .rune-slot-box,
-html[data-theme="forest"] .rune-slot-box {
-  background: var(--bg-inner);
-  border-color: var(--border-color);
+  box-shadow: 0 2px 8px rgba(68, 45, 22, 0.06);
 }
 
 html[data-theme="parchment"] .r-tag,
-html[data-theme="forest"] .r-tag,
-html[data-theme="parchment"] .rune-pill,
-html[data-theme="forest"] .rune-pill {
+html[data-theme="parchment"] .rune-pill {
   background: var(--bg-card-alt);
   color: var(--text-sub);
   border-color: var(--border-color);
 }
 
 html[data-theme="parchment"] .vet-quick-bar,
-html[data-theme="forest"] .vet-quick-bar,
-html[data-theme="parchment"] .control-panel,
-html[data-theme="forest"] .control-panel {
+html[data-theme="parchment"] .control-panel {
   background: var(--bg-card);
   border-color: var(--border-color);
 }
 
 html[data-theme="parchment"] .jump-btn,
-html[data-theme="forest"] .jump-btn,
 html[data-theme="parchment"] .reset-btn,
-html[data-theme="forest"] .reset-btn,
 html[data-theme="parchment"] .load-more-btn,
-html[data-theme="forest"] .load-more-btn,
 html[data-theme="parchment"] .modal-nav-btn,
-html[data-theme="forest"] .modal-nav-btn,
-html[data-theme="parchment"] .modal-close,
-html[data-theme="forest"] .modal-close {
+html[data-theme="parchment"] .modal-close {
   background: var(--bg-card-alt);
   color: var(--text-main);
   border-color: var(--border-color);
 }
 
-html[data-theme="parchment"] .gt-sub-warn,
-html[data-theme="forest"] .gt-sub-warn {
+html[data-theme="parchment"] .quick-chip.hot {
+  background: rgba(126, 34, 206, 0.12);
+  border-color: rgba(126, 34, 206, 0.45);
+  color: #6b21a8;
+}
+
+/* 4. Veteran Raid Meta Pills (replace pastel dark-mode colors with crisp light-mode tones) */
+html[data-theme="parchment"] .raid-meta-pill.pink {
+  background: rgba(219, 39, 119, 0.12);
+  border-color: rgba(190, 24, 93, 0.45);
+  color: #9d174d !important;
+}
+
+html[data-theme="parchment"] .raid-meta-pill.rose {
+  background: rgba(225, 29, 72, 0.12);
+  border-color: rgba(190, 18, 60, 0.45);
+  color: #9f1239 !important;
+}
+
+html[data-theme="parchment"] .raid-meta-pill.gold {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(180, 83, 9, 0.48);
+  color: #92400e !important;
+}
+
+/* 5. Life & Gathering Chart (golden items, daily items & pink codex pills) */
+html[data-theme="parchment"] .gt-sub-warn {
   color: var(--accent-rose);
 }
 
-html[data-theme="parchment"] .gt-pink-callout,
-html[data-theme="forest"] .gt-pink-callout {
+html[data-theme="parchment"] .gt-pink-callout {
   background: rgba(219, 39, 119, 0.08);
-  border-color: rgba(219, 39, 119, 0.4);
+  border-color: rgba(190, 24, 93, 0.4);
   color: var(--text-main);
 }
 
-html[data-theme="parchment"] .gt-pink-title,
-html[data-theme="forest"] .gt-pink-title {
-  color: #be185d;
+html[data-theme="parchment"] .gt-pink-title {
+  color: #9d174d;
+}
+
+html[data-theme="parchment"] .gt-pink-pill {
+  background: rgba(219, 39, 119, 0.08);
+  border-color: rgba(190, 24, 93, 0.45);
+  color: #9d174d !important;
+}
+
+html[data-theme="parchment"] .gt-pink-pill.active {
+  background: linear-gradient(135deg, #be185d, #db2777) !important;
+  border-color: #9d174d !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="parchment"] .gt-item-tile.is-golden {
+  background: linear-gradient(160deg, #fef3c7, #f5e1b5);
+  border-color: #d97706;
+}
+
+html[data-theme="parchment"] .gt-item-tile.is-golden .gt-item-name,
+html[data-theme="parchment"] .gt-daily-name {
+  color: #92400e !important;
 }
 
 html[data-theme="parchment"] .gt-pink-path,
-html[data-theme="forest"] .gt-pink-path {
-  color: var(--text-sub);
-}
-
 html[data-theme="parchment"] .gt-skill-note,
-html[data-theme="forest"] .gt-skill-note,
 html[data-theme="parchment"] .gt-daily-tip,
-html[data-theme="forest"] .gt-daily-tip,
-html[data-theme="parchment"] .gt-qa-card p,
-html[data-theme="forest"] .gt-qa-card p {
+html[data-theme="parchment"] .gt-qa-card p {
   color: var(--text-sub);
 }
 
-/* CRITICAL: Keep dark high-contrast backing on Rune Cards, Slot Chips, Alt Cards & Preset 6★/8★ buttons in light themes so in-game 6★ White / 8★ Gold / 8★ Orange / 6★ Pink / 6★ Purple stay 100% legible! */
-html[data-theme="parchment"] .rune-card,
-html[data-theme="parchment"] .alt-card,
-html[data-theme="parchment"] .slot-group-box,
-html[data-theme="parchment"] .alt-target-box {
-  background: #231c1a !important;
-  border-color: #4f3d36 !important;
-  color: #f8f1eb !important;
+html[data-theme="parchment"] .gl-res-head {
+  background: var(--bg-card-alt);
+  border-color: var(--border-color);
 }
 
-html[data-theme="forest"] .rune-card,
-html[data-theme="forest"] .alt-card,
-html[data-theme="forest"] .slot-group-box,
-html[data-theme="forest"] .alt-target-box {
-  background: #142620 !important;
-  border-color: #2f5547 !important;
-  color: #eef7f3 !important;
+/* 6. Crafting Codex selected card */
+html[data-theme="parchment"] .cx-rcp-card.active {
+  background: #f5e6c8;
+  border-color: #b45309;
+  box-shadow: 0 0 0 1px rgba(180, 83, 9, 0.35);
 }
 
-html[data-theme="parchment"] .rune-card .rune-effect-txt,
-html[data-theme="parchment"] .alt-card .rune-effect-txt,
-html[data-theme="parchment"] .alt-target-box div,
-html[data-theme="forest"] .rune-card .rune-effect-txt,
-html[data-theme="forest"] .alt-card .rune-effect-txt,
-html[data-theme="forest"] .alt-target-box div {
-  color: #d6d3d1 !important;
-}
-
-html[data-theme="parchment"] .rune-card .r-tag,
-html[data-theme="forest"] .rune-card .r-tag {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #e2e8f0 !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-html[data-theme="parchment"] .slot-chip,
-html[data-theme="forest"] .slot-chip,
-html[data-theme="parchment"] .sim-btn.preset-6,
-html[data-theme="forest"] .sim-btn.preset-6,
-html[data-theme="parchment"] .sim-btn.preset-8,
-html[data-theme="forest"] .sim-btn.preset-8,
-html[data-theme="parchment"] .build-tab-btn.tier-6,
-html[data-theme="forest"] .build-tab-btn.tier-6,
-html[data-theme="parchment"] .build-tab-btn.tier-8,
-html[data-theme="forest"] .build-tab-btn.tier-8 {
-  background: #1e1b18 !important;
-}
-
-html[data-theme="parchment"] .slot-chip.empty,
-html[data-theme="forest"] .slot-chip.empty {
-  background: rgba(255, 255, 255, 0.05) !important;
-  color: #cbd5e1 !important;
-}
-
-/* Keep in-game rune rarity text crisp inside dark rune boxes & tables on light mode */
-html[data-theme="parchment"] .rune-s6-legend-txt,
-html[data-theme="forest"] .rune-s6-legend-txt {
-  background: #231c1a;
-  padding: 1px 5px;
-  border-radius: 5px;
-}
-
-html[data-theme="parchment"] .rune-card .rune-s6-legend-txt,
-html[data-theme="forest"] .rune-card .rune-s6-legend-txt,
-html[data-theme="parchment"] .slot-chip .rune-s6-legend-txt,
-html[data-theme="forest"] .slot-chip .rune-s6-legend-txt,
-html[data-theme="parchment"] .alt-card .rune-s6-legend-txt,
-html[data-theme="forest"] .alt-card .rune-s6-legend-txt {
-  background: transparent;
-  padding: 0;
-}
-
-/* Fix special dark-pill text inside light mode */
-html[data-theme="parchment"] .p675-cls-pill.picked,
-html[data-theme="forest"] .p675-cls-pill.picked {
+/* 7. 675 Title Planner Pills */
+html[data-theme="parchment"] .p675-cls-pill.picked {
   background: var(--theme-accent-grad);
   color: #ffffff !important;
   border-color: var(--theme-accent-border);
 }
 
-html[data-theme="parchment"] .p675-cls-pill.other-has,
-html[data-theme="forest"] .p675-cls-pill.other-has {
+html[data-theme="parchment"] .p675-cls-pill.other-has {
   color: var(--accent-gold);
   border-color: var(--accent-gold);
+  background: rgba(180, 83, 9, 0.08);
 }
 
-html[data-theme="parchment"] .p675-cls-pill.picked.dup,
-html[data-theme="forest"] .p675-cls-pill.picked.dup {
+html[data-theme="parchment"] .p675-cls-pill.picked.dup {
   background: #be123c;
   color: #ffffff !important;
   border-color: #9f1239;
 }
 
-html[data-theme="parchment"] .gl-res-head,
-html[data-theme="forest"] .gl-res-head {
-  background: var(--bg-card-alt);
-  border-color: var(--border-color);
+/* 8. CRITICAL: Dark Espresso Backing for Rune Cards, Slot Chips, Alt Cards & Star Filter Pills
+      so authentic in-game colors (8★ Gold / 8★ Orange / 6★ White / 6★ Purple / 6★ Pink)
+      stay 100% legible, AND re-scope CSS variables locally so ALL inner text/buttons stay bright! */
+html[data-theme="parchment"] .rune-card,
+html[data-theme="parchment"] .alt-card,
+html[data-theme="parchment"] .slot-group-box,
+html[data-theme="parchment"] .rune-slot-box,
+html[data-theme="parchment"] .alt-target-box {
+  --text-main: #faf0ec;
+  --text-sub: #e7ddd6;
+  --text-muted: #c8bab0;
+  --accent-gold: #fbbf24;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #34d399;
+  --accent-purple: #c084fc;
+  --accent-rose: #fb7185;
+  --accent-orange: #fb923c;
+  --border-color: #57433b;
+  background: #231c1a !important;
+  border-color: #4f3d36 !important;
+  color: #f8f1eb !important;
+}
+
+html[data-theme="parchment"] .rune-card .rune-effect-txt,
+html[data-theme="parchment"] .alt-card .rune-effect-txt,
+html[data-theme="parchment"] .alt-target-box div {
+  color: #e7ddd6 !important;
+}
+
+html[data-theme="parchment"] .rune-card .r-tag,
+html[data-theme="parchment"] .alt-card .r-tag {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+html[data-theme="parchment"] .alt-card .alt-mini-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8f1eb !important;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="parchment"] .alt-card .alt-mini-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38bdf8;
+  color: #ffffff !important;
+}
+
+html[data-theme="parchment"] .slot-chip,
+html[data-theme="parchment"] .sim-btn.preset-6,
+html[data-theme="parchment"] .sim-btn.preset-8,
+html[data-theme="parchment"] .build-tab-btn.tier-6,
+html[data-theme="parchment"] .build-tab-btn.tier-8,
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="6"],
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"] {
+  --text-main: #faf0ec;
+  --text-sub: #e7ddd6;
+  --accent-cyan: #38bdf8;
+  --accent-rose: #fb7185;
+  background: #231c1a !important;
+}
+
+html[data-theme="parchment"] .sim-btn.preset-6,
+html[data-theme="parchment"] .sim-btn.preset-6:hover,
+html[data-theme="parchment"] .build-tab-btn.tier-6,
+html[data-theme="parchment"] .build-tab-btn.tier-6:hover,
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="6"],
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="6"]:hover {
+  color: #ffffff !important;
+  border-color: #94a3b8;
+}
+
+html[data-theme="parchment"] .sim-btn.preset-8,
+html[data-theme="parchment"] .sim-btn.preset-8:hover,
+html[data-theme="parchment"] .build-tab-btn.tier-8,
+html[data-theme="parchment"] .build-tab-btn.tier-8:hover,
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"],
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"]:hover {
+  color: #fb923c !important;
+  border-color: #fb923c;
+}
+
+html[data-theme="parchment"] .sim-btn.preset-6.active,
+html[data-theme="parchment"] .build-tab-btn.tier-6.active {
+  background: #332926 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme="parchment"] .sim-btn.preset-8.active,
+html[data-theme="parchment"] .build-tab-btn.tier-8.active {
+  background: #3a2314 !important;
+  color: #fed7aa !important;
+  border-color: #fb923c !important;
+  box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.45);
+}
+
+html[data-theme="parchment"] .slot-chip.empty {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="parchment"] .slot-chip-act:hover {
+  color: #ffffff !important;
+}
+
+/* Inline rune rarity labels on light parchment surfaces get dark espresso chip backing so true in-game colors stay >8:1 contrast */
+html[data-theme="parchment"] .rune-s8-mythic-txt,
+html[data-theme="parchment"] .rune-s8-legend-txt,
+html[data-theme="parchment"] .rune-s6-legend-txt,
+html[data-theme="parchment"] .rune-s6-elite-txt,
+html[data-theme="parchment"] .rune-s6-unique-txt {
+  background: #231c1a;
+  padding: 1px 6px;
+  border-radius: 5px;
+  display: inline-block;
+  line-height: 1.35;
+}
+
+html[data-theme="parchment"] .rune-card .rune-s8-mythic-txt,
+html[data-theme="parchment"] .rune-card .rune-s8-legend-txt,
+html[data-theme="parchment"] .rune-card .rune-s6-legend-txt,
+html[data-theme="parchment"] .rune-card .rune-s6-elite-txt,
+html[data-theme="parchment"] .rune-card .rune-s6-unique-txt,
+html[data-theme="parchment"] .slot-chip .rune-s8-mythic-txt,
+html[data-theme="parchment"] .slot-chip .rune-s8-legend-txt,
+html[data-theme="parchment"] .slot-chip .rune-s6-legend-txt,
+html[data-theme="parchment"] .slot-chip .rune-s6-elite-txt,
+html[data-theme="parchment"] .slot-chip .rune-s6-unique-txt,
+html[data-theme="parchment"] .alt-card .rune-s8-mythic-txt,
+html[data-theme="parchment"] .alt-card .rune-s8-legend-txt,
+html[data-theme="parchment"] .alt-card .rune-s6-legend-txt,
+html[data-theme="parchment"] .alt-card .rune-s6-elite-txt,
+html[data-theme="parchment"] .alt-card .rune-s6-unique-txt,
+html[data-theme="parchment"] .rune-slot-box .slot-hd {
+  color: #fbbf24 !important;
+}
+
+html[data-theme="parchment"] .alt-target-box .rune-s8-mythic-txt,
+html[data-theme="parchment"] .alt-target-box .rune-s8-legend-txt,
+html[data-theme="parchment"] .alt-target-box .rune-s6-legend-txt,
+html[data-theme="parchment"] .alt-target-box .rune-s6-elite-txt,
+html[data-theme="parchment"] .alt-target-box .rune-s6-unique-txt,
+html[data-theme="parchment"] .rune-slot-box .rune-s8-mythic-txt,
+html[data-theme="parchment"] .rune-slot-box .rune-s8-legend-txt,
+html[data-theme="parchment"] .rune-slot-box .rune-s6-legend-txt,
+html[data-theme="parchment"] .rune-slot-box .rune-s6-elite-txt,
+html[data-theme="parchment"] .rune-slot-box .rune-s6-unique-txt {
+  background: transparent;
+  padding: 0;
+  display: inline;
+}
+
+html[data-theme="parchment"] .sim-build-note.tier-6 {
+  border-left-color: #6b553e;
 }
 
 html[data-theme="parchment"] .sim-build-note .star-6-txt,
-html[data-theme="forest"] .sim-build-note .star-6-txt,
-html[data-theme="parchment"] #modalBuildSection .star-6-txt,
-html[data-theme="forest"] #modalBuildSection .star-6-txt {
+html[data-theme="parchment"] #modalBuildSection .star-6-txt {
   color: var(--text-main) !important;
 }
 
 html[data-theme="parchment"] .sim-build-note .star-8-txt,
-html[data-theme="forest"] .sim-build-note .star-8-txt,
-html[data-theme="parchment"] #modalBuildSection .star-8-txt,
-html[data-theme="forest"] #modalBuildSection .star-8-txt {
+html[data-theme="parchment"] #modalBuildSection .star-8-txt {
   color: var(--accent-gold) !important;
 }

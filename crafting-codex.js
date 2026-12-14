@@ -313,7 +313,7 @@
           const need = ing.q * craftBatches;
           return '<div class="cx-ing-row">' +
             '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-              '<strong style="color:#fff;">' + esc(ing.n) + '</strong>' +
+              '<strong style="color:var(--text-main);">' + esc(ing.n) + '</strong>' +
               '<span class="cx-qty-badge">× ' + need + '</span>' +
             '</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
@@ -359,7 +359,7 @@
             '<div class="cx-detail-head">' +
               '<div>' +
                 '<span class="r-tag" style="margin-right:6px;">' + esc(selRcp.catLabel + '・' + selRcp.sub) + '</span>' +
-                '<strong style="color:#fff;font-size:1.06rem;">' + esc(selRcp.name) + '</strong> ' +
+                '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(selRcp.name) + '</strong> ' +
                 '<span class="hl-gold" style="font-size:0.9rem;">× ' + totalOut + '</span>' +
                 '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">' +
                   '設施：' + esc(selRcp.fac || selRcp.sub) +
@@ -371,7 +371,7 @@
               '<div class="cx-batch-ctrl">' +
                 '<span style="font-size:0.78rem;color:var(--text-sub);font-weight:700;">製作批數：</span>' +
                 [1, 5, 10].map(v =>
-                  '<button type="button" class="p675-qbtn' + (craftBatches === v ? ' active' : '') + '" data-cx-batch="' + v + '" style="' + (craftBatches === v ? 'background:rgba(56,189,248,0.28);color:#fff;border-color:var(--accent-cyan);' : '') + '">×' + v + '</button>'
+                  '<button type="button" class="p675-qbtn' + (craftBatches === v ? ' active' : '') + '" data-cx-batch="' + v + '">×' + v + '</button>'
                 ).join('') +
                 '<input type="number" id="cxBatchInput" class="p675-lvl-input" style="width:58px;" min="1" max="999" value="' + craftBatches + '" aria-label="自訂批數" />' +
               '</div>' +
@@ -430,7 +430,7 @@
               const isSel = selRcp && r.id === selRcp.id;
               return '<button type="button" class="cx-rcp-card' + (isSel ? ' active' : '') + '" data-cx-pick-rcp="' + esc(r.id) + '">' +
                 '<div class="cx-rcp-top">' +
-                  '<strong style="color:#fff;font-size:0.9rem;">' + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
+                  '<strong style="color:var(--text-main);font-size:0.9rem;">' + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
                   '<span class="r-tag">' + esc(r.catLabel) + '</span>' +
                 '</div>' +
                 '<div class="cx-rcp-meta">' + esc(r.fac || r.sub) + (r.time ? '・' + esc(r.time) : '') + '</div>' +
@@ -559,7 +559,7 @@
                 const r = u.recipe;
                 return '<button type="button" class="cx-rev-item" data-cx-go-prod="' + esc(norm(r.name)) + '">' +
                   '<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;">' +
-                    '<strong style="color:#fff;font-size:0.86rem;">' + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
+                    '<strong style="color:var(--text-main);font-size:0.86rem;">' + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
                     '<span class="cx-qty-badge">耗此料 ×' + u.qty + '</span>' +
                   '</div>' +
                   '<div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">' + esc(r.fac || r.sub) + '</div>' +
@@ -574,7 +574,7 @@
           '<div class="cx-detail-head">' +
             '<div>' +
               '<span class="r-tag" style="margin-right:6px;">🔄 材料反向查詢</span>' +
-              '<strong style="color:#fff;font-size:1.06rem;">' + esc(matName) + '</strong> ' +
+              '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(matName) + '</strong> ' +
               '<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">共可用於 ' + uses.length + ' 種配方' + (bUses.length ? ' ＋ ' + bUses.length + ' 處以物易物' : '') + '</span>' +
             '</div>' +
             (isCraftable ? '<button type="button" class="sim-btn primary" style="min-height:34px;padding:5px 11px;font-size:0.78rem;" data-cx-go-prod="' + esc(selectedMatNorm) + '">📦 看「' + esc(matName) + '」怎麼製作 →</button>' : '') +

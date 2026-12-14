@@ -7,6 +7,9 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" />
   <style>
     :root {
       --bg-body: #0b1120;
@@ -34,11 +37,15 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
       line-height: 1.65;
       padding: 14px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
     }
 
     .container {
@@ -2775,7 +2782,7 @@
     (function () {
       try {
         var saved = localStorage.getItem('mabi_s1_theme_v1');
-        var allowed = ['maple', 'parchment', 'forest', 'astral', 'obsidian', 'classic'];
+        var allowed = ['maple', 'parchment', 'obsidian'];
         document.documentElement.setAttribute('data-theme', allowed.indexOf(saved) >= 0 ? saved : 'maple');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'maple');
@@ -2791,17 +2798,14 @@
         <span class="theme-bar-lbl">🎨 網頁風格：</span>
         <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅酒館</button>
         <button type="button" class="theme-btn" data-set-theme="parchment">📜 古羊皮卷</button>
-        <button type="button" class="theme-btn" data-set-theme="forest">🌿 晨光森系</button>
-        <button type="button" class="theme-btn" data-set-theme="astral">🔮 星月神殿</button>
         <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 極簡曜石</button>
-        <button type="button" class="theme-btn" data-set-theme="classic">🌊 經典深海</button>
       </div>
       <div class="badge-row">
         <span class="badge badge-s1">S1 第一賽季</span>
         <span class="badge badge-src">新手 7 天完整上手</span>
         <span class="badge badge-count">全 20 職業點擊深度解析</span>
-        <span class="badge badge-new">NEW 🎨 6大風格自由切換｜📖 雙向配方＆材料圖鑑（262筆）</span>
-        <span class="badge badge-ver">v8.1</span>
+        <span class="badge badge-new">NEW 🎨 3大精選風格｜📖 雙向配方＆材料圖鑑（262筆）</span>
+        <span class="badge badge-ver">v8.2</span>
       </div>
       <h1>《瑪奇 Mobile》每日必做 × 新手老手深淵 × 全 20 職符文站</h1>
       <p>專為玩家與開荒好友設計：打開即清每日清單，涵蓋新手避坑、老手巴里深淵／團本攻略、生活掛機採集、全 20 職深度流派、563 顆 8★／6★ 符文配裝與 262 筆雙向配方材料圖鑑。</p>
@@ -2812,7 +2816,8 @@
           <button type="button" class="ver-log-toggle" id="verLogToggle">↕ 展開更多</button>
         </div>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v8.1</span><span class="ver-date">12/14</span><span>頁首新增「🎨 6 大風格自由切換」（🍁楓紅酒館、📜古羊皮卷、🌿晨光森系、🔮星月神殿、🖤極簡曜石、🌊經典深海），自動記憶偏好並保留淺色模式下符文品階高對比顯示！</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v8.2</span><span class="ver-date">12/14</span><span>精簡網頁風格為「🍁楓紅酒館／📜古羊皮卷／🖤極簡曜石」三款；全站導入「Noto Sans TC 思源黑體」，並全面巡檢修正古羊皮卷淺色模式下所有文字與按鈕對比度（含城鎮色標、符文星級字色、職業彈窗槽位、篩選鈕、團本標籤與圖鑑標題）。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v8.1</span><span class="ver-date">12/14</span><span>頁首新增自由切換網頁風格功能，自動記憶偏好並保留淺色模式下符文品階高對比顯示。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.0</span><span class="ver-date">12/14</span><span>新增第 7 主分頁「📖 配方＆材料圖鑑」：完整導入 262 筆台版全加工／全料理／全製藥／多用途工具配方，支援「查成品（自動遞迴展開最底層原料＋批數試算）」、「查材料（反查全部用途＋以物易物）」與一鍵跳轉採集點！</span></li>
           <li class="ver-log-item"><span class="ver-pill">v7.9</span><span class="ver-date">12/14</span><span>頁首新增可滾輪滑動版本紀錄小視窗；「互動採集材料速查器」擴充至 35 細項（新增魔力藥草、貝殼獨立項、5 大釣魚專點、隕鐵慢速坐騎避坑＆採礦等級門檻）。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v7.8</span><span class="ver-date">12/14</span><span>高 CP 以物易物兩張表全面統一「同城鎮統一色標」並加附色標對照條，方便同城一次跑點。</span></li>
@@ -3201,7 +3206,7 @@
           <span class="hl-orange">● 班克爾</span>
           <span class="hl-rose">● 萊爾特丘陵</span>
           <span class="hl-purple">● 艾明馬夏</span>
-          <span style="color:#e2e8f0;font-weight:700;">● 山米爾臨時營地</span>
+          <span style="color:var(--text-main);font-weight:700;">● 山米爾臨時營地</span>
         </div>
 
         <h3 style="color:var(--accent-gold);margin-bottom:8px;font-size:0.96rem;">💎 一、每日／每週必換關鍵物資（聖水・礦錠・硬軟木・設計圖）</h3>
@@ -3253,7 +3258,7 @@
                 <td>每週必換額外 10 罐聖水，後期解咒需求極大！</td>
               </tr>
               <tr>
-                <td><strong style="color:#e2e8f0;">山米爾臨時營地｜伊萊恩</strong></td>
+                <td><strong style="color:var(--text-main);">山米爾臨時營地｜伊萊恩</strong></td>
                 <td>最高級原木+（雷擊木）×100</td>
                 <td><strong>堅硬原木 或 柔軟原木 ×3</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日每角色獨立！</span></td>
                 <td>硬木／軟木極難刷，老手最推保底換法，開分身每天每角都能各換一次！</td>
@@ -4360,7 +4365,7 @@
     </section>
 
     <div class="footer">
-      v8.1 6大風格自由切換 × 雙向配方＆材料圖鑑（262筆）× 每日以物易物 × 老手團本深淵 × 全 20 職符文｜
+      v8.2 3大精選風格（思源黑體）× 雙向配方＆材料圖鑑（262筆）× 每日以物易物 × 老手團本深淵 × 全 20 職符文｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 查看完整參考資料來源（SOURCES.md）</a><br>
       資料整合自 Nexon 台／韓官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 韓服資料與巴哈姆特；配裝器與能力值計算介面致敬參考「飯飯的魔法小屋」
     </div>
@@ -4392,11 +4397,11 @@
   <script src="./crafting-data.js"></script>
   <script src="./crafting-codex.js"></script>
   <script>
-    // 0. Multi-Theme Switcher (6 Styles, persisted in localStorage)
+    // 0. Multi-Theme Switcher (3 Curated Styles, persisted in localStorage)
     const THEME_STORAGE_KEY = 'mabi_s1_theme_v1';
     const themeBtns = document.querySelectorAll('[data-set-theme]');
     function applySiteTheme(themeId, persist = true) {
-      const allowed = ['maple', 'parchment', 'forest', 'astral', 'obsidian', 'classic'];
+      const allowed = ['maple', 'parchment', 'obsidian'];
       const chosen = allowed.includes(themeId) ? themeId : 'maple';
       document.documentElement.setAttribute('data-theme', chosen);
       themeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-set-theme') === chosen));
@@ -4616,7 +4621,7 @@
 
       const specHtml = specials.length
         ? '<strong>未計入百分比的關鍵機能效果：</strong><ul class="clean-list" style="margin-top:5px;">' +
-            specials.map(s => '<li><strong style="color:#fff;">' + escapeHtml(s.name) + '</strong>：' + escapeHtml(s.text) + '</li>').join('') +
+            specials.map(s => '<li><strong style="color:var(--text-main);">' + escapeHtml(s.name) + '</strong>：' + escapeHtml(s.text) + '</li>').join('') +
           '</ul>'
         : '<span style="color:var(--text-muted);">暫無額外未計入之機能效果。</span>';
 
@@ -4760,7 +4765,7 @@
         '<h3>🎯 推薦流派＆ 10 槽配裝（含 <span class="rune-s8-mythic-txt">8★金神話</span>／<span class="rune-s8-legend-txt">8★橘傳說</span> ＆ <span class="rune-s6-legend-txt">6★白傳說過渡</span>）</h3>' +
         switcherHtml +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
-          '<div><strong style="color:#fff;font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
+          '<div><strong style="color:var(--text-main);font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
           '<button type="button" class="sim-btn primary" id="modalLoadToSim" style="min-height:34px;padding:5px 11px;font-size:0.79rem;">🧪 帶入配裝器自由微調 →</button>' +
         '</div>' +
         '<div class="rune-slot-grid">' +
@@ -5616,7 +5621,7 @@
         const hint = (altScope === 'box6' && altTargetSlot === 'accessory' && simClassId === 'dark-wizard')
           ? '暗黑術士為 S1 新職，無舊 S0 6★ 傳說專屬飾品；請點上方「全部（8★＋6★）」查看共通 6★ 獨特戒或 S1 8★ 專屬飾品！'
           : '目前篩選條件下無符合的可替換符文，請點「重設篩選」、放寬星級／賽季範圍或減少屬性標籤。';
-        altPanelResults.innerHTML = '<div style="padding:14px;color:var(--text-muted);font-size:0.83rem;text-align:center;background:rgba(11,17,32,0.55);border-radius:10px;">' + hint + '</div>';
+        altPanelResults.innerHTML = '<div style="padding:14px;color:var(--text-muted);font-size:0.83rem;text-align:center;background:var(--bg-inner);border:1px dashed var(--border-color);border-radius:10px;">' + hint + '</div>';
         return;
       }
 
@@ -6416,7 +6421,7 @@
                 : '<span style="font-size:0.72rem;color:var(--accent-emerald);font-weight:700;">✓ 獨立採計 +' + lvl + ' 等</span>';
               return '<div class="p675-row' + (isDup ? ' is-dup' : '') + '">' +
                 '<div class="p675-row-top">' +
-                  '<strong style="color:#fff;font-size:0.86rem;">' + escapeHtml(cls.name) + ' <span style="font-size:0.73rem;color:var(--text-muted);font-weight:600;">' + escapeHtml(cls.famLabel.split('｜')[0]) + '</span></strong>' +
+                  '<strong style="color:var(--text-main);font-size:0.86rem;">' + escapeHtml(cls.name) + ' <span style="font-size:0.73rem;color:var(--text-muted);font-weight:600;">' + escapeHtml(cls.famLabel.split('｜')[0]) + '</span></strong>' +
                   '<button type="button" class="slot-chip-act del" data-p675-remove="' + escapeHtml(cid) + '">移除</button>' +
                 '</div>' +
                 '<div class="p675-row-ctrl">' +
@@ -6434,7 +6439,7 @@
 
       panelEl.innerHTML =
         '<div class="p675-char-head">' +
-          '<strong style="color:#fff;font-size:0.93rem;">正在規劃：' + escapeHtml(activeChar.name) + '（點下方職業按鈕開關，預設新增為 Lv.35）</strong>' +
+          '<strong style="color:var(--text-main);font-size:0.93rem;">正在規劃：' + escapeHtml(activeChar.name) + '（點下方職業按鈕開關，預設新增為 Lv.35）</strong>' +
           delBtnHtml +
         '</div>' +
         '<div class="p675-picker-grid">' + pickerHtml + '</div>' +
