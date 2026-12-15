@@ -250,16 +250,20 @@
         '<button type="button" class="cx-mode-btn active" data-cx-mode="product">📦 查成品：這東西需要什麼材料？</button>' +
         '<button type="button" class="cx-mode-btn" data-cx-mode="material">🔄 查材料：我這材料能做什麼？</button>' +
       '</div>' +
-      '<div class="cx-search-row">' +
-        '<input type="text" id="cxSearchInput" class="search-box" style="margin-bottom:0;font-size:16px;" placeholder="🔍 搜尋成品或材料名稱（例：合金鋼錠、奶油醬牛排、鐵礦石、牛奶、暴擊秘藥）..." aria-label="搜尋配方或材料" />' +
+      '<div class="cx-search-row" style="display:flex;gap:6px;align-items:center;">' +
+        '<input type="text" id="cxSearchInput" class="search-box" style="margin-bottom:0;font-size:16px;flex:1 1 auto;" placeholder="🔍 輸入成品或材料即時顯示詳情（例：合金鋼錠、奶油醬牛排、鐵礦石、暴擊秘藥）..." aria-label="搜尋配方或材料" />' +
+        '<button type="button" id="cxClearSearchBtn" class="reset-btn" style="display:none;min-height:38px;padding:0 11px;white-space:nowrap;" aria-label="清除搜尋">✕ 清除</button>' +
       '</div>' +
       '<div id="cxQuickPills" class="alt-quick-chips" style="margin-top:8px;"></div>' +
       '<div id="cxDynamicBody"></div>';
 
     const modeBtns = root.querySelectorAll('[data-cx-mode]');
     const searchInp = document.getElementById('cxSearchInput');
+    const clearSearchBtn = document.getElementById('cxClearSearchBtn');
     const quickPillsEl = document.getElementById('cxQuickPills');
     const dynBody = document.getElementById('cxDynamicBody');
+    let autoSelectBestOnSearch = false;
+    let isComposing = false;
 
     function jumpToGatherItem(catId, itemId) {
       if (typeof window.switchSection === 'function') {
@@ -282,9 +286,18 @@
       }, 60);
     }
 
+    function clearSearchState() {
+      searchKw = '';
+      if (searchInp) searchInp.value = '';
+      if (clearSearchBtn) clearSearchBtn.style.display = 'none';
+    }
+
     function selectProductByNorm(nKey) {
       const rcp = pickPrimaryRecipe(nKey);
       if (!rcp) return;
+      if (searchKw && !norm(rcp.name).toLowerCase().includes(norm(searchKw).toLowerCase())) {
+        clearSearchState();
+      }
       mode = 'product';
       selectedRecipeId = rcp.id;
       craftBatches = 1;
@@ -295,6 +308,10 @@
     }
 
     function selectMaterialByNorm(nKey) {
+      const mDisp = displayNameByNorm[nKey] || nKey;
+      if (searchKw && !norm(mDisp).toLowerCase().includes(norm(searchKw).toLowerCase())) {
+        clearSearchState();
+      }
       mode = 'material';
       selectedMatNorm = nKey;
       modeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cx-mode') === 'material'));
@@ -321,10 +338,64 @@
     }
 
     function renderProductMode() {
-      const selRcp = recipes.find(r => r.id === selectedRecipeId) || recipes[0];
+      // 1. Filter & rank recipes FIRST so search input immediately updates the top detail card
+      const kw = norm(searchKw).toLowerCase();
+      const catPool = recipes.filter(r => catFilter === 'all' || r.cat === catFilter);
+      const subNames = [...new Set(catPool.map(r => r.sub))];
+      if (subFilter !== 'all' && !subNames.includes(subFilter)) subFilter = 'all';
+
+      let filtered = catPool.filter(r => {
+        if (subFilter !== 'all' && r.sub !== subFilter) return false;
+        if (kw) {
+          const blob = norm(r.name + ' ' + r.catLabel + ' ' + r.sub + ' ' + r.fac + ' ' + r.ings.map(i => i.n).join(' ')).toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      if (kw && filtered.length > 1) {
+        const rankScore = r => {
+          const rn = norm(r.name).toLowerCase();
+          if (rn === kw) return 0;
+          if (rn.startsWith(kw)) return 1;
+          if (rn.includes(kw)) return 2;
+          return 3;
+        };
+        filtered = filtered.slice().sort((a, b) => rankScore(a) - rankScore(b));
+      }
+
+      // Auto-sync top detail box when searching (so user sees instant material breakdown without scrolling)
+      let selRcp = null;
+      if (kw) {
+        if (filtered.length > 0) {
+          const curInFiltered = filtered.find(r => r.id === selectedRecipeId);
+          if (autoSelectBestOnSearch || !curInFiltered) {
+            if (selectedRecipeId !== filtered[0].id) craftBatches = 1;
+            selectedRecipeId = filtered[0].id;
+            selRcp = filtered[0];
+          } else {
+            selRcp = curInFiltered;
+          }
+        }
+      } else {
+        selRcp = recipes.find(r => r.id === selectedRecipeId) || recipes[0];
+      }
+      autoSelectBestOnSearch = false;
+
       const selNorm = selRcp ? norm(selRcp.name) : '';
       const altRecipes = selRcp ? (recipesByNormProd[selNorm] || []) : [];
       const barterHits = selRcp ? (barterByNormMat[selNorm] || []) : [];
+
+      // Compact inline candidate bar when search matches multiple recipes
+      const searchMatchBar = (kw && filtered.length > 1)
+        ? '<div class="alt-quick-chips" style="margin-top:8px;">' +
+            '<span class="pill-group-lbl" style="align-self:center;">搜尋結果（' + filtered.length + ' 筆，點擊切換）：</span>' +
+            filtered.slice(0, 10).map(r =>
+              '<button type="button" class="alt-quick-btn' + (selRcp && r.id === selRcp.id ? ' active' : '') + '" data-cx-pick-rcp="' + esc(r.id) + '">' + esc(r.name) + '</button>'
+            ).join('') +
+            (filtered.length > 10 ? '<span style="font-size:0.75rem;color:var(--text-muted);align-self:center;">…其餘見下方清單</span>' : '') +
+          '</div>'
+        : '';
 
       let detailHtml = '';
       if (selRcp) {
@@ -374,12 +445,13 @@
 
         const barterBanner = barterHits.length
           ? '<div class="callout tip" style="margin-top:9px;margin-bottom:0;padding:8px 11px;">' +
-              '<strong>🔄 此成品可用於高 CP 以物易物：</strong>' +
+              '<strong>🔄 此成品可用於高性價比以物易物：</strong>' +
               barterHits.map(b => '<span style="display:inline-block;margin-right:10px;"><strong>' + esc(b.npc) + '</strong>：交 ×' + b.qty + ' → ' + esc(b.get) + '</span>').join('') +
             '</div>'
           : '';
 
         detailHtml =
+          searchMatchBar +
           '<div class="cx-detail-card" id="cxDetailCard">' +
             '<div class="cx-detail-head">' +
               '<div>' +
@@ -415,22 +487,12 @@
             '</div>' +
             barterBanner +
           '</div>';
+      } else if (kw) {
+        detailHtml =
+          '<div class="cx-detail-card" id="cxDetailCard" style="text-align:center;color:var(--text-muted);font-size:0.86rem;">' +
+            '找不到名稱或原料符合「<strong style="color:var(--text-main);">' + esc(searchKw) + '</strong>」的配方；若此項為基礎採集材料，請切換上方「🔄 查材料」模式查詢用途。' +
+          '</div>';
       }
-
-      // Filter list of recipes
-      const kw = norm(searchKw).toLowerCase();
-      const catPool = recipes.filter(r => catFilter === 'all' || r.cat === catFilter);
-      const subNames = [...new Set(catPool.map(r => r.sub))];
-      if (subFilter !== 'all' && !subNames.includes(subFilter)) subFilter = 'all';
-
-      const filtered = catPool.filter(r => {
-        if (subFilter !== 'all' && r.sub !== subFilter) return false;
-        if (kw) {
-          const blob = norm(r.name + ' ' + r.catLabel + ' ' + r.sub + ' ' + r.fac + ' ' + r.ings.map(i => i.n).join(' ')).toLowerCase();
-          if (!blob.includes(kw)) return false;
-        }
-        return true;
-      });
 
       const shown = filtered.slice(0, visibleLimit);
       const remaining = filtered.length - shown.length;
@@ -529,12 +591,41 @@
 
     function renderMaterialMode() {
       const kw = norm(searchKw).toLowerCase();
-      const filteredMats = allMaterials.filter(m => !kw || norm(m.name).toLowerCase().includes(kw));
-
-      // Ensure selectedMatNorm is valid
-      if (!selectedMatNorm || (!recipesByNormIng[selectedMatNorm] && !barterByNormMat[selectedMatNorm])) {
-        selectedMatNorm = filteredMats[0] ? filteredMats[0].normKey : (allMaterials[0] ? allMaterials[0].normKey : '');
+      let filteredMats = allMaterials.filter(m => !kw || norm(m.name).toLowerCase().includes(kw));
+      if (kw && filteredMats.length > 1) {
+        const rankMat = m => {
+          const mn = norm(m.name).toLowerCase();
+          if (mn === kw) return 0;
+          if (mn.startsWith(kw)) return 1;
+          return 2;
+        };
+        filteredMats = filteredMats.slice().sort((a, b) => rankMat(a) - rankMat(b));
       }
+
+      // Auto-sync top material detail box when searching
+      let hasMatResult = true;
+      if (kw) {
+        if (filteredMats.length > 0) {
+          const curInFiltered = filteredMats.some(m => m.normKey === selectedMatNorm);
+          if (autoSelectBestOnSearch || !curInFiltered) {
+            selectedMatNorm = filteredMats[0].normKey;
+          }
+        } else {
+          hasMatResult = false;
+        }
+      } else if (!selectedMatNorm || (!recipesByNormIng[selectedMatNorm] && !barterByNormMat[selectedMatNorm])) {
+        selectedMatNorm = allMaterials[0] ? allMaterials[0].normKey : '';
+      }
+      autoSelectBestOnSearch = false;
+
+      const matMatchBar = (kw && filteredMats.length > 1)
+        ? '<div class="alt-quick-chips" style="margin-top:8px;">' +
+            '<span class="pill-group-lbl" style="align-self:center;">符合材料（' + filteredMats.length + ' 種，點擊切換）：</span>' +
+            filteredMats.slice(0, 10).map(m =>
+              '<button type="button" class="alt-quick-btn' + (m.normKey === selectedMatNorm ? ' active' : '') + '" data-cx-pick-mat="' + esc(m.normKey) + '">' + esc(m.name) + '</button>'
+            ).join('') +
+          '</div>'
+        : '';
 
       const matName = displayNameByNorm[selectedMatNorm] || selectedMatNorm;
       const uses = recipesByNormIng[selectedMatNorm] || [];
@@ -605,20 +696,24 @@
           '</div>'
         ).join('');
 
-      const detailHtml =
-        '<div class="cx-detail-card" id="cxDetailCard">' +
-          '<div class="cx-detail-head">' +
-            '<div>' +
-              '<span class="r-tag" style="margin-right:6px;">🔄 材料反向查詢</span>' +
-              '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(matName) + '</strong> ' +
-              '<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">共可用於 ' + uses.length + ' 種配方' + (bUses.length ? ' ＋ ' + bUses.length + ' 處以物易物' : '') + '</span>' +
+      const detailHtml = hasMatResult
+        ? matMatchBar +
+          '<div class="cx-detail-card" id="cxDetailCard">' +
+            '<div class="cx-detail-head">' +
+              '<div>' +
+                '<span class="r-tag" style="margin-right:6px;">🔄 材料反向查詢</span>' +
+                '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(matName) + '</strong> ' +
+                '<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">共可用於 ' + uses.length + ' 種配方' + (bUses.length ? ' ＋ ' + bUses.length + ' 處以物易物' : '') + '</span>' +
+              '</div>' +
+              (isCraftable ? '<button type="button" class="sim-btn primary" style="min-height:34px;padding:5px 11px;font-size:0.78rem;" data-cx-go-prod="' + esc(selectedMatNorm) + '">📦 看「' + esc(matName) + '」怎麼製作 →</button>' : '') +
             '</div>' +
-            (isCraftable ? '<button type="button" class="sim-btn primary" style="min-height:34px;padding:5px 11px;font-size:0.78rem;" data-cx-go-prod="' + esc(selectedMatNorm) + '">📦 看「' + esc(matName) + '」怎麼製作 →</button>' : '') +
-          '</div>' +
-          gatherBanner +
-          barterHtml +
-          (groupsHtml || '<div style="font-size:0.82rem;color:var(--text-muted);">此材料目前主要用於上述以物易物或任務用途。</div>') +
-        '</div>';
+            gatherBanner +
+            barterHtml +
+            (groupsHtml || '<div style="font-size:0.82rem;color:var(--text-muted);">此材料目前主要用於上述以物易物或任務用途。</div>') +
+          '</div>'
+        : '<div class="cx-detail-card" id="cxDetailCard" style="text-align:center;color:var(--text-muted);font-size:0.86rem;">' +
+            '找不到名稱符合「<strong style="color:var(--text-main);">' + esc(searchKw) + '</strong>」的製作材料；若要查成品需要什麼原料，請切換上方「📦 查成品」模式。' +
+          '</div>';
 
       const shownMats = filteredMats.slice(0, visibleLimit * 2);
       const remMats = filteredMats.length - shownMats.length;
@@ -683,16 +778,33 @@
       btn.addEventListener('click', () => {
         mode = btn.getAttribute('data-cx-mode') === 'material' ? 'material' : 'product';
         visibleLimit = 36;
+        if (norm(searchKw)) autoSelectBestOnSearch = true;
         modeBtns.forEach(b => b.classList.toggle('active', b === btn));
         renderAll();
       });
     });
 
+    function syncSearchFromInput() {
+      searchKw = searchInp.value;
+      if (clearSearchBtn) clearSearchBtn.style.display = searchKw ? 'inline-flex' : 'none';
+      visibleLimit = 36;
+      autoSelectBestOnSearch = true;
+      renderAll();
+    }
+
     if (searchInp) {
+      searchInp.addEventListener('compositionstart', () => { isComposing = true; });
+      searchInp.addEventListener('compositionend', () => { isComposing = false; syncSearchFromInput(); });
       searchInp.addEventListener('input', () => {
-        searchKw = searchInp.value;
-        visibleLimit = 36;
-        renderAll();
+        if (!isComposing) syncSearchFromInput();
+      });
+    }
+
+    if (clearSearchBtn && searchInp) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchInp.value = '';
+        syncSearchFromInput();
+        searchInp.focus();
       });
     }
 
