@@ -454,6 +454,32 @@ html[data-theme="parchment"] .cx-rcp-card.active {
   box-shadow: 0 0 0 1px rgba(180, 83, 9, 0.35);
 }
 
+/* 6b. Rune Affix Guide pills & simulator hint on parchment */
+html[data-theme="parchment"] .affix-pill.top {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(154, 70, 7, 0.48);
+  color: #92400e;
+}
+
+html[data-theme="parchment"] .affix-pill.mid {
+  background: rgba(3, 105, 161, 0.12);
+  border-color: rgba(3, 105, 161, 0.45);
+  color: #0369a1;
+}
+
+html[data-theme="parchment"] .affix-pill.def {
+  background: rgba(20, 108, 52, 0.12);
+  border-color: rgba(20, 108, 52, 0.45);
+  color: #146c34;
+}
+
+html[data-theme="parchment"] .sim-affix-hint {
+  background: #f8f1e4;
+  border-color: var(--border-color);
+  border-left-color: #9a4607;
+  color: var(--text-sub);
+}
+
 /* 7. 675 Title Planner Pills */
 html[data-theme="parchment"] .p675-cls-pill.picked {
   background: var(--theme-accent-grad);
