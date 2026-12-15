@@ -3,22 +3,15 @@
    maple (default) | parchment | obsidian
    ===================================================================== */
 
-/* Theme Switcher Strip in Hero */
+/* Compact Theme Switcher Strip in Hero */
 .theme-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 11px;
-  padding-bottom: 10px;
-  border-bottom: 1px dashed rgba(148, 163, 184, 0.28);
-}
-
-.theme-bar-lbl {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--text-sub);
-  margin-right: 2px;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  border: none;
 }
 
 .theme-btn {
@@ -26,9 +19,9 @@
   color: var(--text-sub);
   border: 1px solid rgba(148, 163, 184, 0.35);
   border-radius: 999px;
-  padding: 4px 11px;
-  min-height: 30px;
-  font-size: 0.76rem;
+  padding: 3px 9px;
+  min-height: 28px;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
