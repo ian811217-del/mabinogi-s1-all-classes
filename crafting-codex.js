@@ -529,12 +529,23 @@
         { k: 'handicraft', title: '🛠️ 可製作工具／實用道具' }
       ];
 
+      function colorizeTowns(htmlStr) {
+        return htmlStr
+          .replace(/山米爾臨時營地|山米爾平原|山米爾/g, m => '<span class="town-samil">' + m + '</span>')
+          .replace(/堤爾克那|提爾克那/g, m => '<span class="town-tir">' + m + '</span>')
+          .replace(/杜加德走廊/g, m => '<span class="town-dugald">' + m + '</span>')
+          .replace(/杜巴頓/g, m => '<span class="town-dunbarton">' + m + '</span>')
+          .replace(/班克爾/g, m => '<span class="town-bangor">' + m + '</span>')
+          .replace(/萊爾特丘陵/g, m => '<span class="town-lairt">' + m + '</span>')
+          .replace(/艾明馬夏/g, m => '<span class="town-emain">' + m + '</span>');
+      }
+
       const gatherBanner = gInfo
         ? '<div class="cx-gather-banner">' +
             '<div>' +
               '<strong style="color:var(--accent-cyan);">📍 推薦採集點（' + esc(gInfo.item.name) + '）：</strong>' +
-              '<span style="color:var(--text-sub);">' + esc(gInfo.item.locations.replace(/\n/g, ' ／ ')) + '</span>' +
-              '<div style="font-size:0.77rem;color:var(--text-muted);margin-top:2px;">掛機追蹤：' + esc(gInfo.item.tracking.replace(/\n/g, ' ／ ')) + '</div>' +
+              '<span style="color:var(--text-sub);">' + colorizeTowns(esc(gInfo.item.locations.replace(/\n/g, ' ／ '))) + '</span>' +
+              '<div style="font-size:0.77rem;color:var(--text-muted);margin-top:2px;">掛機追蹤：' + colorizeTowns(esc(gInfo.item.tracking.replace(/\n/g, ' ／ '))) + '</div>' +
             '</div>' +
             '<button type="button" class="cx-mini-link gather" data-cx-go-gather="' + esc(gInfo.catId) + '::' + esc(gInfo.item.id) + '">👉 看完整採集教學</button>' +
           '</div>'
@@ -544,7 +555,7 @@
         ? '<div class="cx-sub-box" style="margin-bottom:10px;border-left:3px solid var(--accent-gold);">' +
             '<div class="cx-sub-title" style="color:var(--accent-gold);">🔄 高 CP 以物易物 NPC 收購（' + bUses.length + ' 處）</div>' +
             '<ul class="clean-list">' +
-              bUses.map(b => '<li><strong>' + esc(b.npc) + '</strong>：交付 <strong>×' + b.qty + '</strong> → 換取 <strong class="hl-emerald">' + esc(b.get) + '</strong></li>').join('') +
+              bUses.map(b => '<li><strong>' + colorizeTowns(esc(b.npc)) + '</strong>：交付 <strong>×' + b.qty + '</strong> → 換取 <strong class="hl-emerald">' + colorizeTowns(esc(b.get)) + '</strong></li>').join('') +
             '</ul>' +
           '</div>'
         : '';

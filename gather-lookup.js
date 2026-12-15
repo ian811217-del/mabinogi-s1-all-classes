@@ -325,7 +325,7 @@
           name: '生皮／生肉（裝備＆皮革製作剛需）',
           tool: '戰鬥武器＋銀幣（體力）',
           locations: '堤爾克那「狼之森林【一般】」狩獵場；平時路過各城鎮雜貨商（如瓦爾特、麥爾坎）同步掃光限購生皮',
-          tracking: '花銀幣進狼之森林【一般】刷到懲罰時間再出來（解支線可先不交任務刷滿）；中期也可每日找杜巴頓「瓦爾特」用原木音樂盒 ×2 換皮革 ×6',
+          tracking: '花銀幣進狼之森林【一般】刷到懲罰時間再出來（解支線可先不交任務刷滿）；中期強烈推薦每日找杜巴頓「奈麗絲（武器店）」用銅礦石 ×1 換高級生皮 ×1（每日 10 次，1:1 超划算）',
           tips: '生皮屬於狩獵掉落而非生活採集，中後期做高級皮革極缺，記得每日掃雜貨商限購＋有空掛狼森！'
         }
       ]
@@ -348,8 +348,19 @@
         .replace(/"/g, '&quot;');
     }
 
+    function colorizeTowns(htmlStr) {
+      return htmlStr
+        .replace(/山米爾臨時營地|山米爾平原|山米爾/g, m => '<span class="town-samil">' + m + '</span>')
+        .replace(/堤爾克那|提爾克那/g, m => '<span class="town-tir">' + m + '</span>')
+        .replace(/杜加德走廊/g, m => '<span class="town-dugald">' + m + '</span>')
+        .replace(/杜巴頓/g, m => '<span class="town-dunbarton">' + m + '</span>')
+        .replace(/班克爾/g, m => '<span class="town-bangor">' + m + '</span>')
+        .replace(/萊爾特丘陵/g, m => '<span class="town-lairt">' + m + '</span>')
+        .replace(/艾明馬夏/g, m => '<span class="town-emain">' + m + '</span>');
+    }
+
     function fmtMultiline(s) {
-      return esc(s).replace(/\n/g, '<br>');
+      return colorizeTowns(esc(s)).replace(/\n/g, '<br>');
     }
 
     catSel.innerHTML = GATHER_CATEGORIES.map(c =>
