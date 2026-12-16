@@ -1181,6 +1181,7 @@
 
     .alt-card.rune-s8-mythic { border-top: 2px solid rgba(250, 204, 21, 0.85); }
     .alt-card.rune-s8-legend { border-top: 2px solid rgba(251, 146, 60, 0.82); }
+    .alt-card.rune-s7-epic   { border-top: 2px solid rgba(244, 114, 182, 0.88); }
     .alt-card.rune-s6-legend { border-top: 2px solid rgba(255, 255, 255, 0.58); }
     .alt-card.rune-s6-elite  { border-top: 2px solid rgba(192, 132, 252, 0.72); }
     .alt-card.rune-s6-unique { border-top: 2px solid rgba(244, 114, 182, 0.75); }
@@ -1633,6 +1634,7 @@
 
     .rar-mythic   { background: rgba(250, 204, 21, 0.2); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.6); }
     .rar-legend-8 { background: rgba(251, 146, 60, 0.2); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.6); }
+    .rar-epic-7   { background: rgba(244, 114, 182, 0.22); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.65); }
     .rar-legend-6 { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.52); }
     .rar-elite-6  { background: rgba(192, 132, 252, 0.2); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.55); }
     .rar-unique-6 { background: rgba(244, 114, 182, 0.2); color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.55); }
@@ -1641,15 +1643,18 @@
     /* In-game Rune Star & Rarity Color Convention:
        8★ 神話 = 金色 (#fde047)
        8★ 傳說 = 橘色 (#fb923c)
+       7★ 史詩 = 粉色 (#f9a8d4)
        6★ 傳說 = 白色 (#ffffff)
        6★ 精英 = 紫色 (#c084fc)
        6★ 獨特 = 粉紅 (#f472b6) */
     .rune-s8-mythic-txt { color: #fde047 !important; }
     .rune-s8-legend-txt { color: #fb923c !important; }
+    .rune-s7-epic-txt   { color: #f9a8d4 !important; }
     .rune-s6-legend-txt { color: #ffffff !important; }
     .rune-s6-elite-txt  { color: #c084fc !important; }
     .rune-s6-unique-txt { color: #f472b6 !important; }
     .star-6-txt { color: #ffffff !important; }
+    .star-7-txt { color: #f9a8d4 !important; }
     .star-8-txt { color: #fb923c !important; }
     .star-8-mythic-txt { color: #fde047 !important; }
 
@@ -1663,6 +1668,12 @@
       color: #fb923c;
       border-color: rgba(251, 146, 60, 0.65);
       background: rgba(251, 146, 60, 0.13);
+    }
+
+    .slot-chip.rune-s7-epic {
+      color: #f9a8d4;
+      border-color: rgba(244, 114, 182, 0.68);
+      background: rgba(244, 114, 182, 0.15);
     }
 
     .slot-chip.rune-s6-legend {
@@ -1685,12 +1696,18 @@
 
     .rune-card.rune-s8-mythic { border-top: 2px solid rgba(250, 204, 21, 0.85); }
     .rune-card.rune-s8-legend { border-top: 2px solid rgba(251, 146, 60, 0.8); }
+    .rune-card.rune-s7-epic   { border-top: 2px solid rgba(244, 114, 182, 0.82); }
     .rune-card.rune-s6-legend { border-top: 2px solid rgba(255, 255, 255, 0.55); }
     .rune-card.rune-s6-elite  { border-top: 2px solid rgba(192, 132, 252, 0.72); }
     .rune-card.rune-s6-unique { border-top: 2px solid rgba(244, 114, 182, 0.75); }
 
-    .mini-pill-btn[data-rstar="6"] { color: #ffffff; }
-    .mini-pill-btn[data-rstar="8"] { color: #fb923c; }
+    .mini-pill-btn[data-rstar="6"],
+    .mini-pill-btn[data-alt-scope="box6"],
+    .mini-pill-btn[data-alt-scope="star6"] { color: #ffffff; }
+    .mini-pill-btn[data-rstar="7"],
+    .mini-pill-btn[data-alt-scope="star7"] { color: #f9a8d4; }
+    .mini-pill-btn[data-rstar="8"],
+    .mini-pill-btn[data-alt-scope="star8"] { color: #fb923c; }
 
     .sub-filter-bar {
       display: flex;
@@ -2866,7 +2883,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v8.8</span>
+          <span class="ver-pill latest">v8.9</span>
         </div>
         <div class="theme-bar" id="themeBar" role="group" aria-label="切換網頁風格">
           <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
@@ -2877,11 +2894,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v8.8</strong> (12/15) 雙向配方圖鑑搜尋即時連動上方詳情框，新增候選快切列與清除鈕</span>
+          <span class="ver-log-summary">📜 <strong>v8.9</strong> (12/16) 台版暗黑術士官方繁中校對＋符文庫新增全 54 顆 7★ 粉史詩符文（支援 6/7/8★ 替換）</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v8.8</span><span class="ver-date">12/15</span><span>優化雙向配方圖鑑搜尋體驗：打字時即時自動更新上方「直接所需材料／最底層原物料總計」詳情框（查成品與查材料雙模式皆支援），並新增多筆候選快切列、中文輸入法防抖與清除鈕。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v8.9</span><span class="ver-date">12/16</span><span>校對台版暗黑術士全套官方繁中技能與符文譯名（束縛+／地獄+／祭司長+／節制+／無數軌跡／解決者+／大魔法師／掠奪者），符文庫擴充至 625 顆並新增全 54 顆 7★ 粉史詩符文，圖鑑與模擬器皆支援 6★／7★／8★ 篩選替換。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v8.8</span><span class="ver-date">12/15</span><span>優化雙向配方圖鑑搜尋體驗：打字時即時自動更新上方「直接所需材料／最底層原物料總計」詳情框（查成品與查材料雙模式皆支援），並新增多筆候選快切列、中文輸入法防抖與清除鈕。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.7</span><span class="ver-date">12/15</span><span>採集速查器細分至 11 大類 64 項（藥草／蘑菇、收割／鋤地、剪羊毛／日常皆獨立分級），補齊全採集點 Lv.1～30 需求等級與可獲得產物並同步配方圖鑑跳轉。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.6</span><span class="ver-date">12/15</span><span>精簡頁首高度（手機版更新紀錄改為預設收合），全站文案調整為簡潔專業語氣。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.5</span><span class="ver-date">12/15</span><span>統一全站 7 大地區高區辨配色，修正古羊皮卷與各主題低對比元件。</span></li>
@@ -4266,7 +4284,7 @@
         <a href="#s0s1RuneDiff" class="jump-btn" style="text-decoration:none;">📘 S0 → S1 差異</a>
         <a href="#runeAffixGuide" class="jump-btn" style="text-decoration:none;">✨ 符文詞條＆重設稜鏡推薦</a>
         <a href="#runeSimulatorCard" class="jump-btn" style="text-decoration:none;">🧪 10 槽配裝模擬器</a>
-        <a href="#runeLibraryCard" class="jump-btn" style="text-decoration:none;">📖 563 顆符文圖鑑</a>
+        <a href="#runeLibraryCard" class="jump-btn" style="text-decoration:none;">📖 625 顆符文圖鑑</a>
       </div>
 
       <div class="card" id="s0s1RuneDiff">
@@ -4283,7 +4301,7 @@
             <tr>
               <td><strong class="hl-emerald">遊戲內字體顏色</strong></td>
               <td><strong class="rune-s6-legend-txt">6★ 傳說＝白色字體</strong>（<strong class="rune-s6-unique-txt">6★ 獨特＝粉紅字</strong>）：遊戲內 S0 舊 6★ 傳說以白字顯示，一眼區分舊季符文。</td>
-              <td><strong class="rune-s8-mythic-txt">8★ 神話＝金色字體</strong>、<strong class="rune-s8-legend-txt">8★ 傳說＝橘色字體</strong>、<strong class="rune-s6-elite-txt">6★ 精英＝紫色字體</strong>；下方配裝模擬器與符文圖鑑皆 <strong>100% 同步遊戲內配色</strong>！</td>
+              <td><strong class="rune-s8-mythic-txt">8★ 神話＝金色字體</strong>、<strong class="rune-s8-legend-txt">8★ 傳說＝橘色字體</strong>、<strong class="rune-s7-epic-txt">7★ 史詩＝粉色字體</strong>、<strong class="rune-s6-elite-txt">6★ 精英＝紫色字體</strong>；下方配裝模擬器與符文圖鑑皆同步遊戲內配色。</td>
             </tr>
             <tr>
               <td><strong class="hl-gold">星級與品階上限</strong></td>
@@ -4456,8 +4474,8 @@
       </div>
 
       <div class="card" id="runeLibraryCard">
-        <h2>📖 全量 8★ ＆ 6★ 符文圖鑑（共 563 顆）</h2>
-        <input type="text" id="runeSearchInput" class="search-box" placeholder="🔍 搜尋符文名稱或效果（例：冷卻、暴擊、追擊、護盾、覺醒）..." aria-label="搜尋符文名稱或效果" />
+        <h2>📖 全量 8★・7★・6★ 符文圖鑑（共 625 顆）</h2>
+        <input type="text" id="runeSearchInput" class="search-box" placeholder="🔍 搜尋符文名稱或效果（例：冷卻、暴擊、追擊、束縛、地獄、解決者）..." aria-label="搜尋符文名稱或效果" />
 
         <div class="filter-tabs" id="runeSlotTabs" style="margin-bottom:10px;">
           <button type="button" class="tab-btn active" data-rslot="weapon">🗡️ 武器</button>
@@ -4469,8 +4487,9 @@
         <div class="sub-filter-bar">
           <div class="pill-group" id="runeStarTabs">
             <span class="pill-group-lbl">星級：</span>
-            <button type="button" class="mini-pill-btn active" data-rstar="all">全部（8★＋6★）</button>
+            <button type="button" class="mini-pill-btn active" data-rstar="all">全部（8★＋7★＋6★）</button>
             <button type="button" class="mini-pill-btn" data-rstar="8">★8 金神話／橘傳說</button>
+            <button type="button" class="mini-pill-btn" data-rstar="7">★7 粉史詩</button>
             <button type="button" class="mini-pill-btn" data-rstar="6">★6 白傳說／紫精英</button>
           </div>
           <div class="pill-group" id="runeSeasonTabs">
@@ -4518,7 +4537,7 @@
     </section>
 
     <div class="footer">
-      《瑪奇 Mobile》S1 攻略資料庫 v8.8｜
+      《瑪奇 Mobile》S1 攻略資料庫 v8.9｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 參考資料來源（SOURCES.md）</a><br>
       資料彙整自 Nexon 官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 與巴哈姆特；配裝介面參考「飯飯的魔法小屋」
     </div>
@@ -4724,6 +4743,7 @@
       if (!r) return 'rune-s6-legend';
       if (r.star === 8 && r.rarity === '神話') return 'rune-s8-mythic'; // 8★ 神話：金色
       if (r.star === 8) return 'rune-s8-legend';                        // 8★ 傳說：橘色
+      if (r.star === 7 || r.rarity === '史詩') return 'rune-s7-epic';   // 7★ 史詩：粉色
       if (r.rarity === '精英') return 'rune-s6-elite';                  // 6★ 精英：紫色
       if (r.rarity === '獨特') return 'rune-s6-unique';                 // 6★ 獨特：粉紅
       return 'rune-s6-legend';                                          // 6★ 傳說：白色
@@ -4734,6 +4754,7 @@
       const star = (runeOrRarity && typeof runeOrRarity === 'object') ? runeOrRarity.star : starOpt;
       if (rarity === '神話') return 'rar-mythic';
       if (rarity === '傳說') return (star === 6) ? 'rar-legend-6' : 'rar-legend-8';
+      if (rarity === '史詩' || star === 7) return 'rar-epic-7';
       if (rarity === '獨特') return 'rar-unique-6';
       return 'rar-elite-6';
     }
@@ -5306,6 +5327,7 @@
         const isProto = c.name.includes('原型');
         if (scope === 'box6' && !(c.star === 6 && c.season === 'S0' && c.rarity === '傳說' && !isProto)) return;
         if (scope === 'star6' && c.star !== 6) return;
+        if (scope === 'star7' && c.star !== 7) return;
         if (scope === 'star8' && c.star !== 8) return;
 
         let score = 0;
@@ -5315,7 +5337,7 @@
         const cBase = c.name.replace(/\+$/, '').replace(/\(原型\)$/, '');
         if (cBase === tBase) {
           score += 75;
-          reasons.push(c.star > targetRune.star ? '同系列 ★8 進階版' : (c.star < targetRune.star ? '同系列 ★6 平替版' : '同系列變體'));
+          reasons.push(c.star > targetRune.star ? '同系列 ★' + c.star + ' 進階版' : (c.star < targetRune.star ? '同系列 ★' + c.star + ' 平替版' : '同系列變體'));
         }
 
         // Stat overlap
@@ -5486,7 +5508,9 @@
 
       const target = getSlotTargetRune(safeSlot, safeIdx);
       altMode = target ? 'similar' : 'filter';
-      altScope = (target && target.star === 6) ? 'box6' : 'all';
+      if (wasClosed) {
+        altScope = (target && target.star === 6) ? 'box6' : (target && target.star === 7) ? 'star7' : 'all';
+      }
       altSeason = 'all';
       altSelectedTags.clear();
       altSearchKw = '';
@@ -5572,6 +5596,7 @@
       const isProto = r.name.includes('原型');
       if (altScope === 'box6' && !(r.star === 6 && r.season === 'S0' && r.rarity === '傳說' && !isProto)) return false;
       if (altScope === 'star6' && r.star !== 6) return false;
+      if (altScope === 'star7' && r.star !== 7) return false;
       if (altScope === 'star8' && r.star !== 8) return false;
       if (altSeason !== 'all' && r.season !== altSeason) return false;
 
@@ -5606,7 +5631,7 @@
           .filter(item => matchesAltCandidateFilters(item.rune));
       }
 
-      const rarRank = { '神話': 4, '傳說': 3, '獨特': 2, '精英': 1 };
+      const rarRank = { '神話': 5, '傳說': 4, '史詩': 3, '獨特': 2, '精英': 1 };
       const pool = runeList
         .filter(c => {
           if (c.slot !== slot) return false;
@@ -5716,10 +5741,11 @@
 
       // 2. Filter controls (mode + scope + season + defect + attribute tags)
       const scopeBtns = [
-        { k: 'all', lbl: '全部（8★＋6★）' },
-        { k: 'box6', lbl: '📦 僅 6★ 傳說（白字自選箱）' },
-        { k: 'star6', lbl: '★6 全部（白／紫／粉）' },
-        { k: 'star8', lbl: '★8 全部（金神話＋橘傳說）' }
+        { k: 'all', lbl: '全部（8★＋7★＋6★）' },
+        { k: 'star8', lbl: '★8（金神話／橘傳說）' },
+        { k: 'star7', lbl: '★7 粉史詩' },
+        { k: 'box6', lbl: '📦 僅 6★ 白傳說（自選箱）' },
+        { k: 'star6', lbl: '★6 全部（白／紫／粉）' }
       ];
       const seasonBtns = [
         { k: 'all', lbl: '全部' },
@@ -5774,9 +5800,7 @@
         : 0;
 
       if (ranked.length === 0) {
-        const hint = (altScope === 'box6' && altTargetSlot === 'accessory' && simClassId === 'dark-wizard')
-          ? '暗黑術士為 S1 新職，無舊 S0 6★ 傳說專屬飾品；請點上方「全部（8★＋6★）」查看共通 6★ 獨特戒或 S1 8★ 專屬飾品！'
-          : '目前篩選條件下無符合的可替換符文，請點「重設篩選」、放寬星級／賽季範圍或減少屬性標籤。';
+        const hint = '目前篩選條件下無符合的可替換符文，請點「重設篩選」、放寬星級／賽季範圍或減少屬性標籤。';
         altPanelResults.innerHTML = '<div style="padding:14px;color:var(--text-muted);font-size:0.83rem;text-align:center;background:var(--bg-inner);border:1px dashed var(--border-color);border-radius:10px;">' + hint + '</div>';
         return;
       }
@@ -6150,7 +6174,7 @@
       ).filter(matchesStarAndSeason);
 
       // Sort: 8★ first, S1 first, 神話 > 傳說 > 獨特 > 精英
-      const rarRank = { '神話': 4, '傳說': 3, '獨特': 2, '精英': 1 };
+      const rarRank = { '神話': 5, '傳說': 4, '史詩': 3, '獨特': 2, '精英': 1 };
       pool.sort((a, b) =>
         (b.star - a.star) ||
         (a.season === b.season ? 0 : (a.season === 'S1' ? -1 : 1)) ||

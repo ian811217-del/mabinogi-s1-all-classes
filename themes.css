@@ -630,7 +630,12 @@ html[data-theme="parchment"] .sim-btn.preset-8,
 html[data-theme="parchment"] .build-tab-btn.tier-6,
 html[data-theme="parchment"] .build-tab-btn.tier-8,
 html[data-theme="parchment"] .mini-pill-btn[data-rstar="6"],
-html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"] {
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="7"],
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="box6"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star6"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star7"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star8"] {
   --text-main: #faf0ec;
   --text-sub: #e7ddd6;
   --accent-cyan: #38bdf8;
@@ -638,12 +643,24 @@ html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"] {
   background: #231c1a !important;
 }
 
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="7"],
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="7"]:hover,
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star7"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star7"]:hover {
+  color: #f9a8d4 !important;
+  border-color: #f472b6;
+}
+
 html[data-theme="parchment"] .sim-btn.preset-6,
 html[data-theme="parchment"] .sim-btn.preset-6:hover,
 html[data-theme="parchment"] .build-tab-btn.tier-6,
 html[data-theme="parchment"] .build-tab-btn.tier-6:hover,
 html[data-theme="parchment"] .mini-pill-btn[data-rstar="6"],
-html[data-theme="parchment"] .mini-pill-btn[data-rstar="6"]:hover {
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="6"]:hover,
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="box6"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="box6"]:hover,
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star6"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star6"]:hover {
   color: #ffffff !important;
   border-color: #94a3b8;
 }
@@ -653,7 +670,9 @@ html[data-theme="parchment"] .sim-btn.preset-8:hover,
 html[data-theme="parchment"] .build-tab-btn.tier-8,
 html[data-theme="parchment"] .build-tab-btn.tier-8:hover,
 html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"],
-html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"]:hover {
+html[data-theme="parchment"] .mini-pill-btn[data-rstar="8"]:hover,
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star8"],
+html[data-theme="parchment"] .mini-pill-btn[data-alt-scope="star8"]:hover {
   color: #fb923c !important;
   border-color: #fb923c;
 }
@@ -686,6 +705,7 @@ html[data-theme="parchment"] .slot-chip-act:hover {
 /* Inline rune rarity labels on light parchment surfaces get dark espresso chip backing so true in-game colors stay >8:1 contrast */
 html[data-theme="parchment"] .rune-s8-mythic-txt,
 html[data-theme="parchment"] .rune-s8-legend-txt,
+html[data-theme="parchment"] .rune-s7-epic-txt,
 html[data-theme="parchment"] .rune-s6-legend-txt,
 html[data-theme="parchment"] .rune-s6-elite-txt,
 html[data-theme="parchment"] .rune-s6-unique-txt {
@@ -696,32 +716,37 @@ html[data-theme="parchment"] .rune-s6-unique-txt {
   line-height: 1.35;
 }
 
+html[data-theme="parchment"] .rune-slot-box .slot-hd {
+  color: #fbbf24 !important;
+}
+
 html[data-theme="parchment"] .rune-card .rune-s8-mythic-txt,
 html[data-theme="parchment"] .rune-card .rune-s8-legend-txt,
+html[data-theme="parchment"] .rune-card .rune-s7-epic-txt,
 html[data-theme="parchment"] .rune-card .rune-s6-legend-txt,
 html[data-theme="parchment"] .rune-card .rune-s6-elite-txt,
 html[data-theme="parchment"] .rune-card .rune-s6-unique-txt,
 html[data-theme="parchment"] .slot-chip .rune-s8-mythic-txt,
 html[data-theme="parchment"] .slot-chip .rune-s8-legend-txt,
+html[data-theme="parchment"] .slot-chip .rune-s7-epic-txt,
 html[data-theme="parchment"] .slot-chip .rune-s6-legend-txt,
 html[data-theme="parchment"] .slot-chip .rune-s6-elite-txt,
 html[data-theme="parchment"] .slot-chip .rune-s6-unique-txt,
 html[data-theme="parchment"] .alt-card .rune-s8-mythic-txt,
 html[data-theme="parchment"] .alt-card .rune-s8-legend-txt,
+html[data-theme="parchment"] .alt-card .rune-s7-epic-txt,
 html[data-theme="parchment"] .alt-card .rune-s6-legend-txt,
 html[data-theme="parchment"] .alt-card .rune-s6-elite-txt,
 html[data-theme="parchment"] .alt-card .rune-s6-unique-txt,
-html[data-theme="parchment"] .rune-slot-box .slot-hd {
-  color: #fbbf24 !important;
-}
-
 html[data-theme="parchment"] .alt-target-box .rune-s8-mythic-txt,
 html[data-theme="parchment"] .alt-target-box .rune-s8-legend-txt,
+html[data-theme="parchment"] .alt-target-box .rune-s7-epic-txt,
 html[data-theme="parchment"] .alt-target-box .rune-s6-legend-txt,
 html[data-theme="parchment"] .alt-target-box .rune-s6-elite-txt,
 html[data-theme="parchment"] .alt-target-box .rune-s6-unique-txt,
 html[data-theme="parchment"] .rune-slot-box .rune-s8-mythic-txt,
 html[data-theme="parchment"] .rune-slot-box .rune-s8-legend-txt,
+html[data-theme="parchment"] .rune-slot-box .rune-s7-epic-txt,
 html[data-theme="parchment"] .rune-slot-box .rune-s6-legend-txt,
 html[data-theme="parchment"] .rune-slot-box .rune-s6-elite-txt,
 html[data-theme="parchment"] .rune-slot-box .rune-s6-unique-txt {
