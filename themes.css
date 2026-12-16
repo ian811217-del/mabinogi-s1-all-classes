@@ -768,3 +768,102 @@ html[data-theme="parchment"] .sim-build-note .star-8-txt,
 html[data-theme="parchment"] #modalBuildSection .star-8-txt {
   color: var(--accent-gold) !important;
 }
+
+/* Rune Reverse Lookup (parchment high-contrast overrides: dark espresso backing for authentic in-game rune colors) */
+html[data-theme="parchment"] .rl-rune-banner {
+  --text-main: #faf0ec;
+  --text-sub: #e7ddd6;
+  --text-muted: #c8bab0;
+  --accent-gold: #fbbf24;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #34d399;
+  --accent-purple: #c084fc;
+  --accent-rose: #fb7185;
+  --accent-orange: #fb923c;
+  --border-color: #57433b;
+  background: #231c1a !important;
+  border-color: #4f3d36 !important;
+  color: #f8f1eb !important;
+}
+
+html[data-theme="parchment"] .rl-rune-banner .r-tag {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-theme="parchment"] .rl-rune-banner .rune-s8-mythic-txt,
+html[data-theme="parchment"] .rl-rune-banner .rune-s8-legend-txt,
+html[data-theme="parchment"] .rl-rune-banner .rune-s7-epic-txt,
+html[data-theme="parchment"] .rl-rune-banner .rune-s6-legend-txt,
+html[data-theme="parchment"] .rl-rune-banner .rune-s6-elite-txt,
+html[data-theme="parchment"] .rl-rune-banner .rune-s6-unique-txt,
+html[data-theme="parchment"] .rl-cand-pill .rune-s8-mythic-txt,
+html[data-theme="parchment"] .rl-cand-pill .rune-s8-legend-txt,
+html[data-theme="parchment"] .rl-cand-pill .rune-s7-epic-txt,
+html[data-theme="parchment"] .rl-cand-pill .rune-s6-legend-txt,
+html[data-theme="parchment"] .rl-cand-pill .rune-s6-elite-txt,
+html[data-theme="parchment"] .rl-cand-pill .rune-s6-unique-txt {
+  background: transparent;
+  padding: 0;
+  display: inline;
+}
+
+html[data-theme="parchment"] .rl-cand-pill {
+  background: #231c1a !important;
+  border-color: #57433b !important;
+  color: #faf0ec !important;
+}
+
+html[data-theme="parchment"] .rl-cand-pill .rl-cand-slot {
+  color: #d6c8be !important;
+}
+
+html[data-theme="parchment"] .rl-cand-pill.active {
+  background: #332926 !important;
+  border-color: #fbbf24 !important;
+}
+
+html[data-theme="parchment"] .rl-card-lookup-btn {
+  background: rgba(56, 189, 248, 0.16) !important;
+  border-color: #38bdf8 !important;
+  color: #7dd3fc !important;
+}
+
+html[data-theme="parchment"] .rl-tier-pill.t8,
+html[data-theme="parchment"] .rl-tier-pill.direct {
+  color: #8a4b00 !important;
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+
+html[data-theme="parchment"] .rl-tier-pill.t6,
+html[data-theme="parchment"] .rl-tier-pill.series {
+  color: #0b5394 !important;
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+
+html[data-theme="parchment"] .rl-tier-pill.synergy {
+  color: #065f46 !important;
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+
+html[data-theme="parchment"] .rl-tier-pill.alt {
+  color: #5b21b6 !important;
+  background: #ede9fe !important;
+  border-color: #7c3aed !important;
+}
+
+html[data-theme="parchment"] .rl-caution-chip {
+  color: #9f1239 !important;
+  background: #ffe4e6 !important;
+  border-color: #e11d48 !important;
+}
+
+html[data-theme="parchment"] .rl-act-btn.primary {
+  color: #0b5394 !important;
+  border-color: #0284c7 !important;
+  background: #e0f2fe !important;
+}
