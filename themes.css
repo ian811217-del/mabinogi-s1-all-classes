@@ -878,19 +878,22 @@ html[data-theme="parchment"] .sp-lock-btn.active {
 }
 
 html[data-theme="parchment"] .sp-lv30-tag,
-html[data-theme="parchment"] .sp-ms-pill.m30 {
+html[data-theme="parchment"] .sp-ms-pill.m30,
+html[data-theme="parchment"] .sp-mode-tag.main {
   color: #7c3f00 !important;
   background: #fef3c7 !important;
   border-color: #d97706 !important;
 }
 
-html[data-theme="parchment"] .sp-ms-pill.m20 {
+html[data-theme="parchment"] .sp-ms-pill.m20,
+html[data-theme="parchment"] .sp-mode-tag.alt {
   color: #0b5394 !important;
   background: #e0f2fe !important;
   border-color: #0284c7 !important;
 }
 
-html[data-theme="parchment"] .sp-ms-pill.m15 {
+html[data-theme="parchment"] .sp-ms-pill.m15,
+html[data-theme="parchment"] .sp-mode-tag.custom {
   color: #065f46 !important;
   background: #d1fae5 !important;
   border-color: #059669 !important;
