@@ -35,6 +35,7 @@
   - 雲海曠野「荒蕪昆蟲群」穩定 5 點迴圈掛採教學：https://forum.gamer.com.tw/Co.php?bsn=32564&sn=13796
   - 韓國瑪奇M 黃金系列物品資料庫（莫比 Life）：https://mabimobi.life/codex/items?q=%ED%99%A9%EA%B8%88
   - 團隊副本攻略整合（巴哈姆特／Nexon 台韓官方＆玩家實戰）：4 人團本「白魅魔（黑白魅魔）」2+2 入夢破防與擋紫玫瑰機制、8 人團本「格里斯貝恩」困難分攤與石像鬼 Break 機制
+  - 全區域 NPC 以物易物完整總表參考：瑪奇Mobile 以物易物記事本（https://mabinogi-mobile-notebook.vercel.app/）、MabiRoutine 追蹤器（https://mabiroutine.vercel.app/）與巴哈姆特哈啦板以物易物材料總表
   - 符文詞條推薦＆重設稜鏡指南（巴哈姆特／Namuwiki／Arca.live／韓服實測攻略）：武器／飾品／防具／徽章 3 條詞條池結構、11 種戰鬥隨機詞條機制、全 20 職畢業雙詞條優先順序與寶石細工省資源原則
 - **YouTube 實戰教學參考**：
   - 阿翊｜睡覺也能提升生活技能（自動釣魚、採集、掛機攻略）：https://www.youtube.com/watch?v=Iyo5OKSLaGU

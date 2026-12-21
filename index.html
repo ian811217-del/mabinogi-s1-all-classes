@@ -3462,11 +3462,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v8.14</strong> (12/18) 技能特化切換不同流派變體時，右側「實戰起手連段＆輸出循環」同步切換對應打法</span>
+          <span class="ver-log-summary">📜 <strong>v8.15</strong> (12/21) 全區域所有 NPC 以物易物總表（含推薦星標）＋ 自由挑選加入「選做項目」連動</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v8.14</span><span class="ver-date">12/18</span><span>優化「🎯 技能特化＆接技」分頁：為全 20 職業所有流派變體補齊專屬起手連段、實戰循環與特化重點，點擊主流／變體按鈕即時聯動更新右側打法內容，並移除左側推薦按鈕下方之重複短語。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v8.15</span><span class="ver-date">12/21</span><span>將以物易物速查表擴充為「全 10 區所有 NPC 以物易物互動總表」（支援城鎮、關鍵字、推薦星標 ★★／★／☆ 設計圖與週期篩選）；「選做項目」預設清空以物易物，改由瀏覽者於總表自由點選「＋ 加入選做」自訂並即時雙向連動。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v8.14</span><span class="ver-date">12/18</span><span>優化「🎯 技能特化＆接技」分頁：為全 20 職業所有流派變體補齊專屬起手連段、實戰循環與特化重點，點擊主流／變體按鈕即時聯動更新右側打法內容，並移除左側推薦按鈕下方之重複短語。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.13</span><span class="ver-date">12/17</span><span>頂部 8 大分類導覽列改為平均 4×2 網格對齊（手機版 2×4），並移除以物易物速查表之麥爾坎／西蒙 3 級製作台設計圖列。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.12</span><span class="ver-date">12/17</span><span>新增「🎯 技能特化＆接技」分頁：統整全 20 職業主流／變體 Lv.30 技能特化組合與起手循環接技，並內建「10 部位技能特化一鍵最佳化輔助器」（支援 30/30/30、30/30/20/20、30/20/20/20/20、高階溢等分散、單部位鎖定智慧補算與清單一鍵複製）。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.11</span><span class="ver-date">12/17</span><span>精簡每日必做清單至 7 項（原銀幣體力、魔族貢品與每週公會任務移至上方「例行提醒」框）；選做項目新增「杜加德走廊」與「杜巴頓」以物易物統整項目（對齊艾明馬夏格式）。</span></li>
@@ -3793,10 +3794,10 @@
           </label>
         </div>
 
-        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-color);">
+        <div id="optionalChecklistSection" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-color);">
           <div class="check-toolbar" style="margin-bottom:8px;">
             <h3 style="margin:0;color:var(--accent-cyan);font-size:0.98rem;">✨ 選做項目（依時間彈性安排）</h3>
-            <span class="progress-pill" id="optionalProgress" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:var(--accent-cyan);">選做加分：0 / 5</span>
+            <span class="progress-pill" id="optionalProgress" style="background:rgba(56,189,248,0.14);border-color:rgba(56,189,248,0.45);color:var(--accent-cyan);">選做加分：0 / 2</span>
           </div>
           <div class="checklist" id="optionalChecklist">
             <label class="check-row">
@@ -3813,167 +3814,17 @@
                 <div class="check-desc">可同時接取多個村莊居民兼職，穩定補大量聖水與資金；聖水可透過共用保管箱轉移，急缺聖水時也能讓分身一起跑兼職。</div>
               </div>
             </label>
-            <label class="check-row">
-              <input type="checkbox" data-id="o4" />
-              <div class="check-body">
-                <div class="check-title">［選做］杜加德走廊「以物易物」換高級木材＆樹液</div>
-                <div class="check-desc">找艾爾文以炒蔬菜 ×2 兌換<strong>高級木材</strong>（高麗菜、洋蔥可由食材店購得量產），並找特蕾西以高級原木兌換<strong>樹液</strong>，大幅節省伐木與加工時間。</div>
-              </div>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-id="o5" />
-              <div class="check-body">
-                <div class="check-title">［選做］杜巴頓「以物易物」換高級生皮、特殊鋼錠＆高階布料絲綢</div>
-                <div class="check-desc">找奈麗絲以銅礦石 1:1 換<strong>高級生皮</strong>、合金鋼錠換<strong>特殊鋼錠</strong>；以料理找傑羅姆（奶油醬牛排）換<strong>高級絲綢</strong>、潔米（蘋果鮮奶油蛋糕）換<strong>高級布料+</strong>，或湊 100 卓越繃帶找西蒙換布料+。</div>
-              </div>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-id="o2" />
-              <div class="check-body">
-                <div class="check-title">［選做］艾明馬夏「以物易物」換頂級素材、隕鐵錠＆額外聖水</div>
-                <div class="check-desc">以料理（南瓜湯、綠茶可麗餅蛋糕）找黛蓮／艾莉娜兌換<strong>最高級皮革、木材、布料</strong>，找歐絲拉以咖哩飯換<strong>隕鐵錠</strong>，或找唐娜以南瓜派兌換聖水組合箱，縮短中後期採集加工週期。</div>
-              </div>
-            </label>
+            <div id="customBarterOptionalList" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
         </div>
       </div>
 
       <div class="card" id="highCpBarterCard">
-        <h2>🔄 高性價比「以物易物」NPC 速查表</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:6px 12px;font-size:0.78rem;margin-bottom:12px;padding:7px 10px;background:var(--bg-inner);border:1px solid var(--border-color);border-radius:9px;">
-          <span style="color:var(--text-muted);font-weight:700;">全站統一地區色標：</span>
-          <span class="town-tir">● 堤爾克那</span>
-          <span class="town-dugald">● 杜加德走廊</span>
-          <span class="town-dunbarton">● 杜巴頓</span>
-          <span class="town-bangor">● 班克爾</span>
-          <span class="town-lairt">● 萊爾特丘陵</span>
-          <span class="town-emain">● 艾明馬夏</span>
-          <span class="town-samil">● 山米爾臨時營地</span>
-        </div>
-
-        <h3 style="color:var(--accent-gold);margin-bottom:8px;font-size:0.96rem;">💎 一、每日／每週必換關鍵物資（聖水・礦錠・樹液・硬軟木）</h3>
-        <div class="table-wrap" style="margin-bottom:14px;">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:23%;">城鎮 ／ NPC</th>
-                <th style="width:23%;">付出材料</th>
-                <th style="width:24%;">換取物品（上限）</th>
-                <th style="width:30%;">高 CP 原因＆提醒</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong class="town-tir">堤爾克那｜凱琳 → 梅文／安黛莉</strong></td>
-                <td>牛奶 ×10 → 全麥麵包（1 / 10 個）</td>
-                <td><strong>聖水 ×1</strong>（梅文）<br><strong>聖水 ×10</strong>（安黛莉）<br><span style="font-size:0.74rem;color:var(--text-muted);">每日 1 次・伺服器共用</span></td>
-                <td>解咒＆淨化黑塊剛需！每天 10 奶換 3 麵包，1 換梅文、剩 2 湊滿 10 個找安黛莉換 10 聖水。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-tir">堤爾克那｜佛格斯（鐵匠）</strong></td>
-                <td>分解的裝備零件 ×20</td>
-                <td><strong>鐵礦石 ×10 ＋ 煤炭 ×30</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日各 10 次</span></td>
-                <td>直接用打怪舊裝分解零件換滿每日鐵＆煤，省下大量挖礦時間！</td>
-              </tr>
-              <tr>
-                <td><strong class="town-tir">堤爾克那｜佛格斯（鐵匠）</strong></td>
-                <td>鋼錠 ×2</td>
-                <td><strong>合金鋼錠 ×1</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日 4 次</span></td>
-                <td>金屬加工核心跳階項目；兌換後可攜至<span class="town-dunbarton">杜巴頓</span>找奈麗絲進一步升級「特殊鋼錠」。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-tir">堤爾克那｜麗莎（學校）</strong></td>
-                <td>蘋果汁 ×1 ＋ 煉金術碎屑 ×1<br><span style="font-size:0.74rem;color:var(--text-muted);">（另有 15 高級換 1 稀有）</span></td>
-                <td><strong>高級／稀有煉金術再燃燒催化劑</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日／帳號限購</span></td>
-                <td>煉金升級與高星符文再燃燒催化劑的穩定取得來源。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-dugald">杜加德走廊｜特蕾西</strong></td>
-                <td>高級原木</td>
-                <td><strong>樹液</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日限量</span></td>
-                <td>樹液採集掉落率偏低，以高級原木直接兌換可大幅節省伐木時間。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-dunbarton">杜巴頓｜奈麗絲（武器店）</strong></td>
-                <td>銅礦石 ×1（高級生皮）<br>合金鋼錠 ×2（特殊鋼錠）</td>
-                <td><strong>高級生皮 ×1（日 10 次）</strong><br><strong>特殊鋼錠 ×1（日 4 次）</strong></td>
-                <td>銅礦 1:1 兌換高級生皮性價比極高；合金鋼錠則可直接升級「特殊鋼錠」，省去熔煉時間。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-emain">艾明馬夏｜唐娜（教會）</strong></td>
-                <td>南瓜派 ×3</td>
-                <td><strong>聖水組合箱（10 聖水）</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每週 1 次・伺服器限量</span></td>
-                <td>每週必換額外 10 罐聖水，後期解咒需求極大！</td>
-              </tr>
-              <tr>
-                <td><strong class="town-samil">山米爾臨時營地｜伊萊恩</strong></td>
-                <td>最高級原木+（雷擊木）×100</td>
-                <td><strong>堅硬原木 或 柔軟原木 ×3</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日每角色獨立！</span></td>
-                <td>硬木／軟木極難刷，老手最推保底換法，開分身每天每角都能各換一次！</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 style="color:var(--accent-emerald);margin-bottom:8px;font-size:0.96rem;">🍳 二、料理兌換高階半成品（德卡交易／省時加工推薦）</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:23%;">城鎮 ／ NPC</th>
-                <th style="width:23%;">付出料理（條件）</th>
-                <th style="width:24%;">換取高階材料（上限）</th>
-                <th style="width:30%;">效益說明與備註</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong class="town-dugald">杜加德走廊｜艾爾文</strong></td>
-                <td>炒蔬菜 ×2</td>
-                <td><strong>高級木材 ×4～8</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日限購</span></td>
-                <td>原料（高麗菜、洋蔥）可於食材店購得量產，省去伐木與加工時間，自用或合成「高級木材+」上架交易所皆具效益。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-dunbarton">杜巴頓｜傑羅姆</strong></td>
-                <td>奶油醬牛排 ×1</td>
-                <td><strong>高級絲綢 ×4</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日 1 次</span></td>
-                <td>每週可透過食材商備料製作約 30 份，每日穩定兌換交易所高需求加工品「高級絲綢」。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-dunbarton">杜巴頓｜潔米（傑米）</strong></td>
-                <td>蘋果鮮奶油蛋糕 ×1</td>
-                <td><strong>高級布料+ ×4</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日 1 次</span></td>
-                <td>原料容易取得，可直接省去大量紡織加工流程，交易所需求穩定。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-bangor">班克爾｜艾頓</strong></td>
-                <td>鱸魚辣魚湯 ×1<br><span style="font-size:0.74rem;color:var(--text-muted);">需食物製作台 Lv.4</span></td>
-                <td><strong>銀合金錠 ×10</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每週 1 次</span></td>
-                <td>每週穩定取得 10 顆高階金屬錠；若不自行釣魚，可以<strong>貓幣向貓商人購買鱸魚</strong>製作。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-lairt">萊爾特丘陵｜休馬斯</strong></td>
-                <td>沙威瑪 ×1～3<br><span style="font-size:0.74rem;color:var(--text-muted);">需食物製作台 Lv.4</span></td>
-                <td><strong>卓越繃帶（完美繃帶）</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每日 1 次</span></td>
-                <td>可同步累積料理熟練度；換得繃帶可供高難副本使用，或集滿 <strong>100 個找<span class="town-dunbarton">杜巴頓</span>西蒙兌換「布料+ ×10」</strong>。</td>
-              </tr>
-              <tr>
-                <td><strong class="town-emain">艾明馬夏｜歐絲拉（鐵匠鋪）</strong></td>
-                <td>咖哩飯 ×2</td>
-                <td><strong>隕鐵錠 ×1</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每週限 2 次</span></td>
-                <td>隕鐵採集難度高，以料理直換具高度省時效益。（⚠️ 請確認品項為「隕鐵錠」，避免誤選普通鐵錠）</td>
-              </tr>
-              <tr>
-                <td><strong class="town-emain">艾明馬夏｜黛蓮／艾莉娜</strong></td>
-                <td>南瓜湯 ×2 ／ 綠茶可麗餅蛋糕 ×2</td>
-                <td><strong>最高級皮革+ / 木材+ / 布料+ ×1</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">每週各限 2 次</span></td>
-                <td>以低成本料理直接兌換頂級「+」階加工材，大幅縮短中後期採集加工週期。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>🔄 全區域所有 NPC「以物易物」互動總表（推薦星標＆自訂加入選做）</h2>
+        <p class="lead" style="margin-bottom:10px;">收錄全 10 大地區所有 NPC 以物易物項目，高性價比項目已標示 <strong>★★ 必換</strong>／<strong>★ 推薦</strong> 星星提示；點擊每列右側 <strong>「＋ 加入選做」</strong> 即可自訂加入到上方「✨ 選做項目」（設定與每日打勾進度會自動保存在本機瀏覽器）。</p>
+        <div id="barterCodexRoot"></div>
         <div class="callout tip" style="margin-top:10px;margin-bottom:0;">
-          <strong>💡 小提醒：</strong>標示「伺服器共用」的項目（如聖水）帳號共用額度，不需重複用分身去換；標示「每角色獨立」（如伊萊恩硬／軟木、凱琳換麵包）則可開分身一起搬！實際兌換數量以遊戲當季版本介面為準。
+          <strong>💡 小提醒：</strong>標示「伺服器」的項目（如聖水、麗莎催化劑）帳號共用額度，不需重複用分身去換；標示「每角色獨立」（如山米爾伊萊恩硬／軟木、凱琳換麵包）則可開分身一起搬！實際兌換數量與品項以遊戲當季版本介面為準。
         </div>
       </div>
 
@@ -5146,7 +4997,7 @@
     </section>
 
     <div class="footer">
-      《瑪奇 Mobile》S1 攻略資料庫 v8.14｜
+      《瑪奇 Mobile》S1 攻略資料庫 v8.15｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 參考資料來源（SOURCES.md）</a><br>
       資料彙整自 Nexon 官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 與巴哈姆特；配裝介面參考「飯飯的魔法小屋」
     </div>
@@ -5180,6 +5031,7 @@
   <script src="./rune-affix-guide.js"></script>
   <script src="./rune-reverse-lookup.js"></script>
   <script src="./skill-spec-tool.js"></script>
+  <script src="./barter-codex.js"></script>
   <script>
     // 0. Multi-Theme Switcher (3 Curated Styles, persisted in localStorage)
     const THEME_STORAGE_KEY = 'mabi_s1_theme_v1';
@@ -5263,11 +5115,10 @@
       });
     });
 
-    // 2. Interactive Daily Checklist (Mandatory + Optional, persisted in localStorage per day)
+    // 2. Interactive Daily Checklist (Mandatory + Optional + Dynamic Custom Barter Items)
     const STORAGE_KEY = 'mabi_s1_daily_checklist_v2';
-    const checkInputs = document.querySelectorAll('#dailyChecklist input[type="checkbox"]');
-    const optInputs = document.querySelectorAll('#optionalChecklist input[type="checkbox"]');
-    const allCheckInputs = [...checkInputs, ...optInputs];
+    const dailyListEl = document.getElementById('dailyChecklist');
+    const optListEl = document.getElementById('optionalChecklist');
     const progressEl = document.getElementById('checkProgress');
     const optProgressEl = document.getElementById('optionalProgress');
     const resetBtn = document.getElementById('resetChecklist');
@@ -5277,15 +5128,27 @@
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
+    function getDailyCheckInputs() {
+      return dailyListEl ? Array.from(dailyListEl.querySelectorAll('input[type="checkbox"]')) : [];
+    }
+
+    function getOptionalCheckInputs() {
+      return optListEl ? Array.from(optListEl.querySelectorAll('input[type="checkbox"]')) : [];
+    }
+
     function updateProgress() {
+      const checkInputs = getDailyCheckInputs();
       let done = 0;
       checkInputs.forEach(input => {
         const row = input.closest('.check-row');
         if (row) row.classList.toggle('checked', input.checked);
         if (input.checked) done++;
       });
-      progressEl.textContent = '今日必做：' + done + ' / ' + checkInputs.length;
+      if (progressEl) {
+        progressEl.textContent = '今日必做：' + done + ' / ' + checkInputs.length;
+      }
 
+      const optInputs = getOptionalCheckInputs();
       let optDone = 0;
       optInputs.forEach(input => {
         const row = input.closest('.check-row');
@@ -5299,8 +5162,9 @@
 
     function saveChecklist() {
       try {
+        const allInputs = [...getDailyCheckInputs(), ...getOptionalCheckInputs()];
         const checkedIds = [];
-        allCheckInputs.forEach(input => {
+        allInputs.forEach(input => {
           if (input.checked) checkedIds.push(input.getAttribute('data-id'));
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: getTodayKey(), items: checkedIds }));
@@ -5309,11 +5173,12 @@
 
     function loadChecklist() {
       try {
+        const allInputs = [...getDailyCheckInputs(), ...getOptionalCheckInputs()];
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.date === getTodayKey() && Array.isArray(parsed.items)) {
-            allCheckInputs.forEach(input => {
+            allInputs.forEach(input => {
               input.checked = parsed.items.includes(input.getAttribute('data-id'));
             });
           }
@@ -5322,15 +5187,22 @@
       updateProgress();
     }
 
-    allCheckInputs.forEach(input => {
-      input.addEventListener('change', () => {
-        updateProgress();
-        saveChecklist();
+    window.syncDailyChecklistState = function () {
+      loadChecklist();
+    };
+
+    [dailyListEl, optListEl].forEach(el => {
+      if (!el) return;
+      el.addEventListener('change', e => {
+        if (e.target && e.target.matches('input[type="checkbox"]')) {
+          updateProgress();
+          saveChecklist();
+        }
       });
     });
 
     resetBtn.addEventListener('click', () => {
-      allCheckInputs.forEach(input => { input.checked = false; });
+      [...getDailyCheckInputs(), ...getOptionalCheckInputs()].forEach(input => { input.checked = false; });
       updateProgress();
       saveChecklist();
     });
@@ -7437,7 +7309,7 @@
         while ((n = walker.nextNode())) {
           const p = n.parentElement;
           if (!p) continue;
-          if (p.closest('script, style, option, select, textarea, input, button, code, .town-tir, .town-dugald, .town-dunbarton, .town-bangor, .town-lairt, .town-emain, .town-samil')) continue;
+          if (p.closest('script, style, option, select, textarea, input, button, code, .town-tir, .town-dugald, .town-dunbarton, .town-bangor, .town-lairt, .town-emain, .town-samil, .town-colhen, .town-frost, .town-cat')) continue;
           if (townRe.test(n.nodeValue)) nodes.push(n);
           townRe.lastIndex = 0;
         }
