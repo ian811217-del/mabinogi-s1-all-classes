@@ -10,6 +10,7 @@
   const FONT_KEY = 'mabi_s1_font_scale_v1';
   const MULTI_DAILY_KEY = 'mabi_s1_multi_daily_v1';
   const LEGACY_DAILY_KEY = 'mabi_s1_daily_checklist_v2';
+  const TIMERS_KEY = 'mabi_s1_timers_v1';
 
   const BOSS_HOURS = [12, 18, 20, 22];
   const WEEKDAY_DUNGEON = [
@@ -165,6 +166,9 @@
       cur = val;
       document.documentElement.style.fontSize = val === 100 ? '' : (16 * val / 100) + 'px';
       if (btn) btn.textContent = '🔤 ' + val + '%';
+      document.querySelectorAll('[data-ux-set-font]').forEach(b => {
+        b.classList.toggle('active', Number(b.getAttribute('data-ux-set-font')) === val);
+      });
       if (persist) {
         try { localStorage.setItem(FONT_KEY, String(val)); } catch (e) {}
       }
@@ -177,6 +181,9 @@
         apply(next, true);
       });
     }
+    document.querySelectorAll('[data-ux-set-font]').forEach(b => {
+      b.addEventListener('click', () => apply(Number(b.getAttribute('data-ux-set-font')) || 100, true));
+    });
   }
 
   // =====================================================================
@@ -511,6 +518,8 @@
     inp.addEventListener('compositionstart', () => { isComposing = true; });
     inp.addEventListener('compositionend', () => { isComposing = false; renderResults(inp.value); });
     inp.addEventListener('input', () => { if (!isComposing) renderResults(inp.value); });
+
+    window.MABI_JUMP_CODEX = jumpToCodex;
   }
 
   // =====================================================================
@@ -567,9 +576,11 @@
       state = {
         activeId: 'c1',
         showCalc: true,
+        viewMode: 'single', // 'single' | 'matrix'
         chars: [createChar('c1', '本尊', '', legacyItems)]
       };
     }
+    if (!state.viewMode) state.viewMode = 'single';
 
     state.chars.forEach(ch => {
       if (ch.date !== todayKey) {
@@ -686,18 +697,55 @@
           '</div>'
         : '';
 
+      const MATRIX_COLS = [
+        { id: 'd1', lbl: '商城免費' },
+        { id: 'd2', lbl: '德卡銀幣' },
+        { id: 'd4', lbl: '週幾本' },
+        { id: 'd6', lbl: '每日6項' },
+        { id: 'd7', lbl: '黑洞/王' },
+        { id: 'd8', lbl: '深淵/塔' }
+      ];
+
+      const matrixHtml = state.viewMode === 'matrix'
+        ? '<div class="table-wrap ux-mx-table-wrap">' +
+            '<table class="ux-mx-table">' +
+              '<thead><tr>' +
+                '<th>角色</th>' +
+                MATRIX_COLS.map(col => '<th>' + col.lbl + '</th>').join('') +
+                '<th>銀幣</th><th>貢品</th>' +
+              '</tr></thead>' +
+              '<tbody>' +
+                state.chars.map(c => {
+                  const cs = calcRegen(c.silver, c.silverCap, c.silverAt, 30);
+                  const ct = calcRegen(c.tribute, c.tributeCap, c.tributeAt, 720);
+                  const cSet = new Set(c.checked || []);
+                  return '<tr' + (c.id === ch.id ? ' class="ux-mx-cur"' : '') + '>' +
+                    '<td><button type="button" class="ux-mx-name-btn" data-ux-char="' + esc(c.id) + '">' + esc(c.name) + '</button></td>' +
+                    MATRIX_COLS.map(col =>
+                      '<td style="text-align:center;"><input type="checkbox" class="ux-mx-chk" data-ux-mx-cid="' + esc(c.id) + '" data-ux-mx-did="' + col.id + '"' + (cSet.has(col.id) ? ' checked' : '') + ' aria-label="' + esc(c.name + ' ' + col.lbl) + '" /></td>'
+                    ).join('') +
+                    '<td class="ux-mx-num' + (cs.soon ? ' warn' : '') + '">' + cs.estNow + '/' + c.silverCap + '</td>' +
+                    '<td class="ux-mx-num' + (ct.soon ? ' warn' : '') + '">' + ct.estNow + '/' + c.tributeCap + '</td>' +
+                  '</tr>';
+                }).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</div>'
+        : overviewHtml;
+
       mount.innerHTML =
         '<div class="ux-daily-bar">' +
           '<div class="ux-char-row">' +
             '<span class="pill-group-lbl" style="align-self:center;">👥 角色切換：</span>' +
             charTabsHtml +
             addBtnHtml +
+            '<button type="button" class="mini-pill-btn' + (state.viewMode === 'matrix' ? ' active' : '') + '" id="uxToggleMatrixBtn">' + (state.viewMode === 'matrix' ? '📋 回單角視圖' : '📊 多角矩陣') + '</button>' +
             '<button type="button" class="mini-pill-btn" id="uxEditCharBtn" title="修改目前角色名稱與備註">✎ 改名／備註</button>' +
             (state.chars.length > 1 ? '<button type="button" class="mini-pill-btn" id="uxDelCharBtn" title="刪除此分身">✕ 移除此角</button>' : '') +
             '<button type="button" class="mini-pill-btn" id="uxToggleCalcBtn">' + (state.showCalc ? '▾ 收合銀幣／貢品試算' : '▸ 展開銀幣／貢品滿溢試算') + '</button>' +
           '</div>' +
           (ch.note ? '<div class="ux-char-note">📝 角色備註：' + esc(ch.note) + '</div>' : '') +
-          overviewHtml +
+          matrixHtml +
           (state.showCalc
             ? '<div class="ux-regen-grid">' +
                 '<div class="ux-regen-card">' +
@@ -783,6 +831,33 @@
         });
       }
 
+      const toggleMatrix = document.getElementById('uxToggleMatrixBtn');
+      if (toggleMatrix) {
+        toggleMatrix.addEventListener('click', () => {
+          state.viewMode = state.viewMode === 'matrix' ? 'single' : 'matrix';
+          persist();
+          renderMount();
+        });
+      }
+
+      mount.querySelectorAll('.ux-mx-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const cid = chk.getAttribute('data-ux-mx-cid');
+          const did = chk.getAttribute('data-ux-mx-did');
+          const targetChar = state.chars.find(c => c.id === cid);
+          if (!targetChar) return;
+          targetChar.date = todayKey;
+          if (chk.checked) {
+            if (!targetChar.checked.includes(did)) targetChar.checked.push(did);
+          } else {
+            targetChar.checked = targetChar.checked.filter(x => x !== did);
+          }
+          persist();
+          syncCheckboxesFromActive();
+          renderMount();
+        });
+      });
+
       const toggleCalc = document.getElementById('uxToggleCalcBtn');
       if (toggleCalc) {
         toggleCalc.addEventListener('click', () => {
@@ -865,7 +940,276 @@
   }
 
   // =====================================================================
-  // 6. 懸浮「回到頂端」按鈕
+  // 6. ⏳ 加工／排程倒數計時器（最多 6 組，含提示音＆系統通知）
+  // =====================================================================
+  function initTimersModal() {
+    const openBtn = document.getElementById('uxTimerBtn');
+    const modal = document.getElementById('uxTimerModal');
+    const closeBtn = document.getElementById('uxTimerClose');
+    const body = document.getElementById('uxTimerBody');
+    if (!openBtn || !modal || !body) return;
+
+    const MAX_TIMERS = 6;
+    const PRESETS = [
+      { label: '高級木材加工', mins: 30 },
+      { label: '高階加工排程', mins: 60 },
+      { label: '料理／藥水製作', mins: 15 },
+      { label: '野外王前提醒', mins: 10 },
+      { label: '銀幣補滿提醒', mins: 120 }
+    ];
+
+    let tState = { sound: true, timers: [] };
+    try {
+      const raw = localStorage.getItem(TIMERS_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && Array.isArray(p.timers)) tState = p;
+      }
+    } catch (e) {}
+
+    function persist() {
+      try { localStorage.setItem(TIMERS_KEY, JSON.stringify(tState)); } catch (e) {}
+    }
+
+    function playChime() {
+      if (!tState.sound) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    function notifyDone(label) {
+      playChime();
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('瑪奇 Mobile 計時完成！', { body: '「' + label + '」時間已到，記得回遊戲收取！' });
+        }
+      } catch (e) {}
+    }
+
+    function formatClockSec(remMs) {
+      const totalSec = Math.max(0, Math.ceil(remMs / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? (h + ':' + pad(m) + ':' + pad(s)) : (pad(m) + ':' + pad(s));
+    }
+
+    function addTimer(label, mins) {
+      const m = Math.max(1, Math.min(1440, Math.round(Number(mins) || 30)));
+      const now = Date.now();
+      if (tState.timers.length >= MAX_TIMERS) {
+        tState.timers.shift();
+      }
+      tState.timers.push({
+        id: 't_' + now + '_' + Math.floor(Math.random() * 999),
+        label: String(label || '加工倒數').trim().slice(0, 20) || '加工倒數',
+        mins: m,
+        startAt: now,
+        endAt: now + m * 60000,
+        notified: false
+      });
+      persist();
+      updateBadgeAndCheck();
+      renderModal();
+    }
+
+    function updateBadgeAndCheck() {
+      const now = Date.now();
+      let running = 0, done = 0;
+      let changed = false;
+      tState.timers.forEach(t => {
+        if (t.endAt <= now) {
+          done++;
+          if (!t.notified) {
+            t.notified = true;
+            changed = true;
+            notifyDone(t.label);
+          }
+        } else {
+          running++;
+        }
+      });
+      if (changed) persist();
+
+      if (done > 0) {
+        openBtn.textContent = '🔔 到點 (' + done + ')';
+        openBtn.classList.add('timer-ring');
+      } else if (running > 0) {
+        openBtn.textContent = '⏳ 計時 (' + running + ')';
+        openBtn.classList.remove('timer-ring');
+      } else {
+        openBtn.textContent = '⏳ 計時';
+        openBtn.classList.remove('timer-ring');
+      }
+    }
+
+    function renderModal() {
+      const now = Date.now();
+      const notifPerm = ('Notification' in window) ? Notification.permission : 'unsupported';
+      const notifBtnHtml = notifPerm === 'default'
+        ? '<button type="button" class="mini-pill-btn" id="uxNotifReqBtn">🔔 開啟系統通知</button>'
+        : (notifPerm === 'granted' ? '<span class="mini-pill-btn active" style="cursor:default;">🔔 通知已開啟</span>' : '');
+
+      const listHtml = tState.timers.length
+        ? '<div class="ux-timer-list">' +
+            tState.timers.map(t => {
+              const rem = t.endAt - now;
+              const isDone = rem <= 0;
+              const pct = isDone ? 100 : Math.min(100, Math.max(0, Math.round(((now - t.startAt) / Math.max(1, t.endAt - t.startAt)) * 100)));
+              return '<div class="ux-timer-item' + (isDone ? ' done' : '') + '">' +
+                '<div class="ux-timer-row-top">' +
+                  '<div><strong>' + esc(t.label) + '</strong> <span class="ux-timer-meta">（' + t.mins + ' 分｜' + (isDone ? '已完成' : '預計 ' + formatTaipeiClock(t.endAt, now)) + '）</span></div>' +
+                  '<div class="ux-timer-right">' +
+                    '<strong class="ux-timer-clock">' + (isDone ? '🔔 時間到！' : formatClockSec(rem)) + '</strong>' +
+                    '<button type="button" class="rl-act-btn" data-ux-treset="' + esc(t.id) + '" title="重新倒數">🔄</button>' +
+                    '<button type="button" class="rl-act-btn" data-ux-tdel="' + esc(t.id) + '" title="移除">✕</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="sp-bar-track"><div class="sp-bar-fill ' + (isDone ? 'm30' : 'm20') + '" style="width:' + pct + '%;"></div></div>' +
+              '</div>';
+            }).join('') +
+          '</div>'
+        : '<div class="ux-gs-empty" style="padding:12px 6px;">目前沒有進行中的計時器；點擊上方快捷項目或輸入分鐘數即可啟動（最多同時 6 組）。</div>';
+
+      body.innerHTML =
+        '<div class="ux-timer-presets">' +
+          PRESETS.map(p =>
+            '<button type="button" class="mini-pill-btn" data-ux-tpreset="' + esc(p.label) + '" data-ux-tmins="' + p.mins + '">＋ ' + esc(p.label) + ' (' + p.mins + '分)</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="ux-timer-add-row">' +
+          '<input type="text" id="uxTimerLabelInp" class="search-box" style="margin-bottom:0;flex:1 1 160px;min-height:38px;padding:6px 10px;font-size:16px;" placeholder="自訂項目名稱（例：特殊鋼錠加工）" />' +
+          '<input type="number" id="uxTimerMinsInp" min="1" max="1440" value="30" class="search-box" style="margin-bottom:0;width:86px;min-height:38px;padding:6px 8px;font-size:16px;" aria-label="倒數分鐘數" />' +
+          '<button type="button" class="sp-run-btn cyan" id="uxTimerStartBtn" style="min-height:38px;">▶ 啟動</button>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;">' +
+          '<button type="button" class="mini-pill-btn' + (tState.sound ? ' active' : '') + '" id="uxTimerSoundBtn">' + (tState.sound ? '🔊 提示音：開' : '🔇 提示音：關') + '</button>' +
+          notifBtnHtml +
+          (tState.timers.length ? '<button type="button" class="mini-pill-btn" id="uxTimerClearBtn">清空全部</button>' : '') +
+        '</div>' +
+        listHtml;
+
+      body.querySelectorAll('[data-ux-tpreset]').forEach(b => {
+        b.addEventListener('click', () => addTimer(b.getAttribute('data-ux-tpreset'), Number(b.getAttribute('data-ux-tmins'))));
+      });
+      const startBtn = document.getElementById('uxTimerStartBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          const lInp = document.getElementById('uxTimerLabelInp');
+          const mInp = document.getElementById('uxTimerMinsInp');
+          addTimer(lInp ? lInp.value : '加工倒數', mInp ? mInp.value : 30);
+        });
+      }
+      const soundBtn = document.getElementById('uxTimerSoundBtn');
+      if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          tState.sound = !tState.sound;
+          persist();
+          renderModal();
+        });
+      }
+      const notifBtn = document.getElementById('uxNotifReqBtn');
+      if (notifBtn && 'Notification' in window) {
+        notifBtn.addEventListener('click', () => Notification.requestPermission().then(() => renderModal()));
+      }
+      const clearBtn = document.getElementById('uxTimerClearBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          tState.timers = [];
+          persist();
+          updateBadgeAndCheck();
+          renderModal();
+        });
+      }
+      body.querySelectorAll('[data-ux-tdel]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-ux-tdel');
+          tState.timers = tState.timers.filter(t => t.id !== id);
+          persist();
+          updateBadgeAndCheck();
+          renderModal();
+        });
+      });
+      body.querySelectorAll('[data-ux-treset]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-ux-treset');
+          const t = tState.timers.find(x => x.id === id);
+          if (t) {
+            const n = Date.now();
+            t.startAt = n;
+            t.endAt = n + t.mins * 60000;
+            t.notified = false;
+            persist();
+            updateBadgeAndCheck();
+            renderModal();
+          }
+        });
+      });
+    }
+
+    function open() {
+      modal.classList.add('open');
+      renderModal();
+    }
+    function close() { modal.classList.remove('open'); }
+
+    openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    updateBadgeAndCheck();
+    setInterval(() => {
+      updateBadgeAndCheck();
+      if (modal.classList.contains('open')) renderModal();
+    }, 1000);
+  }
+
+  // =====================================================================
+  // 7. ⚙️ 手機版設定彈窗（整合風格、字體與備份，瘦身手機頁首）
+  // =====================================================================
+  function initMobileSettingsModal() {
+    const openBtn = document.getElementById('uxSettingsBtn');
+    const modal = document.getElementById('uxSettingsModal');
+    const closeBtn = document.getElementById('uxSettingsClose');
+    if (!openBtn || !modal) return;
+
+    function open() { modal.classList.add('open'); }
+    function close() { modal.classList.remove('open'); }
+
+    openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    const mobBackupBtn = document.getElementById('uxMobOpenBackupBtn');
+    if (mobBackupBtn) {
+      mobBackupBtn.addEventListener('click', () => {
+        close();
+        const bBtn = document.getElementById('uxBackupBtn');
+        if (bBtn) bBtn.click();
+      });
+    }
+  }
+
+  // =====================================================================
+  // 8. 懸浮「回到頂端」按鈕
   // =====================================================================
   function initBackToTop() {
     const btn = document.getElementById('uxBackToTop');
@@ -886,6 +1230,8 @@
     initDataBackupModal();
     initGlobalSearch();
     initMultiCharDaily();
+    initTimersModal();
+    initMobileSettingsModal();
     initBackToTop();
   }
 

@@ -1,0 +1,19 @@
+{
+  "name": "《瑪奇 Mobile》S1 攻略資料庫",
+  "short_name": "瑪奇S1攻略",
+  "description": "瑪奇 Mobile S1 每日清單、全 10 區以物易物、全 20 職攻略與特化、622 顆符文配裝與反查、雙向配方與採集速查工具站。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a1112",
+  "theme_color": "#7f1d1d",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

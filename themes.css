@@ -1263,3 +1263,50 @@ html[data-theme="parchment"] .ux-regen-res.warn {
 html[data-theme="parchment"] .ux-backup-status {
   color: #065f46 !important;
 }
+
+/* v9.5 parchment high-contrast overrides (shopping list, matrix, timers, owned runes) */
+html[data-theme="parchment"] .bt-shop-box {
+  background: #f6ecda !important;
+  border-color: #059669 !important;
+}
+
+html[data-theme="parchment"] .bt-shop-head {
+  color: #065f46 !important;
+}
+
+html[data-theme="parchment"] .bt-shop-qty {
+  color: #8a4b00 !important;
+}
+
+html[data-theme="parchment"] .ux-mx-num.warn,
+html[data-theme="parchment"] .ux-timer-item.done .ux-timer-clock,
+html[data-theme="parchment"] .ux-tool-btn.timer-ring {
+  color: #7c3f00 !important;
+}
+
+html[data-theme="parchment"] .ux-tool-btn.timer-ring {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+
+html[data-theme="parchment"] .ux-timer-clock {
+  color: #0b5394 !important;
+}
+
+html[data-theme="parchment"] .rune-owned-summary {
+  color: #065f46 !important;
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+
+html[data-theme="parchment"] .rl-owned-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html[data-theme="parchment"] .rl-owned-btn.owned {
+  background: rgba(52, 211, 153, 0.24) !important;
+  border-color: #34d399 !important;
+  color: #6ee7b7 !important;
+}

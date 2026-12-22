@@ -237,6 +237,106 @@
     return '<span class="bt-star bt-star-0">視需求</span>';
   }
 
+  let shoppingMode = 'max'; // 'max' (換滿上限) | 'once' (各換 1 次)
+
+  function parsePayItems(payStr) {
+    const out = [];
+    const parts = String(payStr || '').split(/[+＋、／]/).map(s => s.trim()).filter(Boolean);
+    parts.forEach(p => {
+      const m = p.match(/^(.+?)\s*[×xX*]\s*(\d+)$/);
+      if (m) out.push({ name: m[1].trim(), qty: Number(m[2]) || 1 });
+      else out.push({ name: p, qty: 1 });
+    });
+    return out;
+  }
+
+  function parseLimitTimes(limitStr) {
+    const m = String(limitStr || '').match(/(?:每日|每週|日|週)\s*(\d+)\s*次?/);
+    if (m) return Math.min(50, Math.max(1, Number(m[1]) || 1));
+    return 1;
+  }
+
+  function expandToRawMaterials(directMap) {
+    const recipes = Array.isArray(window.MABI_RECIPES) ? window.MABI_RECIPES : [];
+    const normName = s => String(s || '').replace(/＋/g, '+').trim();
+    const byNorm = {};
+    recipes.forEach(r => {
+      const k = normName(r.name);
+      if (!byNorm[k]) byNorm[k] = r;
+    });
+
+    const rawTotals = {};
+    let expandedAny = false;
+
+    function expand(name, qty, depth, visiting) {
+      const k = normName(name);
+      const rec = byNorm[k];
+      if (!rec || !Array.isArray(rec.ings) || !rec.ings.length || depth > 5 || visiting.has(k)) {
+        rawTotals[name] = (rawTotals[name] || 0) + qty;
+        return;
+      }
+      expandedAny = true;
+      const batches = Math.ceil(qty / Math.max(1, Number(rec.out) || 1));
+      const nextSet = new Set(visiting);
+      nextSet.add(k);
+      rec.ings.forEach(ing => {
+        expand(ing.n, (Number(ing.q) || 1) * batches, depth + 1, nextSet);
+      });
+    }
+
+    Object.entries(directMap).forEach(([name, qty]) => expand(name, qty, 0, new Set()));
+    return { rawTotals, expandedAny, byNorm, normName };
+  }
+
+  function buildShoppingListHtml() {
+    const directMap = {};
+    selectedIds.forEach(id => {
+      const item = BARTER_BY_ID[id];
+      if (!item) return;
+      const mult = shoppingMode === 'max' ? parseLimitTimes(item.limit) : 1;
+      parsePayItems(item.pay).forEach(pi => {
+        directMap[pi.name] = (directMap[pi.name] || 0) + pi.qty * mult;
+      });
+    });
+
+    const directEntries = Object.entries(directMap).sort((a, b) => b[1] - a[1]);
+    if (!directEntries.length) return '';
+
+    const { rawTotals, expandedAny, byNorm, normName } = expandToRawMaterials(directMap);
+    const rawEntries = Object.entries(rawTotals).sort((a, b) => b[1] - a[1]);
+
+    const directHtml = directEntries.map(([name, qty]) => {
+      const craftable = !!byNorm[normName(name)];
+      return '<span class="bt-shop-pill">' +
+        '<strong>' + esc(name) + '</strong> <span class="bt-shop-qty">×' + qty + '</span>' +
+        (craftable ? ' <button type="button" class="bt-shop-go" data-bt-codex="' + esc(name) + '" title="查看配方">📖</button>' : '') +
+      '</span>';
+    }).join('');
+
+    const rawHtml = expandedAny
+      ? '<div class="bt-shop-sub">' +
+          '<div class="bt-shop-sub-hd">🌿 自動展開最底層原物料總計（含料理／加工前置）：</div>' +
+          '<div class="bt-shop-pills">' +
+            rawEntries.map(([name, qty]) =>
+              '<span class="bt-shop-pill raw">' + esc(name) + ' <strong>×' + qty + '</strong></span>'
+            ).join('') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    return '<div class="bt-shop-box" id="barterShoppingSummary">' +
+      '<div class="bt-shop-head">' +
+        '<strong>🧺 今日以物易物材料總採購清單（已彙總 ' + selectedIds.length + ' 項）</strong>' +
+        '<div class="bt-shop-modes">' +
+          '<button type="button" class="mini-pill-btn' + (shoppingMode === 'max' ? ' active' : '') + '" data-bt-shopmode="max">換滿上限</button>' +
+          '<button type="button" class="mini-pill-btn' + (shoppingMode === 'once' ? ' active' : '') + '" data-bt-shopmode="once">各換 1 次</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bt-shop-pills">' + directHtml + '</div>' +
+      rawHtml +
+    '</div>';
+  }
+
   function renderCustomOptionalList() {
     const host = document.getElementById('customBarterOptionalList');
     if (!host) return;
@@ -266,7 +366,7 @@
       return;
     }
 
-    host.innerHTML = selectedIds.map(id => {
+    const rowsHtml = selectedIds.map(id => {
       const item = BARTER_BY_ID[id];
       if (!item) return '';
       const reg = REGION_MAP[item.r] || { label: item.r, cls: '' };
@@ -288,6 +388,24 @@
         '<button type="button" class="bt-opt-remove" data-bt-remove="' + esc(item.id) + '" title="從選做清單移除">✕ 移除</button>' +
       '</div>';
     }).join('');
+
+    host.innerHTML = rowsHtml + buildShoppingListHtml();
+
+    host.querySelectorAll('[data-bt-shopmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        shoppingMode = btn.getAttribute('data-bt-shopmode') === 'once' ? 'once' : 'max';
+        renderCustomOptionalList();
+      });
+    });
+
+    host.querySelectorAll('[data-bt-codex]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nm = btn.getAttribute('data-bt-codex');
+        if (typeof window.MABI_JUMP_CODEX === 'function') {
+          window.MABI_JUMP_CODEX(nm, 'product');
+        }
+      });
+    });
 
     if (typeof window.syncDailyChecklistState === 'function') {
       window.syncDailyChecklistState();

@@ -7,6 +7,8 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#7f1d1d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" />
@@ -3428,7 +3430,7 @@
     .ux-status-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: stretch;
       gap: 6px;
       margin-top: 8px;
       padding-top: 8px;
@@ -3438,11 +3440,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin: 0;
+      min-height: 30px;
       padding: 4px 10px;
       border-radius: 9px;
       background: var(--bg-inner);
       border: 1px solid var(--border-color);
+      font-family: inherit;
       font-size: 0.76rem;
+      line-height: 1.3;
       color: var(--text-sub);
     }
     .ux-stat-lbl { color: var(--text-muted); font-weight: 700; }
@@ -3624,10 +3630,170 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .ux-back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .ux-mob-only { display: none; }
+    .ux-tool-btn.timer-ring {
+      border-color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--accent-gold);
+    }
+
+    /* 以物易物今日材料總採購清單 */
+    .bt-shop-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      background: var(--bg-inner);
+    }
+    .bt-shop-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      color: var(--accent-emerald);
+    }
+    .bt-shop-modes { display: flex; flex-wrap: wrap; gap: 5px; }
+    .bt-shop-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bt-shop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.77rem;
+      color: var(--text-main);
+    }
+    .bt-shop-pill.raw {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+    .bt-shop-qty { color: var(--accent-gold); font-weight: 800; }
+    .bt-shop-go {
+      border: none;
+      background: transparent;
+      color: var(--accent-cyan);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.8rem;
+      line-height: 1;
+    }
+    .bt-shop-sub {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .bt-shop-sub-hd {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    /* 多角每日橫向矩陣表 */
+    .ux-mx-table-wrap { margin-top: 4px; }
+    .ux-mx-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .ux-mx-table th, .ux-mx-table td { padding: 6px 6px; white-space: nowrap; }
+    .ux-mx-cur { background: rgba(56, 189, 248, 0.08); }
+    .ux-mx-name-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline dotted;
+    }
+    .ux-mx-chk { width: 16px; height: 16px; accent-color: var(--accent-emerald); cursor: pointer; }
+    .ux-mx-num { text-align: center; font-weight: 700; color: var(--text-sub); }
+    .ux-mx-num.warn { color: var(--accent-gold); }
+
+    /* 加工／排程倒數計時器 */
+    .ux-timer-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ux-timer-add-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .ux-timer-list { display: flex; flex-direction: column; gap: 8px; }
+    .ux-timer-item {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .ux-timer-item.done { border-color: var(--accent-gold); }
+    .ux-timer-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+    .ux-timer-meta { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+    .ux-timer-right { display: inline-flex; align-items: center; gap: 6px; }
+    .ux-timer-clock { font-size: 0.88rem; color: var(--accent-cyan); font-variant-numeric: tabular-nums; }
+    .ux-timer-item.done .ux-timer-clock { color: var(--accent-gold); }
+
+    /* 符文庫已持有標記 */
+    .rune-owned-summary {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .rune-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .rl-owned-btn {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rl-owned-btn:hover { border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .rl-owned-btn.owned {
+      border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(52, 211, 153, 0.18);
+      color: var(--accent-emerald);
+    }
 
     @media (max-width: 720px) {
       .ux-regen-grid { grid-template-columns: 1fr; }
       .cx-mode-bar, .cx-detail-cols { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .ux-desk-only { display: none !important; }
+      .ux-mob-only { display: inline-flex !important; }
+      .hero-top { gap: 6px; }
+      .ux-header-tools { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .ux-header-tools .ux-tool-btn { justify-content: center; width: 100%; padding: 5px 6px; font-size: 0.76rem; }
+      .ux-status-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 6px; padding-top: 6px; }
+      .ux-stat-chip { justify-content: space-between; width: 100%; padding: 4px 7px; font-size: 0.71rem; gap: 3px; min-width: 0; }
+      .ux-stat-lbl, .ux-stat-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .rune-card-foot { flex-wrap: wrap; }
+      .rune-card-actions { width: 100%; justify-content: flex-end; }
     }
 
     @media (max-width: 960px) {
@@ -3680,13 +3846,15 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v9.0</span>
+          <span class="ver-pill latest">v9.5</span>
         </div>
         <div class="ux-header-tools">
           <button type="button" class="ux-tool-btn search-cta" id="uxGlobalSearchBtn" title="全站快速搜尋（快捷鍵 Ctrl+K）">🔍 快搜</button>
-          <button type="button" class="ux-tool-btn" id="uxFontScaleBtn" title="切換網頁閱讀字體大小（100% / 110% / 120%）">🔤 100%</button>
-          <button type="button" class="ux-tool-btn" id="uxBackupBtn" title="匯出或還原個人勾選與配裝紀錄（JSON）">💾 備份</button>
-          <div class="theme-bar" id="themeBar" role="group" aria-label="切換網頁風格">
+          <button type="button" class="ux-tool-btn" id="uxTimerBtn" title="加工／排程倒數計時器（最多 6 組）">⏳ 計時</button>
+          <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="切換風格、字體大小與個人紀錄備份">⚙️ 設定</button>
+          <button type="button" class="ux-tool-btn ux-desk-only" id="uxFontScaleBtn" title="切換網頁閱讀字體大小（100% / 110% / 120%）">🔤 100%</button>
+          <button type="button" class="ux-tool-btn ux-desk-only" id="uxBackupBtn" title="匯出或還原個人勾選與配裝紀錄（JSON）">💾 備份</button>
+          <div class="theme-bar ux-desk-only" id="themeBar" role="group" aria-label="切換網頁風格">
             <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
             <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
             <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 曜石</button>
@@ -3696,11 +3864,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v9.0</strong> (12/22) 便利性大升級：即時重置／野外王倒數、全站快搜（Ctrl+K）、多角色每日＋銀幣溢滿試算、字體縮放＆JSON 備份</span>
+          <span class="ver-log-summary">📜 <strong>v9.5</strong> (12/22) 新增以物易物材料採購清單、符文已持有標記連動模擬器、多角矩陣、加工倒數計時、手機頁首瘦身與 PWA</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v9.0</span><span class="ver-date">12/22</span><span>全面強化日常操作便利性並完整相容 v8.16 全區以物易物總表：新增台灣時間（UTC+8）每日／每週重置與野外首領即時倒數、全站快搜（Ctrl+K，同步檢索全 10 區以物易物等 6 大資料庫）、多角色每日清單切換＋銀幣／魔族貢品滿溢時間試算、字體縮放（100/110/120%）、個人紀錄 JSON 匯出匯入與回頂部鈕。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v9.5</span><span class="ver-date">12/22</span><span>五大便利升級：自訂選做以物易物自動彙總「今日材料總採購清單（含最底層原物料展開）」、符文庫新增「已持有」標記並連動模擬器「僅篩選已持有」、多角色每日清單新增「橫向矩陣總覽」、新增 6 組加工／排程倒數計時器（含提示音與通知），並優化手機頁首高度（⚙️ 設定抽屜＋2×2 狀態格）與 PWA 加入主畫面支援。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v9.0</span><span class="ver-date">12/22</span><span>全面強化日常操作便利性並完整相容 v8.16 全區以物易物總表：新增台灣時間（UTC+8）每日／每週重置與野外首領即時倒數、全站快搜（Ctrl+K，同步檢索全 10 區以物易物等 6 大資料庫）、多角色每日清單切換＋銀幣／魔族貢品滿溢時間試算、字體縮放（100/110/120%）、個人紀錄 JSON 匯出匯入與回頂部鈕。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.16</span><span class="ver-date">12/21</span><span>精簡每日必做清單至 5 項：移除原第 6 項（每日牛奶換聖水）與第 7 項（佛格斯每日以物易物），全數以物易物改由下方互動總表自由挑選加入選做。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.15</span><span class="ver-date">12/21</span><span>將以物易物速查表擴充為「全 10 區所有 NPC 以物易物互動總表」（支援城鎮、關鍵字、推薦星標 ★★／★／☆ 設計圖與週期篩選）；「選做項目」預設清空以物易物，改由瀏覽者於總表自由點選「＋ 加入選做」自訂並即時雙向連動。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.14</span><span class="ver-date">12/18</span><span>優化「🎯 技能特化＆接技」分頁：為全 20 職業所有流派變體補齊專屬起手連段、實戰循環與特化重點，點擊主流／變體按鈕即時聯動更新右側打法內容，並移除左側推薦按鈕下方之重複短語。</span></li>
@@ -5149,19 +5318,26 @@
             <button type="button" class="mini-pill-btn" data-rseason="S1">S1</button>
             <button type="button" class="mini-pill-btn" data-rseason="S0">S0</button>
           </div>
+          <div class="pill-group" id="runeOwnedFilterTabs">
+            <span class="pill-group-lbl">持有：</span>
+            <button type="button" class="mini-pill-btn active" data-rowned="all">全部</button>
+            <button type="button" class="mini-pill-btn" data-rowned="owned">☑️ 僅已持有</button>
+            <button type="button" class="mini-pill-btn" data-rowned="missing">☐ 僅未持有</button>
+          </div>
           <div class="pill-group" id="runeAccClassWrap" style="display:none;">
             <span class="pill-group-lbl">飾品職業：</span>
             <select id="runeAccClassSelect" class="sim-select" style="min-height:32px;padding:4px 9px;font-size:0.78rem;" aria-label="篩選飾品所屬職業"></select>
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;font-size:0.82rem;color:var(--text-sub);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:6px;font-size:0.82rem;color:var(--text-sub);">
           <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" id="hideDefectChk" style="width:16px;height:16px;accent-color:var(--accent-cyan);" />
             隱藏「有缺陷」符文
           </label>
           <button type="button" class="reset-btn" id="clearRuneFilterBtn" style="min-height:30px;padding:4px 10px;">清除全部篩選</button>
           <span id="runeMatchCount" style="color:var(--accent-cyan);font-weight:700;"></span>
+          <span id="runeOwnedSummary" class="rune-owned-summary"></span>
         </div>
 
         <div id="runeAttrFilters"></div>
@@ -5221,7 +5397,7 @@
     </section>
 
     <div class="footer">
-      《瑪奇 Mobile》S1 攻略資料庫 v9.0｜
+      《瑪奇 Mobile》S1 攻略資料庫 v9.5｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 參考資料來源（SOURCES.md）</a><br>
       資料彙整自 Nexon 官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 與巴哈姆特；配裝介面參考「飯飯的魔法小屋」
     </div>
@@ -5279,6 +5455,49 @@
           </label>
         </div>
         <div class="ux-backup-status" id="uxBackupStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加工／排程倒數計時器彈窗 -->
+  <div class="modal-overlay" id="uxTimerModal" role="dialog" aria-modal="true" aria-label="加工與排程倒數計時器">
+    <div class="ux-modal-box" style="max-width:560px;">
+      <div class="ux-modal-head">
+        <strong style="color:var(--accent-cyan);font-size:0.95rem;">⏳ 加工／排程倒數計時器（最多 6 組）</strong>
+        <button type="button" class="reset-btn" id="uxTimerClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
+      </div>
+      <div class="ux-modal-body" id="uxTimerBody"></div>
+    </div>
+  </div>
+
+  <!-- 手機版設定抽屜彈窗 -->
+  <div class="modal-overlay" id="uxSettingsModal" role="dialog" aria-modal="true" aria-label="網頁顯示設定與備份">
+    <div class="ux-modal-box" style="max-width:440px;">
+      <div class="ux-modal-head">
+        <strong style="color:var(--accent-gold);font-size:0.95rem;">⚙️ 顯示風格・字體與紀錄備份</strong>
+        <button type="button" class="reset-btn" id="uxSettingsClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
+      </div>
+      <div class="ux-modal-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">🎨 網頁風格主題</div>
+          <div class="theme-bar" role="group" aria-label="手機切換網頁風格" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+            <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
+            <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
+            <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 曜石</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">🔤 閱讀字體大小</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+            <button type="button" class="mini-pill-btn" data-ux-set-font="100">100% 標準</button>
+            <button type="button" class="mini-pill-btn" data-ux-set-font="110">110% 舒適</button>
+            <button type="button" class="mini-pill-btn" data-ux-set-font="120">120% 大字</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">💾 個人進度搬家（JSON）</div>
+          <button type="button" class="sp-run-btn cyan" id="uxMobOpenBackupBtn" style="width:100%;">📥 匯出／還原個人紀錄備份檔</button>
+        </div>
       </div>
     </div>
   </div>
@@ -6207,13 +6426,44 @@
     let altTargetSlot = 'weapon';
     let altTargetIdx = 0;
     let altMode = 'similar'; // 'similar' | 'filter'
-    let altScope = 'all';    // 'all' | 'box6' | 'star6' | 'star8'
+    let altScope = 'all';    // 'all' | 'box6' | 'star6' | 'star7' | 'star8'
     let altSeason = 'all';   // 'all' | 'S1' | 'S0'
     let altHideDefect = false;
+    let altOwnedOnly = false;
     let altSearchKw = '';
     let altSelectedTags = new Set();
     let altVisibleCount = 12;
     let altLastSwapMsg = '';
+
+    // 符文「已持有／已記憶」收集紀錄（自動包含於 JSON 備份還原）
+    const OWNED_RUNES_KEY = 'mabi_s1_owned_runes_v1';
+    const ownedRuneIds = new Set();
+    let currentRuneOwned = 'all'; // 'all' | 'owned' | 'missing'
+    try {
+      const rawOwned = localStorage.getItem(OWNED_RUNES_KEY);
+      if (rawOwned) {
+        const arr = JSON.parse(rawOwned);
+        if (Array.isArray(arr)) arr.forEach(id => ownedRuneIds.add(id));
+      }
+    } catch (e) {}
+
+    function saveOwnedRunes() {
+      try { localStorage.setItem(OWNED_RUNES_KEY, JSON.stringify([...ownedRuneIds])); } catch (e) {}
+    }
+
+    function updateOwnedRuneSummary() {
+      const el = document.getElementById('runeOwnedSummary');
+      if (!el) return;
+      let s8 = 0, s7 = 0, s6 = 0;
+      ownedRuneIds.forEach(id => {
+        const r = runeById[id];
+        if (!r) return;
+        if (r.star === 8) s8++;
+        else if (r.star === 7) s7++;
+        else if (r.star === 6) s6++;
+      });
+      el.textContent = '☑️ 已持有：' + ownedRuneIds.size + ' / ' + runeList.length + '（8★:' + s8 + '・7★:' + s7 + '・6★:' + s6 + '）';
+    }
 
     const SLOT_META = {
       weapon: { label: '武器', icon: '🗡️', max: 1 },
@@ -6355,6 +6605,7 @@
     function matchesAltCandidateFilters(r) {
       if (!r) return false;
       if (altHideDefect && r.hasDefect) return false;
+      if (altOwnedOnly && !ownedRuneIds.has(r.id)) return false;
       const isProto = r.name.includes('原型');
       if (altScope === 'box6' && !(r.star === 6 && r.season === 'S0' && r.rarity === '傳說' && !isProto)) return false;
       if (altScope === 'star6' && r.star !== 6) return false;
@@ -6551,6 +6802,9 @@
           '</div>' +
           '<label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-sub);cursor:pointer;">' +
             '<input type="checkbox" id="altHideDefectChk"' + (altHideDefect ? ' checked' : '') + ' style="width:15px;height:15px;accent-color:var(--accent-cyan);" /> 隱藏有缺陷' +
+          '</label>' +
+          '<label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--accent-emerald);font-weight:700;cursor:pointer;">' +
+            '<input type="checkbox" id="altOwnedOnlyChk"' + (altOwnedOnly ? ' checked' : '') + ' style="width:15px;height:15px;accent-color:var(--accent-emerald);" /> 僅我已持有（' + ownedRuneIds.size + '）' +
           '</label>' +
           '<span style="font-size:0.79rem;color:var(--accent-cyan);font-weight:800;">符合 ' + ranked.length + ' 顆</span>' +
         '</div>' +
@@ -6778,6 +7032,10 @@
           altHideDefect = e.target.checked;
           altVisibleCount = 12;
           renderAltPanel(true);
+        } else if (e.target && e.target.id === 'altOwnedOnlyChk') {
+          altOwnedOnly = e.target.checked;
+          altVisibleCount = 12;
+          renderAltPanel(true);
         }
       });
 
@@ -6924,6 +7182,7 @@
 
     function renderRuneLibrary() {
       updateSlotTabCounts();
+      updateOwnedRuneSummary();
       if (runeAccClassWrap) {
         runeAccClassWrap.style.display = (currentRuneSlot === 'accessory') ? 'inline-flex' : 'none';
       }
@@ -6946,6 +7205,8 @@
 
       const filtered = pool.filter(r => {
         if (hideDefect && r.hasDefect) return false;
+        if (currentRuneOwned === 'owned' && !ownedRuneIds.has(r.id)) return false;
+        if (currentRuneOwned === 'missing' && ownedRuneIds.has(r.id)) return false;
         if (kw) {
           const blob = (r.name + ' ' + (r.orig || '') + ' ' + (r.job || '') + ' ' + r.effect + ' ' + (r.nc || []).join(' ') + ' ' + (r.tags || []).join(' ')).toLowerCase();
           if (!blob.includes(kw)) return false;
@@ -6983,6 +7244,7 @@
           ? ' <span class="r-tag" style="color:var(--accent-cyan);">' + escapeHtml(r.job || '全職共通') + '</span>'
           : '';
         const tagHtml = (r.tags || []).slice(0, 6).map(t => '<span class="r-tag">' + escapeHtml(t) + '</span>').join('');
+        const isOwned = ownedRuneIds.has(r.id);
 
         card.innerHTML =
           '<div>' +
@@ -6994,8 +7256,22 @@
           '</div>' +
           '<div class="rune-card-foot" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
             '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + (tagHtml || '<span class="r-tag">通用機能</span>') + '</div>' +
-            '<button type="button" class="rl-card-lookup-btn" data-rl-jump="' + escapeHtml(r.id) + '">👤 查適用職業</button>' +
+            '<div class="rune-card-actions">' +
+              '<button type="button" class="rl-owned-btn' + (isOwned ? ' owned' : '') + '" data-rl-own="' + escapeHtml(r.id) + '">' + (isOwned ? '☑️ 已持有' : '☐ 持有') + '</button>' +
+              '<button type="button" class="rl-card-lookup-btn" data-rl-jump="' + escapeHtml(r.id) + '">👤 查適用職業</button>' +
+            '</div>' +
           '</div>';
+
+        const ownBtn = card.querySelector('[data-rl-own]');
+        if (ownBtn) {
+          ownBtn.addEventListener('click', () => {
+            if (ownedRuneIds.has(r.id)) ownedRuneIds.delete(r.id);
+            else ownedRuneIds.add(r.id);
+            saveOwnedRunes();
+            renderRuneLibrary();
+            if (altPanelOpen) renderAltPanel(false);
+          });
+        }
 
         const lookupBtn = card.querySelector('[data-rl-jump]');
         if (lookupBtn) {
@@ -7037,6 +7313,7 @@
         altScope = 'all';
         altSeason = 'all';
         altHideDefect = false;
+        altOwnedOnly = false;
         altSelectedTags.clear();
         altVisibleCount = 12;
         renderAltPanel(true);
@@ -7088,6 +7365,16 @@
       });
     });
 
+    const runeOwnedFilterBtns = document.querySelectorAll('#runeOwnedFilterTabs [data-rowned]');
+    runeOwnedFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRuneOwned = btn.getAttribute('data-rowned') || 'all';
+        runeVisibleLimit = PAGE_SIZE;
+        runeOwnedFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderRuneLibrary();
+      });
+    });
+
     runeLoadMoreBtn.addEventListener('click', () => {
       runeVisibleLimit += PAGE_SIZE;
       renderRuneLibrary();
@@ -7106,11 +7393,13 @@
       hideDefectChk.checked = false;
       currentRuneStar = 'all';
       currentRuneSeason = 'all';
+      currentRuneOwned = 'all';
       currentRuneAccClass = 'all';
       if (runeAccClassSelect) runeAccClassSelect.value = 'all';
       runeVisibleLimit = PAGE_SIZE;
       runeStarTabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-rstar') === 'all'));
       runeSeasonTabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-rseason') === 'all'));
+      runeOwnedFilterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-rowned') === 'all'));
       selectedAttrTags.clear();
       runeAttrFilters.querySelectorAll('.attr-chip').forEach(b => b.classList.remove('active'));
       renderRuneLibrary();
@@ -7603,6 +7892,9 @@
     colorizeSiteTownNames();
     window.addEventListener('hashchange', initFromHash);
     initFromHash();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   </script>
   <script src="./ux-helper.js"></script>
 </body>
