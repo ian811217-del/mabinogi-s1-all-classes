@@ -1,0 +1,897 @@
+/* =====================================================================
+   《瑪奇 Mobile》v9.0 便利性強化套件 (ux-helper.js)
+   完整相容 v8.16 全區域以物易物 (barter-codex.js) 與自訂選做清單：
+   1. 頁首即時狀態列（UTC+8 台灣時間：每日 06:00 / 每週一 06:00 / 野外首領 / 今日週幾本）
+   2. 全站快搜（Ctrl+K）：同步跨 6 大資料庫（20 職／特化／622 符文／262 配方／64 採集／全 10 區以物易物）
+   3. 多角色每日作業矩陣（動態相容自訂選做項目）＋ 銀幣／魔族貢品「滿溢時間預測器」
+   4. 字體縮放（100% / 110% / 120%）、個人紀錄 JSON 匯出匯入、回頂部懸浮鈕
+   ===================================================================== */
+(function () {
+  const FONT_KEY = 'mabi_s1_font_scale_v1';
+  const MULTI_DAILY_KEY = 'mabi_s1_multi_daily_v1';
+  const LEGACY_DAILY_KEY = 'mabi_s1_daily_checklist_v2';
+
+  const BOSS_HOURS = [12, 18, 20, 22];
+  const WEEKDAY_DUNGEON = [
+    { day: '週日', label: '自選週幾地下城' },
+    { day: '週一', label: '金幣地下城' },
+    { day: '週二', label: '寶石地下城' },
+    { day: '週三', label: '催化劑地下城' },
+    { day: '週四', label: '金幣地下城' },
+    { day: '週五', label: '寶石地下城' },
+    { day: '週六', label: '催化劑地下城' }
+  ];
+
+  const REGION_NAMES = {
+    tir: '堤爾克那', dugald: '杜加德走廊', dunbarton: '杜巴頓', colhen: '庫漢',
+    lairt: '萊爾特丘陵', bangor: '班克爾', frost: '冰霜峽谷',
+    samil: '山米爾臨時營地', emain: '艾明馬夏', cat: '地下城・貓商人'
+  };
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getTaipeiParts(ms) {
+    const shifted = new Date(ms + 8 * 3600000);
+    return {
+      y: shifted.getUTCFullYear(),
+      m: shifted.getUTCMonth() + 1,
+      d: shifted.getUTCDate(),
+      dow: shifted.getUTCDay(),
+      hh: shifted.getUTCHours(),
+      mm: shifted.getUTCMinutes(),
+      ss: shifted.getUTCSeconds()
+    };
+  }
+
+  // 以台灣時間 06:00 為界線的遊戲日鍵值
+  function getGameDayKey(ms) {
+    const shifted = new Date(ms + (8 - 6) * 3600000);
+    return shifted.getUTCFullYear() + '-' +
+      String(shifted.getUTCMonth() + 1).padStart(2, '0') + '-' +
+      String(shifted.getUTCDate()).padStart(2, '0');
+  }
+
+  function formatDuration(ms) {
+    const totalMin = Math.max(0, Math.ceil(ms / 60000));
+    const days = Math.floor(totalMin / 1440);
+    const hrs = Math.floor((totalMin % 1440) / 60);
+    const mins = totalMin % 60;
+    if (days > 0) return days + ' 天 ' + hrs + ' 時';
+    if (hrs > 0) return hrs + ' 時 ' + String(mins).padStart(2, '0') + ' 分';
+    return mins + ' 分鐘';
+  }
+
+  function formatTaipeiClock(targetMs, nowMs) {
+    const nowP = getTaipeiParts(nowMs);
+    const tP = getTaipeiParts(targetMs);
+    const pad = n => String(n).padStart(2, '0');
+    const hm = pad(tP.hh) + ':' + pad(tP.mm);
+    const dayDiff = Math.floor((Date.UTC(tP.y, tP.m - 1, tP.d) - Date.UTC(nowP.y, nowP.m - 1, nowP.d)) / 86400000);
+    if (dayDiff <= 0) return '今天 ' + hm;
+    if (dayDiff === 1) return '明天 ' + hm;
+    if (dayDiff === 2) return '後天 ' + hm;
+    return tP.m + '/' + tP.d + ' ' + hm;
+  }
+
+  // =====================================================================
+  // 1. 頁首即時重置倒數與今日排程列（UTC+8）
+  // =====================================================================
+  function initLiveStatusBar() {
+    const bar = document.getElementById('liveStatusBar');
+    if (!bar) return;
+
+    function update() {
+      const now = Date.now();
+      const tp = getTaipeiParts(now);
+
+      let nextDailyUtc = Date.UTC(tp.y, tp.m - 1, tp.d, 6 - 8, 0, 0);
+      if (nextDailyUtc <= now) nextDailyUtc += 86400000;
+      const dailyRem = nextDailyUtc - now;
+
+      const daysUntilMon = (1 - tp.dow + 7) % 7;
+      let nextWeeklyUtc = Date.UTC(tp.y, tp.m - 1, tp.d + daysUntilMon, 6 - 8, 0, 0);
+      if (nextWeeklyUtc <= now) nextWeeklyUtc += 7 * 86400000;
+      const weeklyRem = nextWeeklyUtc - now;
+
+      let nextBossUtc = null;
+      let nextBossHour = BOSS_HOURS[0];
+      for (let i = 0; i < BOSS_HOURS.length; i++) {
+        const cand = Date.UTC(tp.y, tp.m - 1, tp.d, BOSS_HOURS[i] - 8, 0, 0);
+        if (cand > now) {
+          nextBossUtc = cand;
+          nextBossHour = BOSS_HOURS[i];
+          break;
+        }
+      }
+      if (!nextBossUtc) {
+        nextBossUtc = Date.UTC(tp.y, tp.m - 1, tp.d + 1, BOSS_HOURS[0] - 8, 0, 0);
+        nextBossHour = BOSS_HOURS[0];
+      }
+      const bossRem = nextBossUtc - now;
+      const bossSoon = bossRem <= 15 * 60000;
+
+      const gameDayParts = getTaipeiParts(now - 6 * 3600000);
+      const wdInfo = WEEKDAY_DUNGEON[gameDayParts.dow] || WEEKDAY_DUNGEON[0];
+
+      bar.innerHTML =
+        '<span class="ux-stat-chip" title="台灣時間每日 06:00 重置">' +
+          '<span class="ux-stat-lbl">🌅 每日重置</span>' +
+          '<strong class="ux-stat-val">' + formatDuration(dailyRem) + '</strong>' +
+        '</span>' +
+        '<span class="ux-stat-chip" title="台灣時間每週一 06:00 重置">' +
+          '<span class="ux-stat-lbl">📆 每週重置</span>' +
+          '<strong class="ux-stat-val">' + formatDuration(weeklyRem) + '</strong>' +
+        '</span>' +
+        '<span class="ux-stat-chip' + (bossSoon ? ' warn' : '') + '" title="每日 12:00 / 18:00 / 20:00 / 22:00 出現">' +
+          '<span class="ux-stat-lbl">👹 野外王 ' + String(nextBossHour).padStart(2, '0') + ':00</span>' +
+          '<strong class="ux-stat-val">' + (bossSoon ? '即將開打 ' : '剩 ') + formatDuration(bossRem) + '</strong>' +
+        '</span>' +
+        '<button type="button" class="ux-stat-chip action" id="uxTodayDungeonBtn" title="前往每日必做與週幾地下城對照表">' +
+          '<span class="ux-stat-lbl">📅 ' + wdInfo.day + '</span>' +
+          '<strong class="ux-stat-val">' + wdInfo.label + '</strong>' +
+        '</button>';
+
+      const btn = document.getElementById('uxTodayDungeonBtn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          if (typeof window.MABI_SWITCH_SECTION === 'function') window.MABI_SWITCH_SECTION('daily');
+        });
+      }
+    }
+
+    update();
+    setInterval(update, 30000);
+  }
+
+  // =====================================================================
+  // 2. 字體大小縮放（100% / 110% / 120%）
+  // =====================================================================
+  function initFontScaler() {
+    const btn = document.getElementById('uxFontScaleBtn');
+    const scales = [100, 110, 120];
+    let cur = 100;
+    try {
+      const saved = Number(localStorage.getItem(FONT_KEY));
+      if (scales.includes(saved)) cur = saved;
+    } catch (e) {}
+
+    function apply(val, persist) {
+      cur = val;
+      document.documentElement.style.fontSize = val === 100 ? '' : (16 * val / 100) + 'px';
+      if (btn) btn.textContent = '🔤 ' + val + '%';
+      if (persist) {
+        try { localStorage.setItem(FONT_KEY, String(val)); } catch (e) {}
+      }
+    }
+
+    apply(cur, false);
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = scales[(scales.indexOf(cur) + 1) % scales.length];
+        apply(next, true);
+      });
+    }
+  }
+
+  // =====================================================================
+  // 3. 個人進度 JSON 匯出／匯入（換裝置無痛搬家）
+  // =====================================================================
+  function initDataBackupModal() {
+    const openBtn = document.getElementById('uxBackupBtn');
+    const modal = document.getElementById('uxBackupModal');
+    if (!openBtn || !modal) return;
+
+    const closeBtn = document.getElementById('uxBackupClose');
+    const exportBtn = document.getElementById('uxExportJsonBtn');
+    const importInput = document.getElementById('uxImportJsonInput');
+    const statusEl = document.getElementById('uxBackupStatus');
+
+    function close() { modal.classList.remove('open'); }
+    function open() {
+      if (statusEl) statusEl.textContent = '';
+      modal.classList.add('open');
+    }
+
+    openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        try {
+          const payload = { version: 'v9.0', exportedAt: new Date().toISOString(), data: {} };
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('mabi_s1_')) {
+              payload.data[k] = localStorage.getItem(k);
+            }
+          }
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const d = new Date();
+          const ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+          a.href = url;
+          a.download = 'mabi-s1-backup-' + ds + '.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          if (statusEl) statusEl.textContent = '✓ 已匯出 ' + Object.keys(payload.data).length + ' 項個人設定與進度！';
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '匯出失敗：' + err.message;
+        }
+      });
+    }
+
+    if (importInput) {
+      importInput.addEventListener('change', () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || typeof parsed.data !== 'object') {
+              throw new Error('檔案格式不符（請選擇本網站匯出的 JSON 備份檔）');
+            }
+            let restored = 0;
+            Object.entries(parsed.data).forEach(([k, v]) => {
+              if (k.startsWith('mabi_s1_') && typeof v === 'string') {
+                localStorage.setItem(k, v);
+                restored++;
+              }
+            });
+            if (statusEl) statusEl.textContent = '✓ 已還原 ' + restored + ' 項紀錄，即將重新載入畫面…';
+            setTimeout(() => window.location.reload(), 650);
+          } catch (err) {
+            if (statusEl) statusEl.textContent = '匯入失敗：' + err.message;
+          }
+        };
+        reader.readAsText(file);
+        importInput.value = '';
+      });
+    }
+  }
+
+  // =====================================================================
+  // 4. 全站快速搜尋（Ctrl+K，同步跨 6 大資料庫含全 10 區以物易物）
+  // =====================================================================
+  function initGlobalSearch() {
+    const openBtn = document.getElementById('uxGlobalSearchBtn');
+    const modal = document.getElementById('uxSearchModal');
+    const inp = document.getElementById('uxSearchInput');
+    const resBox = document.getElementById('uxSearchResults');
+    const closeBtn = document.getElementById('uxSearchClose');
+    if (!modal || !inp || !resBox) return;
+
+    let isComposing = false;
+
+    function open() {
+      modal.classList.add('open');
+      renderResults(inp.value);
+      setTimeout(() => inp.focus(), 40);
+    }
+    function close() {
+      modal.classList.remove('open');
+    }
+
+    if (openBtn) openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('open')) close();
+        else open();
+      } else if (e.key === 'Escape' && modal.classList.contains('open')) {
+        close();
+      }
+    });
+
+    function jumpToCodex(name, mode) {
+      if (typeof window.MABI_SWITCH_SECTION === 'function') window.MABI_SWITCH_SECTION('codex');
+      setTimeout(() => {
+        const modeBtn = document.querySelector('#craftingCodexRoot button[data-cx-mode="' + (mode || 'product') + '"]');
+        if (modeBtn) modeBtn.click();
+        const cInp = document.getElementById('cxSearchInput');
+        if (cInp) {
+          cInp.value = name;
+          cInp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const root = document.getElementById('craftingCodexRoot');
+        if (root) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function jumpToGather(catId, itemId) {
+      if (typeof window.MABI_SWITCH_SECTION === 'function') window.MABI_SWITCH_SECTION('life');
+      setTimeout(() => {
+        const catSel = document.getElementById('glCatSelect');
+        const itemSel = document.getElementById('glItemSelect');
+        if (catSel) {
+          catSel.value = catId;
+          catSel.dispatchEvent(new Event('change'));
+        }
+        if (itemSel) {
+          itemSel.value = itemId;
+          itemSel.dispatchEvent(new Event('change'));
+        }
+        const box = document.getElementById('gatherLookupRoot');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function jumpToBarter(searchTerm) {
+      if (typeof window.MABI_SWITCH_SECTION === 'function') window.MABI_SWITCH_SECTION('daily');
+      setTimeout(() => {
+        const root = document.getElementById('barterCodexRoot');
+        if (root) {
+          const allRegBtn = root.querySelector('button[data-bt-region="all"]');
+          if (allRegBtn) allRegBtn.click();
+          const bInp = root.querySelector('input[type="text"], input.search-box');
+          if (bInp) {
+            bInp.value = searchTerm;
+            bInp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        }
+        const card = document.getElementById('highCpBarterCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function renderResults(rawKw) {
+      const kw = String(rawKw || '').trim().toLowerCase();
+      if (!kw) {
+        resBox.innerHTML =
+          '<div class="ux-gs-empty">' +
+            '輸入關鍵字即可同時搜尋 <strong>全 20 職攻略、Lv.30 技能特化、622 顆符文、262 筆配方、64 採集點、全 10 區以物易物 NPC</strong>。<br>' +
+            '<div class="ux-gs-hints">' +
+              ['暗黑術士', '解決者', '角鬥士', '奶油醬牛排', '高級原木', '聖水'].map(s =>
+                '<button type="button" class="mini-pill-btn" data-gs-hint="' + esc(s) + '">' + esc(s) + '</button>'
+              ).join('') +
+            '</div>' +
+          '</div>';
+        resBox.querySelectorAll('[data-gs-hint]').forEach(b => {
+          b.addEventListener('click', () => {
+            inp.value = b.getAttribute('data-gs-hint');
+            renderResults(inp.value);
+            inp.focus();
+          });
+        });
+        return;
+      }
+
+      const groups = [];
+
+      // 1. 職業與技能特化
+      const classes = Array.isArray(window.MABI_CLASSES) ? window.MABI_CLASSES : [];
+      const specData = Array.isArray(window.__MABI_SPEC_DATA) ? window.__MABI_SPEC_DATA : [];
+      const clsHits = classes.filter(c => {
+        const sp = specData.find(x => x.id === c.id);
+        const blob = (c.name + ' ' + (c.famLabel || '') + ' ' + (c.weapon || '') + ' ' + (c.roles || []).join(' ') + ' ' + (sp ? sp.primaryLabel + ' ' + sp.skills.map(s => s.name).join(' ') : '')).toLowerCase();
+        return blob.includes(kw);
+      }).slice(0, 5);
+      if (clsHits.length) {
+        groups.push({
+          title: '⚔️ 職業攻略 ＆ 技能特化',
+          items: clsHits.map(c => {
+            const sp = specData.find(x => x.id === c.id);
+            return {
+              label: c.name,
+              sub: (c.famLabel || '') + (sp ? '｜推 Lv.30：' + sp.primary.join('-') : ''),
+              extraBtn: sp ? { text: '🎯 特化接技', run: () => { close(); if (window.MABI_OPEN_SKILL_SPEC) window.MABI_OPEN_SKILL_SPEC(c.id); } } : null,
+              run: () => {
+                close();
+                if (window.MABI_SWITCH_SECTION) window.MABI_SWITCH_SECTION('classes');
+                setTimeout(() => { if (window.MABI_OPEN_CLASS_BY_ID) window.MABI_OPEN_CLASS_BY_ID(c.id); }, 40);
+              }
+            };
+          })
+        });
+      }
+
+      // 2. 符文（622 顆）
+      const runes = Array.isArray(window.MABI_RUNES) ? window.MABI_RUNES : [];
+      const runeHits = runes.filter(r =>
+        (r.name + ' ' + (r.effect || '') + ' ' + (r.job || '') + ' ' + (r.tags || []).join(' ')).toLowerCase().includes(kw)
+      ).sort((a, b) => {
+        const aEx = a.name.toLowerCase().includes(kw) ? 0 : 1;
+        const bEx = b.name.toLowerCase().includes(kw) ? 0 : 1;
+        return (aEx - bEx) || (b.star - a.star);
+      }).slice(0, 6);
+      if (runeHits.length) {
+        groups.push({
+          title: '🔮 符文圖鑑＆適用職業反查',
+          items: runeHits.map(r => ({
+            label: r.name + ' ★' + r.star + '（' + r.rarity + ' ' + r.season + '）',
+            sub: (r.effect || '').slice(0, 58),
+            run: () => {
+              close();
+              if (window.MABI_SWITCH_SECTION) window.MABI_SWITCH_SECTION('runes');
+              setTimeout(() => { if (window.MABI_REVERSE_LOOKUP_RUNE) window.MABI_REVERSE_LOOKUP_RUNE(r.id); }, 50);
+            }
+          }))
+        });
+      }
+
+      // 3. 配方＆材料（262 筆）
+      const recipes = Array.isArray(window.MABI_RECIPES) ? window.MABI_RECIPES : [];
+      const recHits = recipes.filter(r =>
+        (r.name + ' ' + (r.sub || '') + ' ' + (r.ings || []).map(i => i.n).join(' ')).toLowerCase().includes(kw)
+      ).sort((a, b) => (a.name.toLowerCase().includes(kw) ? 0 : 1) - (b.name.toLowerCase().includes(kw) ? 0 : 1)).slice(0, 6);
+      if (recHits.length) {
+        groups.push({
+          title: '📖 雙向配方＆材料圖鑑',
+          items: recHits.map(r => ({
+            label: r.name + ' ×' + (r.out || 1),
+            sub: (r.fac || r.sub || '') + '｜材料：' + (r.ings || []).map(i => i.n + '×' + i.q).join('、'),
+            run: () => { close(); jumpToCodex(r.name, 'product'); }
+          }))
+        });
+      }
+
+      // 4. 採集點速查（64 項）
+      const gCats = Array.isArray(window.MABI_GATHER_CATEGORIES) ? window.MABI_GATHER_CATEGORIES : [];
+      const gHits = [];
+      gCats.forEach(cat => {
+        (cat.items || []).forEach(it => {
+          const blob = (it.name + ' ' + (it.level || '') + ' ' + (it.drops || '') + ' ' + (it.locations || '')).toLowerCase();
+          if (blob.includes(kw)) gHits.push({ cat, it });
+        });
+      });
+      if (gHits.length) {
+        groups.push({
+          title: '🌿 生活採集點速查',
+          items: gHits.slice(0, 5).map(({ cat, it }) => ({
+            label: it.name + (it.level ? '（' + it.level + '）' : ''),
+            sub: cat.label + '｜' + String(it.locations || '').replace(/\n/g, ' ／ ').slice(0, 54),
+            run: () => { close(); jumpToGather(cat.id, it.id); }
+          }))
+        });
+      }
+
+      // 5. 全 10 區以物易物 NPC（直接使用 barter-codex.js 之 window.MABI_ALL_BARTERS）
+      const allBarters = Array.isArray(window.MABI_ALL_BARTERS) ? window.MABI_ALL_BARTERS : [];
+      const bHits = allBarters.filter(b => {
+        const regName = REGION_NAMES[b.r] || b.r || '';
+        return (regName + ' ' + b.npc + ' ' + b.pay + ' ' + b.get + ' ' + (b.note || '')).toLowerCase().includes(kw);
+      }).sort((a, b) => (b.star || 0) - (a.star || 0)).slice(0, 6);
+      if (bHits.length) {
+        groups.push({
+          title: '🔄 全區域 NPC 以物易物總表',
+          items: bHits.map(b => ({
+            label: (REGION_NAMES[b.r] || b.r) + '｜' + b.npc + (b.star === 2 ? ' ★★' : (b.star === 1 ? ' ★' : '')),
+            sub: b.pay + ' → ' + b.get + '（' + b.limit + '）',
+            run: () => { close(); jumpToBarter(b.npc); }
+          }))
+        });
+      }
+
+      if (!groups.length) {
+        resBox.innerHTML = '<div class="ux-gs-empty">找不到符合「<strong>' + esc(rawKw) + '</strong>」的資料，請嘗試簡短關鍵字（如：暗黑、解決者、原木、聖水）。</div>';
+        return;
+      }
+
+      resBox.innerHTML = '';
+      groups.forEach(g => {
+        const wrap = document.createElement('div');
+        wrap.className = 'ux-gs-group';
+        wrap.innerHTML = '<div class="ux-gs-gtitle">' + esc(g.title) + '</div>';
+        g.items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'ux-gs-item';
+          const mainBtn = document.createElement('button');
+          mainBtn.type = 'button';
+          mainBtn.className = 'ux-gs-main';
+          mainBtn.innerHTML = '<strong>' + esc(item.label) + '</strong><span>' + esc(item.sub) + '</span>';
+          mainBtn.addEventListener('click', item.run);
+          row.appendChild(mainBtn);
+          if (item.extraBtn) {
+            const eb = document.createElement('button');
+            eb.type = 'button';
+            eb.className = 'rl-act-btn primary';
+            eb.textContent = item.extraBtn.text;
+            eb.addEventListener('click', item.extraBtn.run);
+            row.appendChild(eb);
+          }
+          wrap.appendChild(row);
+        });
+        resBox.appendChild(wrap);
+      });
+    }
+
+    inp.addEventListener('compositionstart', () => { isComposing = true; });
+    inp.addEventListener('compositionend', () => { isComposing = false; renderResults(inp.value); });
+    inp.addEventListener('input', () => { if (!isComposing) renderResults(inp.value); });
+  }
+
+  // =====================================================================
+  // 5. 多角色每日作業矩陣（動態相容自訂選做）＋ 銀幣／魔族貢品滿溢預測器
+  // =====================================================================
+  function initMultiCharDaily() {
+    const mount = document.getElementById('multiCharDailyRoot');
+    const dailyList = document.getElementById('dailyChecklist');
+    const optList = document.getElementById('optionalChecklist');
+    if (!mount || !dailyList || !optList) return;
+
+    const getDailyInputs = () => Array.from(dailyList.querySelectorAll('input[type="checkbox"]'));
+    const getOptInputs = () => Array.from(optList.querySelectorAll('input[type="checkbox"]'));
+    const getAllInputs = () => getDailyInputs().concat(getOptInputs());
+
+    const progressEl = document.getElementById('checkProgress');
+    const optProgressEl = document.getElementById('optionalProgress');
+    const resetBtn = document.getElementById('resetChecklist');
+
+    const todayKey = getGameDayKey(Date.now());
+    const MAX_CHARS = 6;
+
+    function createChar(id, name, note, checkedIds) {
+      return {
+        id,
+        name,
+        note: note || '',
+        date: todayKey,
+        checked: Array.isArray(checkedIds) ? checkedIds : [],
+        silver: 0,
+        silverCap: 100,
+        silverAt: Date.now(),
+        tribute: 0,
+        tributeCap: 10,
+        tributeAt: Date.now()
+      };
+    }
+
+    let state = null;
+    try {
+      const raw = localStorage.getItem(MULTI_DAILY_KEY);
+      if (raw) state = JSON.parse(raw);
+    } catch (e) {}
+
+    if (!state || !Array.isArray(state.chars) || !state.chars.length) {
+      let legacyItems = [];
+      try {
+        const lRaw = localStorage.getItem(LEGACY_DAILY_KEY);
+        if (lRaw) {
+          const lp = JSON.parse(lRaw);
+          if (lp && Array.isArray(lp.items)) legacyItems = lp.items;
+        }
+      } catch (e) {}
+      state = {
+        activeId: 'c1',
+        showCalc: true,
+        chars: [createChar('c1', '本尊', '', legacyItems)]
+      };
+    }
+
+    state.chars.forEach(ch => {
+      if (ch.date !== todayKey) {
+        ch.date = todayKey;
+        ch.checked = [];
+      }
+      if (typeof ch.silverCap !== 'number') ch.silverCap = 100;
+      if (typeof ch.tributeCap !== 'number') ch.tributeCap = 10;
+    });
+    if (!state.chars.some(c => c.id === state.activeId)) {
+      state.activeId = state.chars[0].id;
+    }
+
+    function getActiveChar() {
+      return state.chars.find(c => c.id === state.activeId) || state.chars[0];
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(MULTI_DAILY_KEY, JSON.stringify(state));
+        const main = state.chars[0];
+        if (main) {
+          localStorage.setItem(LEGACY_DAILY_KEY, JSON.stringify({ date: todayKey, items: main.checked }));
+        }
+      } catch (e) {}
+    }
+
+    function syncCheckboxesFromActive() {
+      const ch = getActiveChar();
+      const set = new Set(ch.checked || []);
+      const dInputs = getDailyInputs();
+      const oInputs = getOptInputs();
+      let dDone = 0, oDone = 0;
+      dInputs.forEach(inp => {
+        inp.checked = set.has(inp.getAttribute('data-id'));
+        const row = inp.closest('.check-row');
+        if (row) row.classList.toggle('checked', inp.checked);
+        if (inp.checked) dDone++;
+      });
+      oInputs.forEach(inp => {
+        inp.checked = set.has(inp.getAttribute('data-id'));
+        const row = inp.closest('.check-row');
+        if (row) row.classList.toggle('checked', inp.checked);
+        if (inp.checked) oDone++;
+      });
+      if (progressEl) progressEl.textContent = '今日必做（' + ch.name + '）：' + dDone + ' / ' + dInputs.length;
+      if (optProgressEl) optProgressEl.textContent = '選做加分（' + ch.name + '）：' + oDone + ' / ' + oInputs.length;
+    }
+
+    function captureCheckboxesToActive() {
+      const ch = getActiveChar();
+      ch.date = todayKey;
+      ch.checked = getAllInputs().filter(i => i.checked).map(i => i.getAttribute('data-id'));
+      persist();
+      syncCheckboxesFromActive();
+      renderMount();
+    }
+
+    function calcRegen(curVal, cap, updatedAt, intervalMin) {
+      const now = Date.now();
+      const elapsedMin = Math.max(0, (now - (updatedAt || now)) / 60000);
+      const gained = Math.floor(elapsedMin / intervalMin);
+      const estNow = Math.min(cap, Math.max(0, (Number(curVal) || 0) + gained));
+      if (estNow >= cap) {
+        return { estNow, gained, full: true, soon: true, text: '⚠️ 已達上限（停止恢復）' };
+      }
+      const need = cap - estNow;
+      const remMs = need * intervalMin * 60000 - ((elapsedMin % intervalMin) * 60000);
+      const fullAt = now + Math.max(0, remMs);
+      const soon = remMs <= 4 * 3600000;
+      return {
+        estNow,
+        gained,
+        full: false,
+        soon,
+        text: '約 ' + formatTaipeiClock(fullAt, now) + ' 補滿（剩 ' + formatDuration(remMs) + '）'
+      };
+    }
+
+    function renderMount() {
+      const ch = getActiveChar();
+      const dInputs = getDailyInputs();
+      const oInputs = getOptInputs();
+      const dIds = dInputs.map(i => i.getAttribute('data-id'));
+      const oIds = oInputs.map(i => i.getAttribute('data-id'));
+
+      const sInfo = calcRegen(ch.silver, ch.silverCap, ch.silverAt, 30);
+      const tInfo = calcRegen(ch.tribute, ch.tributeCap, ch.tributeAt, 720);
+
+      const charTabsHtml = state.chars.map(c => {
+        const dCnt = dIds.filter(id => (c.checked || []).includes(id)).length;
+        const allDone = dIds.length > 0 && dCnt === dIds.length;
+        const act = c.id === ch.id ? ' active' : '';
+        return '<button type="button" class="ux-char-tab' + act + (allDone ? ' done' : '') + '" data-ux-char="' + esc(c.id) + '" title="' + esc(c.note || c.name) + '">' +
+          '<span>' + esc(c.name) + '</span>' +
+          '<span class="ux-char-cnt">' + dCnt + '/' + dIds.length + '</span>' +
+        '</button>';
+      }).join('');
+
+      const addBtnHtml = state.chars.length < MAX_CHARS
+        ? '<button type="button" class="ux-char-add" id="uxAddCharBtn">＋ 新增分身</button>'
+        : '';
+
+      const overviewHtml = state.chars.length > 1
+        ? '<div class="ux-char-matrix">' +
+            state.chars.map(c => {
+              const dCnt = dIds.filter(id => (c.checked || []).includes(id)).length;
+              const oCnt = oIds.filter(id => (c.checked || []).includes(id)).length;
+              const cs = calcRegen(c.silver, c.silverCap, c.silverAt, 30);
+              return '<span class="ux-mx-pill' + (c.id === ch.id ? ' active' : '') + '">' +
+                '<strong>' + esc(c.name) + '</strong>：必做 ' + dCnt + '/' + dIds.length + '・選做 ' + oCnt + '/' + oIds.length + '・銀幣約 ' + cs.estNow + '/' + c.silverCap +
+              '</span>';
+            }).join('') +
+          '</div>'
+        : '';
+
+      mount.innerHTML =
+        '<div class="ux-daily-bar">' +
+          '<div class="ux-char-row">' +
+            '<span class="pill-group-lbl" style="align-self:center;">👥 角色切換：</span>' +
+            charTabsHtml +
+            addBtnHtml +
+            '<button type="button" class="mini-pill-btn" id="uxEditCharBtn" title="修改目前角色名稱與備註">✎ 改名／備註</button>' +
+            (state.chars.length > 1 ? '<button type="button" class="mini-pill-btn" id="uxDelCharBtn" title="刪除此分身">✕ 移除此角</button>' : '') +
+            '<button type="button" class="mini-pill-btn" id="uxToggleCalcBtn">' + (state.showCalc ? '▾ 收合銀幣／貢品試算' : '▸ 展開銀幣／貢品滿溢試算') + '</button>' +
+          '</div>' +
+          (ch.note ? '<div class="ux-char-note">📝 角色備註：' + esc(ch.note) + '</div>' : '') +
+          overviewHtml +
+          (state.showCalc
+            ? '<div class="ux-regen-grid">' +
+                '<div class="ux-regen-card">' +
+                  '<div class="ux-regen-top">' +
+                    '<strong>🪙 銀幣滿溢試算（每 30 分 +1）</strong>' +
+                    '<div class="ux-regen-inputs">' +
+                      '<input type="number" id="uxSilverInp" min="0" max="' + ch.silverCap + '" value="' + ch.silver + '" aria-label="目前銀幣數量" />' +
+                      '<span>/</span>' +
+                      '<select id="uxSilverCapSel" aria-label="銀幣上限">' +
+                        [100, 120, 140, 150].map(v => '<option value="' + v + '"' + (ch.silverCap === v ? ' selected' : '') + '>' + v + '</option>').join('') +
+                      '</select>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="ux-regen-res' + (sInfo.soon ? ' warn' : '') + '">' +
+                    (sInfo.gained > 0 ? '推估目前約 <strong>' + sInfo.estNow + '</strong>（含恢復 +' + sInfo.gained + '）｜' : '') +
+                    sInfo.text +
+                  '</div>' +
+                '</div>' +
+                '<div class="ux-regen-card">' +
+                  '<div class="ux-regen-top">' +
+                    '<strong>🔥 魔族貢品滿溢試算（每 12 時 +1）</strong>' +
+                    '<div class="ux-regen-inputs">' +
+                      '<input type="number" id="uxTributeInp" min="0" max="' + ch.tributeCap + '" value="' + ch.tribute + '" aria-label="目前魔族貢品數量" />' +
+                      '<span>/</span>' +
+                      '<select id="uxTributeCapSel" aria-label="魔族貢品上限">' +
+                        [10, 12, 15].map(v => '<option value="' + v + '"' + (ch.tributeCap === v ? ' selected' : '') + '>' + v + '</option>').join('') +
+                      '</select>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="ux-regen-res' + (tInfo.soon ? ' warn' : '') + '">' +
+                    (tInfo.gained > 0 ? '推估目前約 <strong>' + tInfo.estNow + '</strong>（含恢復 +' + tInfo.gained + '）｜' : '') +
+                    tInfo.text +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            : '') +
+        '</div>';
+
+      mount.querySelectorAll('[data-ux-char]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeId = btn.getAttribute('data-ux-char');
+          persist();
+          syncCheckboxesFromActive();
+          renderMount();
+        });
+      });
+
+      const addBtn = document.getElementById('uxAddCharBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          const idx = state.chars.length;
+          const id = 'c' + Date.now();
+          state.chars.push(createChar(id, '分身 ' + idx, '', []));
+          state.activeId = id;
+          persist();
+          syncCheckboxesFromActive();
+          renderMount();
+        });
+      }
+
+      const editBtn = document.getElementById('uxEditCharBtn');
+      if (editBtn) {
+        editBtn.addEventListener('click', () => {
+          const newName = window.prompt('輸入角色名稱（如：本尊・暗黑術士）：', ch.name);
+          if (newName !== null && newName.trim()) ch.name = newName.trim().slice(0, 16);
+          const newNote = window.prompt('輸入角色備註（選填，如：主刷巴里深淵／採集分身）：', ch.note || '');
+          if (newNote !== null) ch.note = newNote.trim().slice(0, 50);
+          persist();
+          syncCheckboxesFromActive();
+          renderMount();
+        });
+      }
+
+      const delBtn = document.getElementById('uxDelCharBtn');
+      if (delBtn) {
+        delBtn.addEventListener('click', () => {
+          if (state.chars.length <= 1) return;
+          state.chars = state.chars.filter(c => c.id !== ch.id);
+          state.activeId = state.chars[0].id;
+          persist();
+          syncCheckboxesFromActive();
+          renderMount();
+        });
+      }
+
+      const toggleCalc = document.getElementById('uxToggleCalcBtn');
+      if (toggleCalc) {
+        toggleCalc.addEventListener('click', () => {
+          state.showCalc = !state.showCalc;
+          persist();
+          renderMount();
+        });
+      }
+
+      const sInp = document.getElementById('uxSilverInp');
+      const sCap = document.getElementById('uxSilverCapSel');
+      const tInp = document.getElementById('uxTributeInp');
+      const tCap = document.getElementById('uxTributeCapSel');
+
+      if (sInp) {
+        sInp.addEventListener('change', () => {
+          ch.silver = Math.max(0, Math.min(ch.silverCap, Number(sInp.value) || 0));
+          ch.silverAt = Date.now();
+          persist();
+          renderMount();
+        });
+      }
+      if (sCap) {
+        sCap.addEventListener('change', () => {
+          ch.silverCap = Number(sCap.value) || 100;
+          ch.silver = Math.min(ch.silver, ch.silverCap);
+          ch.silverAt = Date.now();
+          persist();
+          renderMount();
+        });
+      }
+      if (tInp) {
+        tInp.addEventListener('change', () => {
+          ch.tribute = Math.max(0, Math.min(ch.tributeCap, Number(tInp.value) || 0));
+          ch.tributeAt = Date.now();
+          persist();
+          renderMount();
+        });
+      }
+      if (tCap) {
+        tCap.addEventListener('change', () => {
+          ch.tributeCap = Number(tCap.value) || 10;
+          ch.tribute = Math.min(ch.tribute, ch.tributeCap);
+          ch.tributeAt = Date.now();
+          persist();
+          renderMount();
+        });
+      }
+    }
+
+    // 事件委派：同時監聽靜態勾選與 barter-codex.js 動態加入之自訂選做項目
+    [dailyList, optList].forEach(el => {
+      el.addEventListener('change', e => {
+        if (e.target && e.target.matches('input[type="checkbox"]')) {
+          setTimeout(captureCheckboxesToActive, 0);
+        }
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          const ch = getActiveChar();
+          ch.checked = [];
+          persist();
+          syncCheckboxesFromActive();
+          renderMount();
+        }, 0);
+      });
+    }
+
+    // 橋接 barter-codex.js 的 window.syncDailyChecklistState
+    window.syncDailyChecklistState = function () {
+      syncCheckboxesFromActive();
+      renderMount();
+    };
+
+    syncCheckboxesFromActive();
+    renderMount();
+  }
+
+  // =====================================================================
+  // 6. 懸浮「回到頂端」按鈕
+  // =====================================================================
+  function initBackToTop() {
+    const btn = document.getElementById('uxBackToTop');
+    if (!btn) return;
+    const onScroll = () => {
+      btn.classList.toggle('visible', window.scrollY > 360);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function initAllUxHelpers() {
+    initLiveStatusBar();
+    initFontScaler();
+    initDataBackupModal();
+    initGlobalSearch();
+    initMultiCharDaily();
+    initBackToTop();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAllUxHelpers);
+  } else {
+    initAllUxHelpers();
+  }
+})();

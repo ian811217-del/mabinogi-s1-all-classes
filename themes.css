@@ -1183,3 +1183,83 @@ html[data-theme="parchment"] .sp-bar-mark {
 html[data-theme="parchment"] .sp-row-active {
   background: rgba(11, 83, 148, 0.1) !important;
 }
+
+/* v9.0 Convenience Suite (parchment WCAG AA high-contrast overrides) */
+html[data-theme="parchment"] .ver-pill.latest {
+  color: #6b2f00 !important;
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+
+html[data-theme="parchment"] .ux-tool-btn {
+  background: #f6ecda !important;
+  color: #3d2c20 !important;
+  border-color: #c2ae95 !important;
+}
+
+html[data-theme="parchment"] .ux-tool-btn.search-cta {
+  background: #e0f2fe !important;
+  color: #0b5394 !important;
+  border-color: #0284c7 !important;
+}
+
+html[data-theme="parchment"] .ux-stat-chip {
+  background: #f6ecda !important;
+  border-color: #c9b59b !important;
+  color: #3d2c20 !important;
+}
+
+html[data-theme="parchment"] .ux-stat-chip.warn {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+
+html[data-theme="parchment"] .ux-stat-chip.warn .ux-stat-val {
+  color: #7c3f00 !important;
+}
+
+html[data-theme="parchment"] .ux-stat-chip.action {
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+
+html[data-theme="parchment"] .ux-stat-chip.action .ux-stat-val {
+  color: #0b5394 !important;
+}
+
+html[data-theme="parchment"] .ux-char-tab {
+  background: #fffcf5 !important;
+  color: #3d2c20 !important;
+  border-color: #c2ae95 !important;
+}
+
+html[data-theme="parchment"] .ux-char-tab.active {
+  background: linear-gradient(135deg, #075985, #0369a1) !important;
+  border-color: #0369a1 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="parchment"] .ux-char-tab.done .ux-char-cnt {
+  color: #065f46 !important;
+}
+
+html[data-theme="parchment"] .ux-char-tab.active .ux-char-cnt {
+  color: #fef08a !important;
+}
+
+html[data-theme="parchment"] .ux-char-add {
+  color: #0b5394 !important;
+  border-color: #0284c7 !important;
+}
+
+html[data-theme="parchment"] .ux-regen-res {
+  color: #065f46 !important;
+}
+
+html[data-theme="parchment"] .ux-regen-res.warn {
+  color: #8a4b00 !important;
+}
+
+html[data-theme="parchment"] .ux-backup-status {
+  color: #065f46 !important;
+}

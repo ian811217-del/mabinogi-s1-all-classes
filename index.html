@@ -3397,7 +3397,236 @@
       .sp-skill-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    /* v9.0 便利性強化元件（即時狀態列／快搜／多角色／溢滿試算／回頂部） */
+    .ux-header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ux-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-inner);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .ux-tool-btn:hover { border-color: var(--accent-cyan); color: var(--text-main); }
+    .ux-tool-btn.search-cta {
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--accent-cyan);
+    }
+    .ux-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .ux-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+    .ux-stat-lbl { color: var(--text-muted); font-weight: 700; }
+    .ux-stat-val { color: var(--text-main); font-weight: 800; }
+    .ux-stat-chip.warn {
+      border-color: rgba(251, 191, 36, 0.6);
+      background: rgba(251, 191, 36, 0.12);
+    }
+    .ux-stat-chip.warn .ux-stat-val { color: var(--accent-gold); }
+    .ux-stat-chip.action {
+      cursor: pointer;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .ux-stat-chip.action:hover { border-color: var(--accent-cyan); }
+    .ux-stat-chip.action .ux-stat-val { color: var(--accent-cyan); }
+
+    /* 多角色每日切換＋銀幣／貢品滿溢試算 */
+    .ux-daily-bar {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ux-char-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ux-char-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ux-char-tab.active {
+      background: linear-gradient(135deg, #075985, #0369a1);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .ux-char-tab.done .ux-char-cnt { color: var(--accent-emerald); }
+    .ux-char-tab.active .ux-char-cnt { color: #fde68a; }
+    .ux-char-cnt { font-size: 0.72rem; opacity: 0.9; font-weight: 800; }
+    .ux-char-add {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed var(--accent-cyan);
+      background: transparent;
+      color: var(--accent-cyan);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ux-char-note { font-size: 0.78rem; color: var(--text-sub); }
+    .ux-char-matrix { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ux-mx-pill {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      padding: 3px 8px;
+    }
+    .ux-mx-pill.active { border-color: var(--accent-cyan); }
+    .ux-regen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ux-regen-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .ux-regen-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+    .ux-regen-inputs { display: inline-flex; align-items: center; gap: 4px; }
+    .ux-regen-inputs input, .ux-regen-inputs select {
+      width: 60px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-inner);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .ux-regen-res { font-size: 0.77rem; color: var(--accent-emerald); font-weight: 700; }
+    .ux-regen-res.warn { color: var(--accent-gold); }
+
+    /* 全站快搜＆備份彈窗 */
+    .ux-modal-box {
+      max-width: 680px;
+      width: 100%;
+      max-height: 84vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+    .ux-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-inner);
+    }
+    .ux-modal-body { padding: 12px 14px; overflow-y: auto; }
+    .ux-gs-empty {
+      padding: 16px 8px;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .ux-gs-hints { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+    .ux-gs-group { margin-bottom: 12px; }
+    .ux-gs-gtitle { font-size: 0.76rem; font-weight: 800; color: var(--accent-gold); margin-bottom: 5px; }
+    .ux-gs-item { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .ux-gs-main {
+      flex: 1 1 auto;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-inner);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ux-gs-main:hover { border-color: var(--accent-cyan); }
+    .ux-gs-main strong { font-size: 0.84rem; }
+    .ux-gs-main span { font-size: 0.74rem; color: var(--text-sub); }
+    .ux-backup-status { margin-top: 10px; font-size: 0.82rem; font-weight: 700; color: var(--accent-emerald); }
+    .ux-back-top {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 45;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, #075985, #0369a1);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ux-back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
     @media (max-width: 720px) {
+      .ux-regen-grid { grid-template-columns: 1fr; }
       .cx-mode-bar, .cx-detail-cols { grid-template-columns: 1fr; }
     }
 
@@ -3451,22 +3680,29 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v8.14</span>
+          <span class="ver-pill latest">v9.0</span>
         </div>
-        <div class="theme-bar" id="themeBar" role="group" aria-label="切換網頁風格">
-          <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
-          <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
-          <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 曜石</button>
+        <div class="ux-header-tools">
+          <button type="button" class="ux-tool-btn search-cta" id="uxGlobalSearchBtn" title="全站快速搜尋（快捷鍵 Ctrl+K）">🔍 快搜</button>
+          <button type="button" class="ux-tool-btn" id="uxFontScaleBtn" title="切換網頁閱讀字體大小（100% / 110% / 120%）">🔤 100%</button>
+          <button type="button" class="ux-tool-btn" id="uxBackupBtn" title="匯出或還原個人勾選與配裝紀錄（JSON）">💾 備份</button>
+          <a href="./backup-v8.16/" class="ux-tool-btn" title="開啟升級前 v8.16 舊版快照對照">↩ v8.16 舊版</a>
+          <div class="theme-bar" id="themeBar" role="group" aria-label="切換網頁風格">
+            <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
+            <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
+            <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 曜石</button>
+          </div>
         </div>
       </div>
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v8.16</strong> (12/21) 每日必做精簡為 5 項（移除原第 6、7 項以物易物，統一由下方全 NPC 總表自由挑選）</span>
+          <span class="ver-log-summary">📜 <strong>v9.0</strong> (12/22) 便利性大升級：即時重置／野外王倒數、全站快搜（Ctrl+K）、多角色每日＋銀幣溢滿試算、字體縮放＆JSON 備份</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v8.16</span><span class="ver-date">12/21</span><span>精簡每日必做清單至 5 項：移除原第 6 項（每日牛奶換聖水）與第 7 項（佛格斯每日以物易物），全數以物易物改由下方互動總表自由挑選加入選做。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v9.0</span><span class="ver-date">12/22</span><span>全面強化日常操作便利性並完整相容 v8.16 全區以物易物總表：新增台灣時間（UTC+8）每日／每週重置與野外首領即時倒數、全站快搜（Ctrl+K，同步檢索全 10 區以物易物等 6 大資料庫）、多角色每日清單切換＋銀幣／魔族貢品滿溢時間試算、字體縮放（100/110/120%）、個人紀錄 JSON 匯出匯入與回頂部鈕，並保留可隨時對照之 <code>backup-v8.16/</code> 舊版快照。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v8.16</span><span class="ver-date">12/21</span><span>精簡每日必做清單至 5 項：移除原第 6 項（每日牛奶換聖水）與第 7 項（佛格斯每日以物易物），全數以物易物改由下方互動總表自由挑選加入選做。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.15</span><span class="ver-date">12/21</span><span>將以物易物速查表擴充為「全 10 區所有 NPC 以物易物互動總表」（支援城鎮、關鍵字、推薦星標 ★★／★／☆ 設計圖與週期篩選）；「選做項目」預設清空以物易物，改由瀏覽者於總表自由點選「＋ 加入選做」自訂並即時雙向連動。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.14</span><span class="ver-date">12/18</span><span>優化「🎯 技能特化＆接技」分頁：為全 20 職業所有流派變體補齊專屬起手連段、實戰循環與特化重點，點擊主流／變體按鈕即時聯動更新右側打法內容，並移除左側推薦按鈕下方之重複短語。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.13</span><span class="ver-date">12/17</span><span>頂部 8 大分類導覽列改為平均 4×2 網格對齊（手機版 2×4），並移除以物易物速查表之麥爾坎／西蒙 3 級製作台設計圖列。</span></li>
@@ -3488,6 +3724,7 @@
           <li class="ver-log-item"><span class="ver-pill">v1.0–5.3</span><span class="ver-date">12/08</span><span>建站上線：全 20 職攻略、563 顆 8★／6★ 符文庫、配裝模擬器與每日清單。</span></li>
         </ul>
       </div>
+      <div class="ux-status-bar" id="liveStatusBar" aria-label="台灣時間即時重置與野外首領倒數"></div>
     </header>
 
     <!-- Main Navigation -->
@@ -3739,6 +3976,7 @@
             <li><strong>每週公會任務＆各地雜貨商限購：</strong>公會任務於每週一 06:00 重置 6 個可順手清理；路過各地雜貨商可購買限購生皮、突破材料，以及首次必買的 <strong>3 級製作台／生活工具設計圖</strong>。</li>
           </ul>
         </div>
+        <div id="multiCharDailyRoot"></div>
         <div class="check-toolbar">
           <span class="progress-pill" id="checkProgress">今日必做：0 / 5</span>
           <button type="button" class="reset-btn" id="resetChecklist">🔄 重置今日勾選</button>
@@ -4984,7 +5222,7 @@
     </section>
 
     <div class="footer">
-      《瑪奇 Mobile》S1 攻略資料庫 v8.16｜
+      《瑪奇 Mobile》S1 攻略資料庫 v9.0｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 參考資料來源（SOURCES.md）</a><br>
       資料彙整自 Nexon 官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 與巴哈姆特；配裝介面參考「飯飯的魔法小屋」
     </div>
@@ -5008,6 +5246,46 @@
       </div>
     </div>
   </div>
+
+  <!-- 全站快搜彈窗 (Ctrl+K) -->
+  <div class="modal-overlay" id="uxSearchModal" role="dialog" aria-modal="true" aria-label="全站快速搜尋">
+    <div class="ux-modal-box">
+      <div class="ux-modal-head">
+        <strong style="color:var(--accent-cyan);font-size:0.95rem;">🔍 全站快速搜尋（Ctrl + K）</strong>
+        <button type="button" class="reset-btn" id="uxSearchClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
+      </div>
+      <div class="ux-modal-body">
+        <input type="text" id="uxSearchInput" class="search-box" style="margin-bottom:10px;" placeholder="輸入職業、符文、配方、材料、採集點或全 10 區以物易物 NPC（例：暗黑、解決者、牛排、聖水）..." aria-label="全站搜尋關鍵字" />
+        <div id="uxSearchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 個人進度 JSON 備份／還原彈窗 -->
+  <div class="modal-overlay" id="uxBackupModal" role="dialog" aria-modal="true" aria-label="個人進度備份與還原">
+    <div class="ux-modal-box" style="max-width:520px;">
+      <div class="ux-modal-head">
+        <strong style="color:var(--accent-gold);font-size:0.95rem;">💾 個人進度備份與跨裝置還原</strong>
+        <button type="button" class="reset-btn" id="uxBackupClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
+      </div>
+      <div class="ux-modal-body">
+        <p style="font-size:0.83rem;color:var(--text-sub);line-height:1.6;margin-bottom:12px;">
+          一次打包本網站所有本機紀錄（多角色每日勾選、銀幣／貢品紀錄、自訂以物易物選做、10 槽符文配裝、10 部位技能特化、675 職等規劃與風格字體設定）為 JSON 檔，方便換手機或電腦無痛搬家。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="sp-run-btn cyan" id="uxExportJsonBtn">📥 匯出備份檔（.json）</button>
+          <label class="sp-run-btn emerald" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+            📤 匯入備份檔還原
+            <input type="file" id="uxImportJsonInput" accept="application/json,.json" style="display:none;" />
+          </label>
+        </div>
+        <div class="ux-backup-status" id="uxBackupStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 懸浮回頂部鈕 -->
+  <button type="button" id="uxBackToTop" class="ux-back-top" aria-label="回到頁面頂端">↑ 頂部</button>
 
   <script src="./classes-data.js"></script>
   <script src="./runes-data.js"></script>
@@ -7327,5 +7605,6 @@
     window.addEventListener('hashchange', initFromHash);
     initFromHash();
   </script>
+  <script src="./ux-helper.js"></script>
 </body>
 </html>
