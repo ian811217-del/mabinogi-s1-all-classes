@@ -457,7 +457,7 @@
     if (exportBtn) {
       exportBtn.addEventListener('click', () => {
         try {
-          const payload = { version: 'v9.0', exportedAt: new Date().toISOString(), data: {} };
+          const payload = { version: 'v10.0', exportedAt: new Date().toISOString(), data: {} };
           for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
             if (k && k.startsWith('mabi_s1_')) {
