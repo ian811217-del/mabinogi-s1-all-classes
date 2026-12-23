@@ -755,6 +755,10 @@
     if (!root) return;
 
     let selectedClassId = 'dark-wizard';
+    try {
+      const pinned = localStorage.getItem('mabi_s1_main_class_v1') || '';
+      if (pinned && SPEC_BY_ID[pinned]) selectedClassId = pinned;
+    } catch (e) {}
     let famFilter = 'all';
     let savedByClass = {};
     let toastMsg = '';
@@ -1247,6 +1251,15 @@
     window.__MABI_SPEC_OPTIMIZE = optimizeSlots;
     window.__MABI_SPEC_COMPUTE = computeTotals;
     window.__MABI_SPEC_DATA = CLASS_SPEC_DATA;
+
+    window.addEventListener('mabi:mainclass-change', e => {
+      const cid = e && e.detail ? e.detail.classId : '';
+      if (cid && SPEC_BY_ID[cid]) {
+        selectedClassId = cid;
+        toastMsg = '';
+        render();
+      }
+    });
 
     render();
   }

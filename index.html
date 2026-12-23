@@ -3778,8 +3778,175 @@
       color: var(--accent-emerald);
     }
 
+    /* v10.0 新增：本尊釘選、結界提醒、耗時堆疊、模擬器對照、料理／佈告欄、附魔／秘術骰、版本標章與頁尾傳送門 */
+    .ux-main-cls-select {
+      min-height: 30px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent-gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      max-width: 150px;
+    }
+    .ux-main-cls-select option { background: var(--bg-card); color: var(--text-main); }
+    .ux-stat-chip.active-bell {
+      border-color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.14);
+    }
+    .ux-stat-chip.active-bell .ux-stat-lbl { color: var(--accent-emerald); font-weight: 800; }
+
+    .ver-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .ver-badge.s1 { background: rgba(52, 211, 153, 0.16); color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.42); }
+    .ver-badge.s0 { background: rgba(148, 163, 184, 0.16); color: var(--text-sub); border-color: rgba(148, 163, 184, 0.35); }
+    .ver-badge.kr { background: rgba(192, 132, 252, 0.16); color: var(--accent-purple); border-color: rgba(192, 132, 252, 0.42); }
+    .card-hd-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 6px; }
+
+    .cx-time-stack {
+      margin: 0 0 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--bg-inner);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+    .cx-time-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 0.83rem;
+    }
+    .cx-time-steps { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cx-time-chip {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+    }
+    .cx-time-chip.self {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .stat-pill.compare { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .stat-pill.compare.has-burst { border-color: rgba(251, 191, 36, 0.55); }
+    .stat-delta { font-size: 0.74rem; color: var(--accent-gold); font-weight: 800; }
+    .stat-base-v { color: var(--text-sub); }
+    .stat-max-v { color: var(--accent-cyan); font-weight: 800; }
+    .sim-diag-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .sim-diag-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+    }
+    .sim-diag-chip.s8 { color: var(--accent-gold); border-color: rgba(251, 191, 36, 0.45); }
+    .sim-diag-chip.s7 { color: #f472b6; border-color: rgba(244, 114, 182, 0.45); }
+    .sim-diag-chip.s6 { color: var(--text-main); }
+    .sim-diag-chip.ok { color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.4); }
+    .sim-diag-chip.warn { color: var(--accent-rose); border-color: rgba(251, 113, 133, 0.5); }
+    .util-cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 6px; }
+    .util-cat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.79rem;
+    }
+    .util-cat-box.is-defect { border-color: rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.06); }
+    .util-cat-hd { font-weight: 800; color: var(--accent-cyan); font-size: 0.78rem; }
+    .util-cat-box.is-defect .util-cat-hd { color: var(--accent-rose); }
+
+    .lp-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .lp-chk-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--text-sub); cursor: pointer; }
+    .lp-planned-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .lp-plan-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 9px; border-radius: 999px; font-size: 0.79rem;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.42); color: var(--text-main);
+    }
+    .lp-chip-x { border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-weight: 800; padding: 0 2px; }
+    .lp-chip-x:hover { color: var(--accent-rose); }
+    .lp-result-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .lp-npc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .lp-npc-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; }
+    .lp-npc-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; border-bottom: 1px dashed var(--border-color); padding-bottom: 4px; }
+    .lp-recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 7px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    .lp-rcp-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 9px; border-radius: 8px; background: var(--bg-inner); border: 1px solid var(--border-color);
+    }
+    .lp-rcp-row.active { border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.08); }
+    .lp-rcp-info { min-width: 0; font-size: 0.82rem; }
+    .lp-qty-ctrl { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .lp-qty-val { min-width: 24px; text-align: center; font-weight: 800; font-size: 0.84rem; color: var(--accent-gold); }
+    .lp-mb-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .lp-kpi {
+      background: var(--bg-inner); border: 1px solid var(--border-color); border-radius: 9px;
+      padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .lp-kpi span { font-size: 0.74rem; color: var(--text-muted); }
+    .lp-kpi strong { font-size: 1rem; color: var(--text-main); }
+    .lp-mb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .lp-mb-items { display: flex; flex-wrap: wrap; gap: 5px; }
+    .lp-mb-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 7px;
+      background: var(--bg-card); border: 1px solid var(--border-color); font-size: 0.78rem; cursor: pointer;
+    }
+    .lp-mb-chip.done { opacity: 0.55; text-decoration: line-through; border-color: var(--accent-emerald); }
+    .lp-mb-chip input { accent-color: var(--accent-emerald); }
+
+    .eg-controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .eg-dice-calc { background: var(--bg-inner); border: 1px solid var(--border-color); border-radius: 9px; padding: 10px 12px; }
+    .eg-row-hl { background: rgba(251, 191, 36, 0.11); }
+
+    .class-card.is-main { border-color: var(--accent-gold) !important; box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45); }
+    .rl-main-verdict { margin-top: 7px; padding: 6px 10px; border-radius: 7px; font-size: 0.8rem; }
+    .rl-main-verdict.ok { background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--accent-emerald); }
+    .rl-main-verdict.mid { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.42); color: var(--accent-cyan); }
+    .rl-main-verdict.warn { background: rgba(251, 113, 133, 0.15); border: 1px solid rgba(251, 113, 133, 0.45); color: var(--accent-rose); }
+
+    .footer-portal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 10px;
+      margin: 8px 0 6px;
+    }
+    .footer-portal a {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.04);
+      text-decoration: none;
+    }
+    .footer-portal a:hover { border-color: var(--accent-cyan); }
+
     @media (max-width: 720px) {
-      .ux-regen-grid { grid-template-columns: 1fr; }
+      .ux-regen-grid, .lp-result-grid { grid-template-columns: 1fr; }
+      .lp-mb-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cx-mode-bar, .cx-detail-cols { grid-template-columns: 1fr; }
     }
 
@@ -3849,9 +4016,10 @@
           <span class="ver-pill latest">v9.5</span>
         </div>
         <div class="ux-header-tools">
+          <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
           <button type="button" class="ux-tool-btn search-cta" id="uxGlobalSearchBtn" title="全站快速搜尋（快捷鍵 Ctrl+K）">🔍 快搜</button>
           <button type="button" class="ux-tool-btn" id="uxTimerBtn" title="加工／排程倒數計時器（最多 6 組）">⏳ 計時</button>
-          <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="切換風格、字體大小與個人紀錄備份">⚙️ 設定</button>
+          <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="設定本尊職業、風格、字體與備份">⚙️ 設定</button>
           <button type="button" class="ux-tool-btn ux-desk-only" id="uxFontScaleBtn" title="切換網頁閱讀字體大小（100% / 110% / 120%）">🔤 100%</button>
           <button type="button" class="ux-tool-btn ux-desk-only" id="uxBackupBtn" title="匯出或還原個人勾選與配裝紀錄（JSON）">💾 備份</button>
           <div class="theme-bar ux-desk-only" id="themeBar" role="group" aria-label="切換網頁風格">
@@ -3864,11 +4032,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v9.5</strong> (12/22) 新增以物易物材料採購清單、符文已持有標記連動模擬器、多角矩陣、加工倒數計時、手機頁首瘦身與 PWA</span>
+          <span class="ver-log-summary">📜 <strong>v10.0</strong> (12/23) 整合星月酒館等精選站亮點：深淵黑洞預估＆結界提醒、全站本尊釘選、配方耗時堆疊、料理採購＆任務佈告欄、模擬器常駐爆發對照、附魔＆秘術骰圖鑑</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v9.5</span><span class="ver-date">12/22</span><span>五大便利升級：自訂選做以物易物自動彙總「今日材料總採購清單（含最底層原物料展開）」、符文庫新增「已持有」標記並連動模擬器「僅篩選已持有」、多角色每日清單新增「橫向矩陣總覽」、新增 6 組加工／排程倒數計時器（含提示音與通知），並優化手機頁首高度（⚙️ 設定抽屜＋2×2 狀態格）與 PWA 加入主畫面支援。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v10.0</span><span class="ver-date">12/23</span><span>六大旗艦升級（參考星月酒館、愛爾琳網、MabiRoutine、ErinnData 與飯飯的魔法小屋）：① 頂部即時狀態列新增「深淵黑色坑洞」36h15m 近期 6 場預估時程（含維修校準）與「召喚結界」整點提醒開關；② 新增全站「⭐ 我的本尊職業」全域釘選，自動連動職業頁、配裝模擬器、詞條表、技能特化與符文反查；③ 雙向配方圖鑑新增「加工總耗時遞迴堆疊」、「⭐ 我的最愛」與一鍵排入計時器；④ 配方分頁新增「料理 NPC 週限購分單規劃器」與「每週任務佈告欄（117 卷軸×1～6 角色）」備料獎勵計算；⑤ 符文配裝模擬器新增「⚖️ 常駐 vs 滿層爆發對照」與 5 大分類非數值機能特效整理；⑥ 老手分頁補齊「附魔卷軸圖鑑（24 種含 +1/+2 增幅）」、「秘術骰數值對照表（1940～3983）」、全站版本鮮度標章與頁尾精選工具傳送門。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v9.5</span><span class="ver-date">12/22</span><span>五大便利升級：自訂選做以物易物自動彙總「今日材料總採購清單（含最底層原物料展開）」、符文庫新增「已持有」標記並連動模擬器「僅篩選已持有」、多角色每日清單新增「橫向矩陣總覽」、新增 6 組加工／排程倒數計時器（含提示音與通知），並優化手機頁首高度（⚙️ 設定抽屜＋2×2 狀態格）與 PWA 加入主畫面支援。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v9.0</span><span class="ver-date">12/22</span><span>全面強化日常操作便利性並完整相容 v8.16 全區以物易物總表：新增台灣時間（UTC+8）每日／每週重置與野外首領即時倒數、全站快搜（Ctrl+K，同步檢索全 10 區以物易物等 6 大資料庫）、多角色每日清單切換＋銀幣／魔族貢品滿溢時間試算、字體縮放（100/110/120%）、個人紀錄 JSON 匯出匯入與回頂部鈕。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.16</span><span class="ver-date">12/21</span><span>精簡每日必做清單至 5 項：移除原第 6 項（每日牛奶換聖水）與第 7 項（佛格斯每日以物易物），全數以物易物改由下方互動總表自由挑選加入選做。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v8.15</span><span class="ver-date">12/21</span><span>將以物易物速查表擴充為「全 10 區所有 NPC 以物易物互動總表」（支援城鎮、關鍵字、推薦星標 ★★／★／☆ 設計圖與週期篩選）；「選做項目」預設清空以物易物，改由瀏覽者於總表自由點選「＋ 加入選做」自訂並即時雙向連動。</span></li>
@@ -4345,12 +4514,14 @@
         <button type="button" class="mini-pill-btn" data-vet-scroll="raidGuideCard">⚔️ 兩大團本（4人白魅魔＆8人小格）</button>
         <button type="button" class="mini-pill-btn" data-vet-scroll="deepDungeonGuide">🗺️ 深層＆古墳速查</button>
         <button type="button" class="mini-pill-btn" data-vet-scroll="bariAbyssGuide">🔥 S1 巴里深淵＆三關機制</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="enchantCodexCard">✨ 附魔卷軸圖鑑</button>
+        <button type="button" class="mini-pill-btn" data-vet-scroll="mysticDiceCard">🎲 秘術骰數值表</button>
         <button type="button" class="mini-pill-btn" data-vet-scroll="undeadTowerGuide">🗼 亡靈之塔</button>
         <button type="button" class="mini-pill-btn" data-vet-scroll="campSocialGuide">🏕️ 營火＆組隊寵物</button>
       </div>
 
       <div class="card" id="raidGuideCard">
-        <h2>⚔️ 團隊副本攻略：4 人「白魅魔」＆ 8 人「格里斯貝恩」</h2>
+        <h2>⚔️ 團隊副本攻略：4 人「白魅魔」＆ 8 人「格里斯貝恩」<span class="card-hd-meta"><span class="ver-badge s1">台服 S1・2026/12 查核</span></span></h2>
         <p class="lead">兩座週常團本皆支援單人模式，高難度與團隊獎勵為核心終局資源來源。</p>
 
         <div class="table-wrap" style="margin-bottom: 12px;">
@@ -4648,6 +4819,24 @@
         <div class="jump-bar">
           <button type="button" class="jump-btn" data-jump="classes">👉 查看全 20 職業團本＆深淵打王流派</button>
           <button type="button" class="jump-btn" data-jump="runes">👉 去符文庫配出你的團本 10 槽配裝</button>
+        </div>
+      </div>
+
+      <div class="card" id="enchantCodexCard">
+        <h2>✨ 附魔卷軸圖鑑（全 24 種・含 +1 / +2 增幅）<span class="card-hd-meta"><span class="ver-badge s1">S1 ★8 / S0 ★6・2026/12 查核</span></span></h2>
+        <p class="lead">支援依部位（武器／防具／飾品／徽章）、賽季與增幅階段一鍵切換對照；亦可透過頁首「🔍 快搜」直接查詢。</p>
+        <div id="enchantCodexRoot"></div>
+        <div style="margin-top:10px;font-size:0.75rem;color:var(--text-muted);text-align:right;">
+          資料來源：<a href="https://starmoon.game-db.tw/game-data/enchants/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（附魔圖鑑）</a>
+        </div>
+      </div>
+
+      <div class="card" id="mysticDiceCard">
+        <h2>🎲 秘術骰階級數值對照表（1940～3983）＆ 開骰避坑規則<span class="card-hd-meta"><span class="ver-badge s1">台服 S1 現行</span><span class="ver-badge kr">含韓服 S2 預告</span></span></h2>
+        <p class="lead">輸入該部位目前歷史最高數值，自動推算當前解鎖之秘術骰區間與升級門檻，開骰前必先確認遊戲內「內容物資訊」。</p>
+        <div id="mysticDiceRoot"></div>
+        <div style="margin-top:10px;font-size:0.75rem;color:var(--text-muted);text-align:right;">
+          資料來源：<a href="https://starmoon.game-db.tw/game-data/mystic-dice/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（秘術骰數值）</a> ＆ 巴哈姆特實測機制
         </div>
       </div>
 
@@ -5053,6 +5242,7 @@
           <button type="button" class="tab-btn" data-fam="healer">治癒師系 (4)</button>
           <button type="button" class="tab-btn" data-fam="bard">吟遊詩人系 (3)</button>
           <button type="button" class="tab-btn" data-fam="thief">盜賊系 (3)</button>
+          <button type="button" class="tab-btn" id="openMainClassBtn" style="display:none;border-color:var(--accent-gold);color:var(--accent-gold);">⭐ 開啟本尊攻略</button>
         </div>
       </div>
 
@@ -5099,10 +5289,11 @@
         <a href="#runeAffixGuide" class="jump-btn" style="text-decoration:none;">✨ 符文詞條＆重設稜鏡推薦</a>
         <a href="#runeSimulatorCard" class="jump-btn" style="text-decoration:none;">🧪 10 槽配裝模擬器</a>
         <a href="#runeLibraryCard" class="jump-btn" style="text-decoration:none;">📖 622 顆符文圖鑑</a>
+        <button type="button" class="jump-btn" id="jumpEnchantsFromRunes">✨ 附魔／秘術骰查表 →</button>
       </div>
 
       <div class="card" id="runeReverseLookupCard">
-        <h2>🧭 符文適用職業反查器（查這顆符文給誰用最好）</h2>
+        <h2>🧭 符文適用職業反查器（查這顆符文給誰用最好）<span class="card-hd-meta"><span class="ver-badge s1">台服 S1・622 顆全收錄</span></span></h2>
         <p class="lead">輸入打到的 8★／7★／6★ 符文名稱，即時反查哪些職業流派直接採用、同系列過渡適用或機制契合，並可一鍵裝入該職模擬器試配。</p>
         <div id="runeReverseLookupRoot"></div>
       </div>
@@ -5285,7 +5476,8 @@
             <span class="stat-summary-title">✦ 整套能力值合計</span>
             <div class="mode-toggle" role="group" aria-label="能力值顯示模式">
               <button type="button" class="mode-btn active" id="simModeBase" data-sim-mode="base">平常常駐</button>
-              <button type="button" class="mode-btn" id="simModeMax" data-sim-mode="max">覺醒／疊滿最大值</button>
+              <button type="button" class="mode-btn" id="simModeMax" data-sim-mode="max">滿層爆發</button>
+              <button type="button" class="mode-btn" id="simModeCompare" data-sim-mode="compare">⚖️ 常駐 vs 滿層</button>
             </div>
           </div>
           <div class="stat-pills-grid" id="simStatGrid"></div>
@@ -5350,15 +5542,40 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- SECTION 7: 雙向配方＆材料圖鑑（全加工・料理・製藥・工具）    -->
+    <!-- SECTION 7: 雙向配方＆材料圖鑑 ＋ 料理採購 ＋ 任務佈告欄      -->
     <!-- ===================================================== -->
     <section id="sec-codex" class="section-panel">
-      <div class="card">
-        <h2>📖 雙向配方＆材料圖鑑（262 筆）</h2>
-        <p class="lead">支援成品反查底層原料、批數試算、材料用途反查、以物易物連動與採集點跳轉。</p>
+      <div class="vet-quick-bar" aria-label="配方與採購工具快速跳轉">
+        <span class="vet-quick-lbl">📖 快速定位：</span>
+        <a href="#craftingCodexCard" class="mini-pill-btn" style="text-decoration:none;">📦 雙向配方＆耗時堆疊</a>
+        <a href="#cookingPlannerCard" class="mini-pill-btn" style="text-decoration:none;">🍳 料理 NPC 採購分單</a>
+        <a href="#missionBoardCard" class="mini-pill-btn" style="text-decoration:none;">📋 每週任務佈告欄備料</a>
+      </div>
+
+      <div class="card" id="craftingCodexCard">
+        <h2>📖 雙向配方＆材料圖鑑（262 筆）<span class="card-hd-meta"><span class="ver-badge s1">台服 S1・含耗時堆疊與計時連動</span></span></h2>
+        <p class="lead">支援成品反查底層原料、批數試算、加工總耗時堆疊與一鍵排入倒數計時、常用配方最愛、材料用途反查與採集點跳轉。</p>
         <div id="craftingCodexRoot"></div>
         <div style="margin-top:12px;font-size:0.76rem;color:var(--text-muted);text-align:right;">
           資料來源：<a href="https://starmoon.game-db.tw/life/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（starmoon.game-db.tw）</a>
+        </div>
+      </div>
+
+      <div class="card" id="cookingPlannerCard">
+        <h2>🍳 料理 NPC 採購分單規劃器（1～6 角色）<span class="card-hd-meta"><span class="ver-badge s1">週限購 30/NPC 自動拆單</span></span></h2>
+        <p class="lead">挑選欲製作的料理與角色數，自動拆出各城鎮 NPC 週限購採購單（含金幣總計與 7,000 生活分數項目標記）、前置半成品與自採原料。</p>
+        <div id="cookingPlannerRoot"></div>
+        <div style="margin-top:10px;font-size:0.75rem;color:var(--text-muted);text-align:right;">
+          資料來源：<a href="https://starmoon.game-db.tw/tools/cooking-planner/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（料理採購規劃）</a>
+        </div>
+      </div>
+
+      <div class="card" id="missionBoardCard">
+        <h2>📋 每週任務佈告欄備料＆獎勵彙整器（1～6 角色）<span class="card-hd-meta"><span class="ver-badge s1">每角 117 卷軸完整試算</span></span></h2>
+        <p class="lead">一鍵依角色數倍率展開每週佈告欄全部採集原物料、16 項加工細項，以及可獲得之生活經驗、角色經驗、金幣與各區材料箱總計。</p>
+        <div id="missionBoardRoot"></div>
+        <div style="margin-top:10px;font-size:0.75rem;color:var(--text-muted);text-align:right;">
+          資料來源：<a href="https://starmoon.game-db.tw/game-data/mission-board/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（任務佈告欄）</a>
         </div>
       </div>
     </section>
@@ -5397,9 +5614,17 @@
     </section>
 
     <div class="footer">
-      《瑪奇 Mobile》S1 攻略資料庫 v9.5｜
-      <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 參考資料來源（SOURCES.md）</a><br>
-      資料彙整自 Nexon 官方公告、愛爾琳網、星月酒館、DCInside／Theqoo／Namuwiki 與巴哈姆特；配裝介面參考「飯飯的魔法小屋」
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v10.0</strong>｜
+      <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
+      <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
+        <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
+        <a href="https://erinn.tw/" target="_blank" rel="noopener">🌿 愛爾琳網（行情／即時狀態）</a>
+        <a href="https://mabiroutine.vercel.app/" target="_blank" rel="noopener">✅ MabiRoutine（週常追蹤）</a>
+        <a href="https://erinndata.pages.dev/" target="_blank" rel="noopener">📊 ErinnData（韓服採用率）</a>
+        <a href="https://mine-9woo.com/tools/mabimo/" target="_blank" rel="noopener">🧙 飯飯的魔法小屋（流派參考）</a>
+        <a href="https://forum.gamer.com.tw/B.php?bsn=32564" target="_blank" rel="noopener">💬 巴哈姆特哈啦板</a>
+      </div>
+      資料彙整自 Nexon 台韓官方公告、星月酒館、愛爾琳網、MabiRoutine、ErinnData、飯飯的魔法小屋、DCInside／Theqoo／Namuwiki 與巴哈姆特
     </div>
   </div>
 
@@ -5470,14 +5695,29 @@
     </div>
   </div>
 
+  <!-- 深淵黑色坑洞近期預估時程彈窗 -->
+  <div class="modal-overlay" id="uxBlackHoleModal" role="dialog" aria-modal="true" aria-label="深淵黑色坑洞預估時程">
+    <div class="ux-modal-box" style="max-width:580px;">
+      <div class="ux-modal-head">
+        <strong style="color:var(--accent-gold);font-size:0.95rem;">🕳️ 通往深淵的黑色坑洞・近期 6 場預估時程</strong>
+        <button type="button" class="reset-btn" id="uxBlackHoleClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
+      </div>
+      <div class="ux-modal-body" id="uxBlackHoleBody"></div>
+    </div>
+  </div>
+
   <!-- 手機版設定抽屜彈窗 -->
   <div class="modal-overlay" id="uxSettingsModal" role="dialog" aria-modal="true" aria-label="網頁顯示設定與備份">
     <div class="ux-modal-box" style="max-width:440px;">
       <div class="ux-modal-head">
-        <strong style="color:var(--accent-gold);font-size:0.95rem;">⚙️ 顯示風格・字體與紀錄備份</strong>
+        <strong style="color:var(--accent-gold);font-size:0.95rem;">⚙️ 本尊職業・風格・字體與備份</strong>
         <button type="button" class="reset-btn" id="uxSettingsClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
       </div>
       <div class="ux-modal-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">⭐ 我的本尊職業（全站自動連動）</div>
+          <select id="uxMobMainClassSelect" class="sim-select" style="width:100%;min-height:38px;font-size:16px;" aria-label="手機設定本尊職業"></select>
+        </div>
         <div>
           <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">🎨 網頁風格主題</div>
           <div class="theme-bar" role="group" aria-label="手機切換網頁風格" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
@@ -5733,43 +5973,169 @@
     }
 
     function computeLoadoutStats(equippedRuneObjs, mode) {
-      const totals = {};
+      const baseTotals = {};
+      const maxTotals = {};
       const specials = [];
+      const seenSpecial = new Set();
+      const utilityCats = {
+        cd:      { title: '⏱️ 冷卻／施法加速', items: [] },
+        survive: { title: '🛡️ 護盾／減傷／免死', items: [] },
+        burst:   { title: '💥 覺醒／破防／技能改造', items: [] },
+        sustain: { title: '⚡ 資源／回復／吸血', items: [] },
+        defect:  { title: '⚠️ 缺陷代價提醒', items: [] }
+      };
+      const diag = { count: 0, s8: 0, s7: 0, s6: 0, defects: [] };
+
+      function pushUtil(catKey, runeName, text) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        const sig = catKey + '::' + runeName + '::' + clean.slice(0, 24);
+        if (seenSpecial.has(sig)) return;
+        seenSpecial.add(sig);
+        utilityCats[catKey].items.push({ name: runeName, text: clean });
+      }
+
+      function classifySpecial(runeName, text, isDefect) {
+        if (isDefect || /缺陷/.test(text)) {
+          pushUtil('defect', runeName, text);
+          return;
+        }
+        const stripped = text.replace(/[（(][^）)]*冷卻[^）)]*[）)]/g, '');
+        if (/冷卻時間減少|冷卻減少|冷卻縮短|冷卻加速|冷卻重置|冷卻刷新|初始化冷卻|施法速度|蓄力速度|詠唱/.test(stripped)) {
+          pushUtil('cd', runeName, text);
+        } else if (/免死|無敵|護盾|保護膜|霸體|免疫|減傷|傷害減少|迴避|防禦/.test(stripped)) {
+          pushUtil('survive', runeName, text);
+        } else if (/覺醒|破防|無防備|變身|改造|強化技能|絕招|追擊|連鎖|爆炸|暈眩|冰凍|控場/.test(stripped)) {
+          pushUtil('burst', runeName, text);
+        } else if (/回復|恢復|治療|吸血|魔力|能量|資源|鬥志|耐力|HP|MP/.test(stripped)) {
+          pushUtil('sustain', runeName, text);
+        } else {
+          pushUtil('burst', runeName, text);
+        }
+      }
+
       equippedRuneObjs.forEach(r => {
         if (!r) return;
-        const addObj = obj => {
+        diag.count++;
+        if (r.star === 8) diag.s8++;
+        else if (r.star === 7) diag.s7++;
+        else diag.s6++;
+
+        const addTo = (target, obj) => {
           if (!obj || typeof obj !== 'object') return;
           Object.keys(obj).forEach(k => {
-            totals[k] = Math.round(((totals[k] || 0) + Number(obj[k] || 0)) * 100) / 100;
+            target[k] = Math.round(((target[k] || 0) + Number(obj[k] || 0)) * 100) / 100;
           });
         };
-        addObj(r.st);
-        addObj(r.fl);
-        if (mode === 'max') addObj(r.mx);
+        addTo(baseTotals, r.st);
+        addTo(baseTotals, r.fl);
+        addTo(maxTotals, r.st);
+        addTo(maxTotals, r.fl);
+        addTo(maxTotals, r.mx);
+
         if (Array.isArray(r.nc) && r.nc.length) {
-          r.nc.forEach(txt => specials.push({ name: r.name, text: txt }));
+          r.nc.forEach(txt => {
+            specials.push({ name: r.name, text: txt });
+            classifySpecial(r.name, txt, false);
+          });
+        }
+
+        // 自動從 r.effect 補抓未寫入 r.nc 的關鍵非量化機能與缺陷代價
+        const eff = String(r.effect || '').trim();
+        if (eff) {
+          const defIdx = eff.indexOf('缺陷');
+          const posPart = defIdx >= 0 ? eff.slice(0, defIdx) : eff;
+          const defPart = defIdx >= 0 ? eff.slice(defIdx) : '';
+          if (r.hasDefect || defPart) {
+            diag.defects.push(r.name);
+            pushUtil('defect', r.name, defPart || '附帶缺陷副作用（請留意實戰走位或搭配減傷）');
+          }
+          if (!Array.isArray(r.nc) || !r.nc.length) {
+            const strippedPos = posPart.replace(/[（(][^）)]*冷卻[^）)]*[）)]/g, '');
+            const hits = [];
+            if (/冷卻時間減少|冷卻減少|冷卻縮短|冷卻加速|冷卻重置|初始化/.test(strippedPos)) hits.push('cd');
+            if (/免死|無敵|護盾|保護膜|霸體|免疫/.test(strippedPos)) hits.push('survive');
+            if (/覺醒|破防|無防備|絕招/.test(strippedPos) || r.slot === 'accessory') hits.push('burst');
+            if (/回復|恢復|治療|吸血|資源消耗|魔力|能量/.test(strippedPos)) hits.push('sustain');
+            if (hits.length) {
+              pushUtil(hits[0], r.name, posPart.length > 72 ? posPart.slice(0, 72) + '…' : posPart);
+            }
+          }
         }
       });
-      return { totals, specials };
+
+      const totals = mode === 'max' ? maxTotals : baseTotals;
+      return { totals, baseTotals, maxTotals, specials, utilityCats, diag };
     }
 
-    function renderStatSummaryHtml(totals, specials) {
-      const keys = Object.keys(totals).filter(k => totals[k] !== 0);
-      const pillsHtml = keys.length
-        ? keys.map(k => {
-            const v = totals[k];
-            const sign = v > 0 ? '+' : '';
-            const isBad = (v < 0 && k !== '受到傷害增加') || (k === '受到傷害增加' && v > 0);
-            const cls = isBad ? 'stat-pill neg' : 'stat-pill';
-            return '<span class="' + cls + '">' + escapeHtml(k) + ' ' + sign + v + '%</span>';
-          }).join('')
-        : '<span style="font-size:0.82rem;color:var(--text-muted);">尚未裝備帶百分比數值的符文（或請點選下方符文裝入槽位）。</span>';
+    function renderStatSummaryHtml(res, mode) {
+      const totals = res.totals || {};
+      const baseTotals = res.baseTotals || totals;
+      const maxTotals = res.maxTotals || totals;
+      const utilityCats = res.utilityCats || {};
+      const diag = res.diag || { count: 0, s8: 0, s7: 0, s6: 0, defects: [] };
+      const allKeys = Array.from(new Set(Object.keys(baseTotals).concat(Object.keys(maxTotals))))
+        .filter(k => (baseTotals[k] || 0) !== 0 || (maxTotals[k] || 0) !== 0);
 
-      const specHtml = specials.length
-        ? '<strong>未計入百分比的關鍵機能效果：</strong><ul class="clean-list" style="margin-top:5px;">' +
-            specials.map(s => '<li><strong style="color:var(--text-main);">' + escapeHtml(s.name) + '</strong>：' + escapeHtml(s.text) + '</li>').join('') +
-          '</ul>'
-        : '<span style="color:var(--text-muted);">暫無額外未計入之機能效果。</span>';
+      let pillsHtml = '';
+      if (mode === 'compare') {
+        pillsHtml = allKeys.length
+          ? allKeys.map(k => {
+              const bv = baseTotals[k] || 0;
+              const mv = maxTotals[k] || 0;
+              const diff = Math.round((mv - bv) * 100) / 100;
+              const isBad = (mv < 0 && k !== '受到傷害增加') || (k === '受到傷害增加' && mv > 0);
+              const cls = isBad ? 'stat-pill neg compare' : ('stat-pill compare' + (diff > 0 ? ' has-burst' : ''));
+              const bTxt = (bv > 0 ? '+' : '') + bv + '%';
+              const mTxt = (mv > 0 ? '+' : '') + mv + '%';
+              const dTxt = diff !== 0 ? ' <span class="stat-delta">(' + (diff > 0 ? '+' : '') + diff + '%)</span>' : '';
+              return '<span class="' + cls + '">' +
+                '<strong>' + escapeHtml(k) + '</strong> ' +
+                '<span class="stat-base-v">' + bTxt + '</span> → <span class="stat-max-v">' + mTxt + '</span>' + dTxt +
+              '</span>';
+            }).join('')
+          : '<span style="font-size:0.82rem;color:var(--text-muted);">尚未裝備帶百分比數值的符文（或請點選下方符文裝入槽位）。</span>';
+      } else {
+        const keys = Object.keys(totals).filter(k => totals[k] !== 0);
+        pillsHtml = keys.length
+          ? keys.map(k => {
+              const v = totals[k];
+              const sign = v > 0 ? '+' : '';
+              const isBad = (v < 0 && k !== '受到傷害增加') || (k === '受到傷害增加' && v > 0);
+              const cls = isBad ? 'stat-pill neg' : 'stat-pill';
+              const burstUp = (mode === 'base' && maxTotals[k] && maxTotals[k] > v)
+                ? ' <span class="stat-delta" title="滿層／覺醒可再額外提升">↑' + (maxTotals[k] > 0 ? '+' : '') + maxTotals[k] + '%</span>'
+                : '';
+              return '<span class="' + cls + '">' + escapeHtml(k) + ' ' + sign + v + '%' + burstUp + '</span>';
+            }).join('')
+          : '<span style="font-size:0.82rem;color:var(--text-muted);">尚未裝備帶百分比數值的符文（或請點選下方符文裝入槽位）。</span>';
+      }
+
+      const diagHtml = diag.count > 0
+        ? '<div class="sim-diag-bar">' +
+            '<span class="sim-diag-chip">📦 已裝備 <strong>' + diag.count + ' / 10</strong> 槽</span>' +
+            (diag.s8 ? '<span class="sim-diag-chip s8">★8 ×' + diag.s8 + '</span>' : '') +
+            (diag.s7 ? '<span class="sim-diag-chip s7">★7 ×' + diag.s7 + '</span>' : '') +
+            (diag.s6 ? '<span class="sim-diag-chip s6">★6 ×' + diag.s6 + '</span>' : '') +
+            (diag.defects.length ? '<span class="sim-diag-chip warn">⚠️ 含 ' + diag.defects.length + ' 顆缺陷符文</span>' : '<span class="sim-diag-chip ok">✓ 無缺陷副作用</span>') +
+          '</div>'
+        : '';
+
+      const catOrder = ['cd', 'survive', 'burst', 'sustain', 'defect'];
+      const activeCats = catOrder.map(k => ({ key: k, ...utilityCats[k] })).filter(c => c.items && c.items.length);
+
+      const specHtml = diagHtml + (activeCats.length
+        ? '<div class="util-cat-grid">' +
+            activeCats.map(c =>
+              '<div class="util-cat-box' + (c.key === 'defect' ? ' is-defect' : '') + '">' +
+                '<div class="util-cat-hd">' + c.title + '（' + c.items.length + '）</div>' +
+                '<ul class="clean-list" style="margin-top:4px;">' +
+                  c.items.map(s => '<li><strong style="color:var(--text-main);">' + escapeHtml(s.name) + '</strong>：' + escapeHtml(s.text) + '</li>').join('') +
+                '</ul>' +
+              '</div>'
+            ).join('') +
+          '</div>'
+        : '<span style="color:var(--text-muted);">暫無額外未計入之非數值機能特效。</span>');
 
       return { pillsHtml, specHtml };
     }
@@ -5836,13 +6202,17 @@
         const accHtml = (cls.runes.accessory || []).map(r => '<span class="rune-pill">' + escapeHtml(r) + '</span>').join('');
         const altHtml = (cls.runes.accessoryAlt || []).slice(0, 1).map(r => '<span class="rune-pill alt">替換：' + escapeHtml(r) + '</span>').join('');
         const newBadge = cls.isNew ? ' <span class="new-pill">NEW</span>' : '';
+        const pinnedMain = (function () { try { return localStorage.getItem('mabi_s1_main_class_v1') || ''; } catch (e) { return ''; } })();
+        const isMain = pinnedMain && cls.id === pinnedMain;
+        if (isMain) card.classList.add('is-main');
+        const mainBadge = isMain ? ' <span class="ver-badge s1">⭐ 本尊</span>' : '';
         const builds = buildMap[cls.id] || [];
         const buildTag = builds.length ? builds[0].title : '';
 
         card.innerHTML =
           '<div>' +
             '<div class="class-header">' +
-              '<span class="class-name">' + cls.num + '. ' + escapeHtml(cls.name) + ' (' + escapeHtml(cls.enName) + ')' + newBadge + '</span>' +
+              '<span class="class-name">' + cls.num + '. ' + escapeHtml(cls.name) + ' (' + escapeHtml(cls.enName) + ')' + newBadge + mainBadge + '</span>' +
               '<span class="fam-tag fam-' + escapeHtml(cls.fam) + '">' + escapeHtml(cls.famLabel) + '</span>' +
             '</div>' +
             '<div class="role-tags">' + roleHtml + '</div>' +
@@ -5881,8 +6251,8 @@
       const accObjs = (b.accessoryIds || []).map(id => runeById[id]).filter(Boolean);
 
       const allEquipped = [wRune, eRune, ...aRunes, ...accObjs].filter(Boolean);
-      const { totals, specials } = computeLoadoutStats(allEquipped, modalStatMode);
-      const { pillsHtml, specHtml } = renderStatSummaryHtml(totals, specials);
+      const statRes = computeLoadoutStats(allEquipped, modalStatMode);
+      const { pillsHtml, specHtml } = renderStatSummaryHtml(statRes, modalStatMode);
 
       const switcherHtml = builds.length > 1
         ? '<div class="build-tabs-row">' +
@@ -5929,7 +6299,8 @@
             '<span class="stat-summary-title">✦ 此推薦流派整套能力值合計</span>' +
             '<div class="mode-toggle">' +
               '<button type="button" class="mode-btn' + (modalStatMode === 'base' ? ' active' : '') + '" data-mmode="base">平常常駐</button>' +
-              '<button type="button" class="mode-btn' + (modalStatMode === 'max' ? ' active' : '') + '" data-mmode="max">覺醒／最大值</button>' +
+              '<button type="button" class="mode-btn' + (modalStatMode === 'max' ? ' active' : '') + '" data-mmode="max">滿層爆發</button>' +
+              '<button type="button" class="mode-btn' + (modalStatMode === 'compare' ? ' active' : '') + '" data-mmode="compare">⚖️ 常駐 vs 滿層</button>' +
             '</div>' +
           '</div>' +
           '<div class="stat-pills-grid">' + pillsHtml + '</div>' +
@@ -5952,7 +6323,8 @@
       });
       modalBodyEl.querySelectorAll('[data-mmode]').forEach(btn => {
         btn.addEventListener('click', () => {
-          modalStatMode = btn.getAttribute('data-mmode') === 'max' ? 'max' : 'base';
+          const m = btn.getAttribute('data-mmode');
+          modalStatMode = (m === 'max' || m === 'compare') ? m : 'base';
           refreshModalBuildSection(cls);
         });
       });
@@ -7039,6 +7411,14 @@
         }
       });
 
+      try {
+        const pinnedMain = localStorage.getItem('mabi_s1_main_class_v1') || '';
+        if (pinnedMain && classList.some(c => c.id === pinnedMain)) {
+          simClassId = pinnedMain;
+          simClassSelect.value = pinnedMain;
+        }
+      } catch (e) {}
+
       if (!simLoadoutsByClass[simClassId]) {
         applyBuildPresetToSim(simClassId, 0);
       } else {
@@ -7132,8 +7512,8 @@
         '</div>';
       }).join('');
 
-      const { totals, specials } = computeLoadoutStats(equippedObjs, simStatMode);
-      const { pillsHtml, specHtml } = renderStatSummaryHtml(totals, specials);
+      const statRes = computeLoadoutStats(equippedObjs, simStatMode);
+      const { pillsHtml, specHtml } = renderStatSummaryHtml(statRes, simStatMode);
       simStatGrid.innerHTML = pillsHtml;
       simSpecialList.innerHTML = specHtml;
       if (altPanelOpen) renderAltPanel(false);
@@ -7329,7 +7709,8 @@
 
     simModeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        simStatMode = btn.getAttribute('data-sim-mode') === 'max' ? 'max' : 'base';
+        const m = btn.getAttribute('data-sim-mode');
+        simStatMode = (m === 'max' || m === 'compare') ? m : 'base';
         simModeBtns.forEach(b => b.classList.toggle('active', b === btn));
         renderSimulator();
       });
@@ -7890,12 +8271,54 @@
     initSimUI();
     initPlanner675();
     colorizeSiteTownNames();
+
+    // 符文庫快捷跳轉至老手分頁之附魔／秘術骰查表
+    const jumpEncBtn = document.getElementById('jumpEnchantsFromRunes');
+    if (jumpEncBtn) {
+      jumpEncBtn.addEventListener('click', () => {
+        switchSection('veteran', true, true);
+        setTimeout(() => {
+          const el = document.getElementById('enchantCodexCard');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      });
+    }
+
+    // 監聽全站「⭐ 本尊職業」釘選切換，同步更新職業卡片、快速按鈕與配裝模擬器
+    function syncMainClassInMainScript(cid) {
+      const openMainBtn = document.getElementById('openMainClassBtn');
+      const clsIdx = cid ? classList.findIndex(c => c.id === cid) : -1;
+      if (openMainBtn) {
+        if (clsIdx >= 0) {
+          openMainBtn.style.display = 'inline-flex';
+          openMainBtn.textContent = '⭐ 開啟本尊：' + classList[clsIdx].name;
+          openMainBtn.onclick = () => openClassModal(clsIdx);
+        } else {
+          openMainBtn.style.display = 'none';
+        }
+      }
+      renderClassCards();
+      if (typeof filterCards === 'function') filterCards();
+      if (clsIdx >= 0 && cid !== simClassId) {
+        selectSimClass(cid, true);
+      }
+    }
+    window.addEventListener('mabi:mainclass-change', e => {
+      syncMainClassInMainScript(e && e.detail ? e.detail.classId : '');
+    });
+    try {
+      const initPinned = localStorage.getItem('mabi_s1_main_class_v1') || '';
+      if (initPinned) syncMainClassInMainScript(initPinned);
+    } catch (e) {}
+
     window.addEventListener('hashchange', initFromHash);
     initFromHash();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
+  <script src="./life-planners.js"></script>
+  <script src="./endgame-codex.js"></script>
   <script src="./ux-helper.js"></script>
 </body>
 </html>

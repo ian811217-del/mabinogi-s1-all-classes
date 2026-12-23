@@ -205,23 +205,30 @@
 
     let activeFam = 'all';
 
+    function getPinnedId() {
+      try { return localStorage.getItem('mabi_s1_main_class_v1') || ''; } catch (e) { return ''; }
+    }
+
     function render() {
-      const filtered = activeFam === 'all'
-        ? AFFIX_LIST
-        : AFFIX_LIST.filter(x => x.fam === activeFam);
+      const pinnedId = getPinnedId();
+      const filtered = activeFam === 'main' && pinnedId
+        ? AFFIX_LIST.filter(x => x.id === pinnedId)
+        : (activeFam === 'all' ? AFFIX_LIST : AFFIX_LIST.filter(x => x.fam === activeFam));
 
       const tabsHtml =
         '<div class="pill-group" style="margin-bottom:10px;">' +
           '<span class="pill-group-lbl">篩選職業系：</span>' +
+          (pinnedId ? '<button type="button" class="mini-pill-btn' + (activeFam === 'main' ? ' active' : '') + '" data-affix-fam="main">⭐ 只看本尊</button>' : '') +
           FAM_TABS.map(t =>
             '<button type="button" class="mini-pill-btn' + (activeFam === t.key ? ' active' : '') + '" data-affix-fam="' + t.key + '">' + esc(t.label) + '</button>'
           ).join('') +
         '</div>';
 
       const rowsHtml = filtered.map(item =>
-        '<tr>' +
+        '<tr' + (pinnedId && item.id === pinnedId ? ' class="eg-row-hl"' : '') + '>' +
           '<td>' +
-            '<strong style="color:var(--text-main);">' + esc(item.name) + '</strong><br>' +
+            '<strong style="color:var(--text-main);">' + (pinnedId && item.id === pinnedId ? '⭐ ' : '') + esc(item.name) + '</strong>' +
+            (pinnedId && item.id === pinnedId ? ' <span class="ver-badge s1">本尊</span>' : '') + '<br>' +
             '<span style="font-size:0.73rem;color:var(--text-muted);">' + esc(item.famTag) + '・主屬 ' + esc(item.mainStat) + '</span>' +
           '</td>' +
           '<td>' +
@@ -274,6 +281,11 @@
         });
       });
     }
+
+    window.addEventListener('mabi:mainclass-change', () => {
+      if (activeFam === 'main' && !getPinnedId()) activeFam = 'all';
+      render();
+    });
 
     render();
   }

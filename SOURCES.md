@@ -19,15 +19,19 @@
 
 ## 二、繁體中文資料庫與工具參考
 
-- **愛爾琳網（Erinn.tw）— 符文圖鑑與公告存檔**：
-  - 首頁／符文圖鑑：https://erinn.tw/
+- **愛爾琳網（Erinn.tw）— 符文圖鑑、即時狀態與公告存檔**：
+  - 首頁／即時事件與生活計算：https://erinn.tw/
   - 11/4 更新日誌存檔：https://erinn.tw/notices/3575118
   - 11/25 維護公告存檔：https://erinn.tw/notices/3585880?v=3
-- **飯飯的魔法小屋｜瑪奇M 流派符文工具（介面互動與流派配裝架構參考）**：
+- **飯飯的魔法小屋｜瑪奇M 流派符文工具（介面互動、常駐／爆發統計與流派配裝架構參考）**：
   - https://mine-9woo.com/tools/mabimo/
-- **星月酒館（starmoon.game-db.tw）— S1 符文數值與全生活配方資料庫**：
-  - 首頁／生活配方總覽：https://starmoon.game-db.tw/life/
-  - 全加工／全料理／全製藥／多用途製作台配方：https://starmoon.game-db.tw/life/processing/ 、`/life/cooking/`、`/life/pharmacy/`、`/life/handicraft/`
+- **星月酒館（starmoon.game-db.tw）— S1 符文、附魔、秘術骰、全生活配方與規劃工具**：
+  - 首頁／深淵黑色坑洞預估時程：https://starmoon.game-db.tw/
+  - 生活配方總覽（加工／料理／製藥／多用途製作台）：https://starmoon.game-db.tw/life/
+  - 附魔卷軸圖鑑（24 種含 +1/+2 增幅）：https://starmoon.game-db.tw/game-data/enchants/
+  - 秘術骰階級數值對照表（1940～3983）：https://starmoon.game-db.tw/game-data/mystic-dice/
+  - 料理 NPC 採購分單規劃器：https://starmoon.game-db.tw/tools/cooking-planner/
+  - 每週任務佈告欄備料與獎勵彙整：https://starmoon.game-db.tw/game-data/mission-board/
 - **巴哈姆特《瑪奇 Mobile》哈啦板**：社群攻略、新手避坑與配裝討論
   - 【攻略】八星符文解析！取得方式、合成、符文之語與符文記憶一次搞懂（作者 bright）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=3745
   - 【採集密技】無限自動採集＆全生活地點／黃金素材實測統整（作者 耶比TM，含 85 樓實測與追蹤素材推薦表 ver.3.3／光源昆蟲採集表）：https://forum.gamer.com.tw/C.php?bsn=32564&snA=600
@@ -78,10 +82,17 @@
 
 ## 五、本專案檔案架構與維護方式
 
-- `index.html`：主網頁（新手指南、互動式每日清單、屬性裝備、生活深淵、20 職業深度解析彈窗、符文庫與 10 槽配裝模擬器）
+- `index.html`：主網頁（每日必做、新手避坑、老手團本深淵、生活採集、20 職業深度解析、技能特化、符文庫與 10 槽配裝模擬器、配方圖鑑）
 - `classes-data.js`：全 6 大系共 20 職業深度資料（屬性、機制、技能表、實戰心法、雙人配隊）
-- `runes-data.js`：S1 核心符文屬性圖鑑（武器／徽章／防具／飾品）與各職業 10 槽推薦流派配置
-- `rune-affix-guide.js`：全 20 職符文重設稜鏡詞條優先推薦表與配裝模擬器連動提示
+- `runes-data.js`：S1 核心符文屬性圖鑑（6★／7★／8★ 共 622 顆）與各職業 10 槽推薦流派配置
+- `rune-affix-guide.js`：全 20 職符文重設稜鏡詞條優先推薦表與配裝模擬器／本尊連動
+- `rune-reverse-lookup.js`：符文適用職業反查器與本尊適用判斷
+- `skill-spec-tool.js`：全 20 職 Lv.30 技能特化、接技循環與 10 部位特化最佳化輔助器
+- `barter-codex.js`：全 10 區 NPC 以物易物總表與今日備料採購清單
+- `crafting-data.js` / `crafting-codex.js`：262 筆雙向配方圖鑑、底層原料展開、加工總耗時堆疊與計時連動
+- `life-planners.js`：料理 NPC 週限購分單規劃器與每週任務佈告欄（117 卷軸×1～6 角色）備料獎勵彙整
+- `endgame-codex.js`：全 24 種附魔卷軸圖鑑（含 +1/+2 增幅）與秘術骰階級區間速查表
+- `ux-helper.js`：頁首即時狀態列（含深淵黑洞預估與結界整點提醒）、全站本尊釘選、Ctrl+K 快搜、多角矩陣、6 組倒數計時器與 JSON 備份
 - `SOURCES.md`：本參考來源總表
 
 ### 日後更新推送指令（PowerShell）

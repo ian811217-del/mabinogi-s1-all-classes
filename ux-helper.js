@@ -11,6 +11,14 @@
   const MULTI_DAILY_KEY = 'mabi_s1_multi_daily_v1';
   const LEGACY_DAILY_KEY = 'mabi_s1_daily_checklist_v2';
   const TIMERS_KEY = 'mabi_s1_timers_v1';
+  const MAIN_CLASS_KEY = 'mabi_s1_main_class_v1';
+  const BARRIER_ALERT_KEY = 'mabi_s1_barrier_alert_v1';
+  const BH_ANCHOR_KEY = 'mabi_s1_bh_anchor_v1';
+
+  // 深淵黑色坑洞基準時間（星月酒館實測：2026/12/16 14:34 UTC+8，週期 36 小時 15 分，開放 15 分鐘）
+  const DEFAULT_BH_ANCHOR_UTC = Date.UTC(2026, 11, 16, 14 - 8, 34, 0);
+  const BH_CYCLE_MS = (36 * 60 + 15) * 60000;
+  const BH_OPEN_MS = 15 * 60000;
 
   const BOSS_HOURS = [12, 18, 20, 22];
   const WEEKDAY_DUNGEON = [
@@ -81,11 +89,169 @@
   }
 
   // =====================================================================
-  // 1. 頁首即時重置倒數與今日排程列（UTC+8）
+  // 1. 頁首即時重置倒數、深淵黑洞預估時程、召喚結界整點提醒與週幾本（UTC+8）
   // =====================================================================
+  function playUiChime() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      [587.33, 880].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, now + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.16 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.16);
+        osc.stop(now + i * 0.16 + 0.38);
+      });
+    } catch (e) {}
+  }
+
+  function getBhAnchorMs() {
+    try {
+      const saved = Number(localStorage.getItem(BH_ANCHOR_KEY));
+      if (Number.isFinite(saved) && saved > Date.UTC(2025, 0, 1)) return saved;
+    } catch (e) {}
+    return DEFAULT_BH_ANCHOR_UTC;
+  }
+
+  function computeBhSchedule(nowMs, count) {
+    const anchor = getBhAnchorMs();
+    // 找出第一個尚未結束（start + 15min > now）的場次
+    let k = Math.floor((nowMs - BH_OPEN_MS - anchor) / BH_CYCLE_MS);
+    while (anchor + k * BH_CYCLE_MS + BH_OPEN_MS <= nowMs) k++;
+    const list = [];
+    for (let i = 0; i < (count || 6); i++) {
+      const start = anchor + (k + i) * BH_CYCLE_MS;
+      const end = start + BH_OPEN_MS;
+      const isOpen = nowMs >= start && nowMs < end;
+      list.push({ start, end, isOpen });
+    }
+    return list;
+  }
+
+  function formatFullTaipei(ms) {
+    const p = getTaipeiParts(ms);
+    const pad = n => String(n).padStart(2, '0');
+    const wdays = ['日', '一', '二', '三', '四', '五', '六'];
+    return p.y + '/' + pad(p.m) + '/' + pad(p.d) + '（週' + wdays[p.dow] + '）' + pad(p.hh) + ':' + pad(p.mm);
+  }
+
   function initLiveStatusBar() {
     const bar = document.getElementById('liveStatusBar');
     if (!bar) return;
+
+    const bhModal = document.getElementById('uxBlackHoleModal');
+    const bhBody = document.getElementById('uxBlackHoleBody');
+    const bhClose = document.getElementById('uxBlackHoleClose');
+
+    let barrierAlertOn = false;
+    let lastNotifiedHourKey = '';
+    try {
+      barrierAlertOn = localStorage.getItem(BARRIER_ALERT_KEY) === '1';
+    } catch (e) {}
+
+    function closeBhModal() { if (bhModal) bhModal.classList.remove('open'); }
+    if (bhClose) bhClose.addEventListener('click', closeBhModal);
+    if (bhModal) bhModal.addEventListener('click', e => { if (e.target === bhModal) closeBhModal(); });
+
+    function renderBhModal() {
+      if (!bhBody) return;
+      const now = Date.now();
+      const sched = computeBhSchedule(now, 6);
+      const anchor = getBhAnchorMs();
+      const isCustom = anchor !== DEFAULT_BH_ANCHOR_UTC;
+      const ap = getTaipeiParts(anchor);
+      const pad = n => String(n).padStart(2, '0');
+      const anchorLocalVal = ap.y + '-' + pad(ap.m) + '-' + pad(ap.d) + 'T' + pad(ap.hh) + ':' + pad(ap.mm);
+
+      bhBody.innerHTML =
+        '<div style="font-size:0.81rem;color:var(--text-sub);line-height:1.55;margin-bottom:10px;">' +
+          '「通往深淵的黑色坑洞」約每 <strong>36 小時 15 分</strong> 開啟一次，每次開放 <strong>15 分鐘</strong>（顯示為 UTC+8 台灣時間）。' +
+        '</div>' +
+        '<div class="table-wrap">' +
+          '<table>' +
+            '<thead><tr><th>場次</th><th>預估開啟時間</th><th>預估關閉</th><th>狀態</th></tr></thead>' +
+            '<tbody>' +
+              sched.map((it, idx) =>
+                '<tr' + (idx === 0 ? ' class="eg-row-hl"' : '') + '>' +
+                  '<td><strong>#' + (idx + 1) + '</strong></td>' +
+                  '<td><strong>' + formatFullTaipei(it.start) + '</strong></td>' +
+                  '<td>' + formatTaipeiClock(it.end, now) + '</td>' +
+                  '<td>' + (it.isOpen
+                    ? '<span class="ver-badge s1">🔥 開啟中</span>'
+                    : (idx === 0 ? '<span class="hl-gold" style="font-weight:800;">剩 ' + formatDuration(it.start - now) + '</span>' : '預估')) +
+                  '</td>' +
+                '</tr>'
+              ).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="callout warn" style="margin-top:10px;margin-bottom:10px;padding:8px 11px;font-size:0.78rem;">' +
+          '⚠️ 此為依星月酒館社群回報基準推算之預估時程；若每週伺服器維護導致週期偏移，可於下方輸入最新一場實際開啟時間立即校準。' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.78rem;">' +
+          '<label style="color:var(--text-muted);font-weight:700;">維修偏移校準（UTC+8）：</label>' +
+          '<input type="datetime-local" id="uxBhAnchorInp" class="search-box" style="margin-bottom:0;width:auto;min-height:34px;padding:4px 8px;font-size:0.82rem;" value="' + anchorLocalVal + '" />' +
+          '<button type="button" class="mini-pill-btn active" id="uxBhSaveAnchorBtn">套用校準</button>' +
+          (isCustom ? '<button type="button" class="mini-pill-btn" id="uxBhResetAnchorBtn">恢復預設基準</button>' : '') +
+        '</div>';
+
+      const saveBtn = document.getElementById('uxBhSaveAnchorBtn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          const inp = document.getElementById('uxBhAnchorInp');
+          if (!inp || !inp.value) return;
+          const m = inp.value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);
+          if (!m) return;
+          const utcMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 8, Number(m[5]), 0);
+          try { localStorage.setItem(BH_ANCHOR_KEY, String(utcMs)); } catch (e) {}
+          renderBhModal();
+          update();
+        });
+      }
+      const rstBtn = document.getElementById('uxBhResetAnchorBtn');
+      if (rstBtn) {
+        rstBtn.addEventListener('click', () => {
+          try { localStorage.removeItem(BH_ANCHOR_KEY); } catch (e) {}
+          renderBhModal();
+          update();
+        });
+      }
+    }
+
+    function openBhModal() {
+      if (!bhModal) return;
+      bhModal.classList.add('open');
+      renderBhModal();
+    }
+
+    function checkBarrierNotify(nowMs) {
+      if (!barrierAlertOn) return;
+      const tp = getTaipeiParts(nowMs);
+      // 每小時 :58 或 :00 提醒（同小時僅觸發一次）
+      if (tp.mm === 58 || tp.mm === 59 || tp.mm === 0) {
+        const nextHr = tp.mm === 0 ? tp.hh : (tp.hh + 1) % 24;
+        const hKey = tp.y + '-' + tp.m + '-' + tp.d + '-' + nextHr;
+        if (lastNotifiedHourKey !== hKey) {
+          lastNotifiedHourKey = hKey;
+          playUiChime();
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification('🔔 瑪奇 Mobile 召喚結界即將開啟', {
+                body: '台灣時間 ' + String(nextHr).padStart(2, '0') + ':00 整點召喚結界，記得回遊戲入場！'
+              });
+            }
+          } catch (e) {}
+        }
+      }
+    }
 
     function update() {
       const now = Date.now();
@@ -117,6 +283,16 @@
       const bossRem = nextBossUtc - now;
       const bossSoon = bossRem <= 15 * 60000;
 
+      // 深淵黑色坑洞
+      const bhFirst = computeBhSchedule(now, 1)[0];
+      const bhRem = bhFirst.isOpen ? (bhFirst.end - now) : (bhFirst.start - now);
+      const bhSoon = bhFirst.isOpen || bhRem <= 30 * 60000;
+
+      // 召喚結界整點倒數
+      const nextHourUtc = Date.UTC(tp.y, tp.m - 1, tp.d, tp.hh - 8 + 1, 0, 0);
+      const barrierRemMin = Math.max(1, Math.ceil((nextHourUtc - now) / 60000));
+      checkBarrierNotify(now);
+
       const gameDayParts = getTaipeiParts(now - 6 * 3600000);
       const wdInfo = WEEKDAY_DUNGEON[gameDayParts.dow] || WEEKDAY_DUNGEON[0];
 
@@ -131,12 +307,38 @@
         '</span>' +
         '<span class="ux-stat-chip' + (bossSoon ? ' warn' : '') + '" title="每日 12:00 / 18:00 / 20:00 / 22:00 出現">' +
           '<span class="ux-stat-lbl">👹 野外王 ' + String(nextBossHour).padStart(2, '0') + ':00</span>' +
-          '<strong class="ux-stat-val">' + (bossSoon ? '即將開打 ' : '剩 ') + formatDuration(bossRem) + '</strong>' +
+          '<strong class="ux-stat-val">' + (bossSoon ? '即將 ' : '剩 ') + formatDuration(bossRem) + '</strong>' +
         '</span>' +
+        '<button type="button" class="ux-stat-chip action' + (bhSoon ? ' warn' : '') + '" id="uxBlackHoleBtn" title="點擊查看深淵黑色坑洞近期 6 場預估時程（36h15m 週期）">' +
+          '<span class="ux-stat-lbl">🕳️ 深淵黑洞</span>' +
+          '<strong class="ux-stat-val">' + (bhFirst.isOpen ? '開啟中 ' + formatDuration(bhRem) : formatDuration(bhRem)) + '</strong>' +
+        '</button>' +
+        '<button type="button" class="ux-stat-chip action' + (barrierAlertOn ? ' active-bell' : '') + '" id="uxBarrierAlertBtn" title="開啟後將於每整點召喚結界前 2 分鐘響鈴／通知">' +
+          '<span class="ux-stat-lbl">' + (barrierAlertOn ? '🔔 結界提醒開' : '🔕 整點結界') + '</span>' +
+          '<strong class="ux-stat-val">剩 ' + barrierRemMin + ' 分</strong>' +
+        '</button>' +
         '<button type="button" class="ux-stat-chip action" id="uxTodayDungeonBtn" title="前往每日必做與週幾地下城對照表">' +
           '<span class="ux-stat-lbl">📅 ' + wdInfo.day + '</span>' +
           '<strong class="ux-stat-val">' + wdInfo.label + '</strong>' +
         '</button>';
+
+      const bhBtn = document.getElementById('uxBlackHoleBtn');
+      if (bhBtn) bhBtn.addEventListener('click', openBhModal);
+
+      const baBtn = document.getElementById('uxBarrierAlertBtn');
+      if (baBtn) {
+        baBtn.addEventListener('click', () => {
+          barrierAlertOn = !barrierAlertOn;
+          try { localStorage.setItem(BARRIER_ALERT_KEY, barrierAlertOn ? '1' : '0'); } catch (e) {}
+          if (barrierAlertOn) {
+            playUiChime();
+            if ('Notification' in window && Notification.permission === 'default') {
+              try { Notification.requestPermission(); } catch (e) {}
+            }
+          }
+          update();
+        });
+      }
 
       const btn = document.getElementById('uxTodayDungeonBtn');
       if (btn) {
@@ -148,6 +350,49 @@
 
     update();
     setInterval(update, 30000);
+  }
+
+  // =====================================================================
+  // 1B. 全站「⭐ 我的本尊職業」全域釘選與跨模組同步
+  // =====================================================================
+  function initMainClassPin() {
+    const classes = Array.isArray(window.MABI_CLASSES) ? window.MABI_CLASSES : [];
+    const deskSel = document.getElementById('uxMainClassSelect');
+    const mobSel = document.getElementById('uxMobMainClassSelect');
+    if (!classes.length || (!deskSel && !mobSel)) return;
+
+    const optsHtml = '<option value="">⭐ 本尊：未設定</option>' +
+      classes.map(c => '<option value="' + esc(c.id) + '">⭐ ' + esc(c.name) + '</option>').join('');
+    if (deskSel) deskSel.innerHTML = optsHtml;
+    if (mobSel) mobSel.innerHTML = optsHtml;
+
+    let currentId = '';
+    try {
+      const saved = localStorage.getItem(MAIN_CLASS_KEY) || '';
+      if (classes.some(c => c.id === saved)) currentId = saved;
+    } catch (e) {}
+
+    function setMainClass(cid, persist) {
+      const valid = classes.some(c => c.id === cid) ? cid : '';
+      currentId = valid;
+      if (deskSel) deskSel.value = valid;
+      if (mobSel) mobSel.value = valid;
+      if (persist) {
+        try {
+          if (valid) localStorage.setItem(MAIN_CLASS_KEY, valid);
+          else localStorage.removeItem(MAIN_CLASS_KEY);
+        } catch (e) {}
+      }
+      window.dispatchEvent(new CustomEvent('mabi:mainclass-change', { detail: { classId: valid } }));
+    }
+
+    window.MABI_GET_MAIN_CLASS = () => currentId;
+    window.MABI_SET_MAIN_CLASS = cid => setMainClass(cid, true);
+
+    if (deskSel) deskSel.addEventListener('change', () => setMainClass(deskSel.value, true));
+    if (mobSel) mobSel.addEventListener('change', () => setMainClass(mobSel.value, true));
+
+    setMainClass(currentId, false);
   }
 
   // =====================================================================
@@ -478,6 +723,31 @@
             label: (REGION_NAMES[b.r] || b.r) + '｜' + b.npc + (b.star === 2 ? ' ★★' : (b.star === 1 ? ' ★' : '')),
             sub: b.pay + ' → ' + b.get + '（' + b.limit + '）',
             run: () => { close(); jumpToBarter(b.npc); }
+          }))
+        });
+      }
+
+      // 6. 附魔卷軸圖鑑（24 種）
+      const enchants = Array.isArray(window.MABI_ENCHANTS) ? window.MABI_ENCHANTS : [];
+      const eHits = enchants.filter(x =>
+        (x.name + ' ' + x.slot + ' ' + x.season + ' ' + x.e1.join(' ') + ' ' + x.e2).toLowerCase().includes(kw)
+      ).slice(0, 5);
+      if (eHits.length) {
+        groups.push({
+          title: '✨ 附魔卷軸圖鑑（S1 ★8 / S0 ★6）',
+          items: eHits.map(x => ({
+            label: x.name + '（' + x.slot + '・' + x.season + ' ★' + x.star + '）',
+            sub: x.e1[0] + ' → ' + x.e1[2] + '｜' + String(x.e2 || '').slice(0, 46),
+            run: () => {
+              close();
+              if (window.MABI_SWITCH_SECTION) window.MABI_SWITCH_SECTION('veteran');
+              setTimeout(() => {
+                const el = document.getElementById('enchantCodexCard');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const eInp = document.getElementById('egSearchInp');
+                if (eInp) { eInp.value = x.name; eInp.dispatchEvent(new Event('input', { bubbles: true })); }
+              }, 60);
+            }
           }))
         });
       }
@@ -1175,6 +1445,12 @@
     if (closeBtn) closeBtn.addEventListener('click', close);
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
 
+    // 提供雙向配方圖鑑等外部模組一鍵排入倒數計時
+    window.MABI_ADD_TIMER = function (label, mins, shouldOpen) {
+      addTimer(label, mins);
+      if (shouldOpen) open();
+    };
+
     updateBadgeAndCheck();
     setInterval(() => {
       updateBadgeAndCheck();
@@ -1226,6 +1502,7 @@
 
   function initAllUxHelpers() {
     initLiveStatusBar();
+    initMainClassPin();
     initFontScaler();
     initDataBackupModal();
     initGlobalSearch();

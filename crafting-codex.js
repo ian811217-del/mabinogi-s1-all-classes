@@ -118,6 +118,36 @@
     return null;
   }
 
+  const FAV_RECIPES_KEY = 'mabi_s1_fav_recipes_v1';
+
+  function parseTimeSec(str) {
+    const s = String(str || '').trim();
+    if (!s) return 0;
+    let total = 0;
+    const h = s.match(/(\d+(?:\.\d+)?)\s*小時/);
+    const m = s.match(/(\d+(?:\.\d+)?)\s*分/);
+    const sec = s.match(/(\d+(?:\.\d+)?)\s*秒/);
+    if (h) total += Number(h[1]) * 3600;
+    if (m) total += Number(m[1]) * 60;
+    if (sec) total += Number(sec[1]);
+    return Math.round(total);
+  }
+
+  function formatSec(sec) {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    if (s <= 0) return '即時（無加工倒數）';
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const parts = [];
+    if (d > 0) parts.push(d + ' 天');
+    if (h > 0) parts.push(h + ' 小時');
+    if (m > 0) parts.push(m + ' 分');
+    if (r > 0 && d === 0) parts.push(r + ' 秒');
+    return parts.join(' ') || '0 秒';
+  }
+
   function initCraftingCodex() {
     const root = document.getElementById('craftingCodexRoot');
     if (!root) return;
@@ -158,7 +188,7 @@
       return list[0];
     }
 
-    // Recursive base raw-material calculator (exact batch ceil for intermediate outputs)
+    // Recursive base raw-material & stacked crafting-time calculator (exact batch ceil for intermediate outputs)
     function expandBaseMaterials(recipe, batches) {
       const baseTotals = {}; // normName -> { name, qty }
       const interSteps = []; // intermediate craftable steps summary
@@ -179,7 +209,9 @@
               needQty,
               batches: subBatches,
               produced: subBatches * (subRcp.out || 1),
-              fac: subRcp.fac
+              fac: subRcp.fac,
+              unitTime: subRcp.time || '',
+              unitSec: parseTimeSec(subRcp.time)
             });
             walk(subRcp, subBatches, nextVisited);
           } else {
@@ -189,23 +221,46 @@
         });
       }
 
-      walk(recipe, Math.max(1, batches), new Set());
+      const safeBatches = Math.max(1, batches);
+      walk(recipe, safeBatches, new Set());
 
       // Merge duplicate intermediate steps by name
       const mergedInter = {};
       interSteps.forEach(st => {
         const k = norm(st.name);
-        if (!mergedInter[k]) mergedInter[k] = { ...st };
-        else {
+        if (!mergedInter[k]) {
+          mergedInter[k] = { ...st, totalSec: st.unitSec * st.batches };
+        } else {
           mergedInter[k].needQty += st.needQty;
           mergedInter[k].batches += st.batches;
           mergedInter[k].produced += st.produced;
+          mergedInter[k].totalSec += st.unitSec * st.batches;
         }
       });
 
+      const interList = Object.values(mergedInter);
+      const selfUnitSec = parseTimeSec(recipe.time);
+      const selfSec = selfUnitSec * safeBatches;
+      const interSec = interList.reduce((acc, x) => acc + (x.totalSec || 0), 0);
+      const totalSec = selfSec + interSec;
+
+      const timeSteps = [];
+      interList.forEach(x => {
+        if (x.totalSec > 0) {
+          timeSteps.push({ name: x.name, fac: x.fac, batches: x.batches, unitTime: x.unitTime, totalSec: x.totalSec, isSelf: false });
+        }
+      });
+      if (selfSec > 0) {
+        timeSteps.push({ name: recipe.name, fac: recipe.fac || recipe.sub, batches: safeBatches, unitTime: recipe.time, totalSec: selfSec, isSelf: true });
+      }
+
       return {
         baseList: Object.values(baseTotals).sort((a, b) => b.qty - a.qty),
-        interList: Object.values(mergedInter)
+        interList,
+        selfSec,
+        interSec,
+        totalSec,
+        timeSteps
       };
     }
 
@@ -223,7 +278,7 @@
       }))
       .sort((a, b) => (b.useCount + b.barterCount * 2) - (a.useCount + a.barterCount * 2) || a.name.localeCompare(b.name, 'zh-Hant'));
 
-    // UI State
+    // UI State + Favorites
     let mode = 'product'; // 'product' | 'material'
     let catFilter = 'all';
     let subFilter = 'all';
@@ -232,14 +287,27 @@
     let selectedMatNorm = '鐵礦石';
     let craftBatches = 1;
     let visibleLimit = 36;
+    let timerToastMsg = '';
+    const favIds = new Set();
+    try {
+      const savedFavs = JSON.parse(localStorage.getItem(FAV_RECIPES_KEY) || '[]');
+      if (Array.isArray(savedFavs)) savedFavs.forEach(id => favIds.add(String(id)));
+    } catch (e) {}
 
-    const CAT_DEFS = [
-      { k: 'all', lbl: '全部配方', count: recipes.length },
-      { k: 'processing', lbl: '⚒️ 加工', count: recipes.filter(r => r.cat === 'processing').length },
-      { k: 'cooking', lbl: '🍳 料理', count: recipes.filter(r => r.cat === 'cooking').length },
-      { k: 'pharmacy', lbl: '🧪 製藥', count: recipes.filter(r => r.cat === 'pharmacy').length },
-      { k: 'handicraft', lbl: '🛠️ 工具＆道具', count: recipes.filter(r => r.cat === 'handicraft').length }
-    ];
+    function persistFavs() {
+      try { localStorage.setItem(FAV_RECIPES_KEY, JSON.stringify([...favIds])); } catch (e) {}
+    }
+
+    function getCatDefs() {
+      return [
+        { k: 'all', lbl: '全部配方', count: recipes.length },
+        { k: 'fav', lbl: '⭐ 我的最愛', count: favIds.size },
+        { k: 'processing', lbl: '⚒️ 加工', count: recipes.filter(r => r.cat === 'processing').length },
+        { k: 'cooking', lbl: '🍳 料理', count: recipes.filter(r => r.cat === 'cooking').length },
+        { k: 'pharmacy', lbl: '🧪 製藥', count: recipes.filter(r => r.cat === 'pharmacy').length },
+        { k: 'handicraft', lbl: '🛠️ 工具＆道具', count: recipes.filter(r => r.cat === 'handicraft').length }
+      ];
+    }
 
     const QUICK_PRODUCTS = ['合金鋼錠', '銀合金錠', '高級木材＋', '奶油醬牛排', '蘋果鮮奶油蛋糕', '鱸魚辣魚湯', '沙威瑪', '暴擊秘藥', '熟練營火套組'];
     const QUICK_MATERIALS = ['鐵礦石', '煤炭', '高級原木', '牛奶', '蘋果', '生皮', '鋼錠', '裝水的瓶子', '鱸魚', '四葉草'];
@@ -340,7 +408,9 @@
     function renderProductMode() {
       // 1. Filter & rank recipes FIRST so search input immediately updates the top detail card
       const kw = norm(searchKw).toLowerCase();
-      const catPool = recipes.filter(r => catFilter === 'all' || r.cat === catFilter);
+      const catPool = catFilter === 'fav'
+        ? recipes.filter(r => favIds.has(r.id))
+        : recipes.filter(r => catFilter === 'all' || r.cat === catFilter);
       const subNames = [...new Set(catPool.map(r => r.sub))];
       if (subFilter !== 'all' && !subNames.includes(subFilter)) subFilter = 'all';
 
@@ -400,7 +470,8 @@
       let detailHtml = '';
       if (selRcp) {
         const totalOut = (selRcp.out || 1) * craftBatches;
-        const { baseList, interList } = expandBaseMaterials(selRcp, craftBatches);
+        const { baseList, interList, selfSec, interSec, totalSec, timeSteps } = expandBaseMaterials(selRcp, craftBatches);
+        const isFav = favIds.has(selRcp.id);
 
         const directRows = (selRcp.ings || []).map(ing => {
           const inorm = norm(ing.n);
@@ -430,9 +501,38 @@
 
         const interSummary = interList.length
           ? '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">需先製作中間半成品：' +
-              interList.map(x => '<strong style="color:var(--accent-cyan);">' + esc(x.name) + '</strong> ×' + x.needQty + '（' + x.batches + '批）').join('、') +
+              interList.map(x => '<strong style="color:var(--accent-cyan);">' + esc(x.name) + '</strong> ×' + x.needQty + '（' + x.batches + '批' + (x.totalSec > 0 ? '・' + formatSec(x.totalSec) : '') + '）').join('、') +
             '</div>'
           : '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">此配方直接消耗最底層材料，無需前置加工。</div>';
+
+        const timeStackHtml = totalSec > 0
+          ? '<div class="cx-time-stack">' +
+              '<div class="cx-time-head">' +
+                '<div>' +
+                  '<strong style="color:var(--accent-gold);">⏱️ 加工總耗時堆疊：' + formatSec(totalSec) + '</strong>' +
+                  (interSec > 0 && selfSec > 0
+                    ? ' <span style="font-size:0.76rem;color:var(--text-muted);">（本步驟 ' + formatSec(selfSec) + ' ＋ 前置加工 ' + formatSec(interSec) + '）</span>'
+                    : (interSec > 0 ? ' <span style="font-size:0.76rem;color:var(--text-muted);">（含前置半成品加工耗時）</span>' : '')) +
+                '</div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                  (selfSec > 0
+                    ? '<button type="button" class="cx-mini-link craft" id="cxTimerSelfBtn" data-cx-tmins="' + Math.max(1, Math.ceil(selfSec / 60)) + '" data-cx-tlabel="' + esc(selRcp.name + '×' + totalOut) + '">⏳ 排入本步驟計時（' + Math.max(1, Math.ceil(selfSec / 60)) + '分）</button>'
+                    : '') +
+                  (interSec > 0
+                    ? '<button type="button" class="cx-mini-link gather" id="cxTimerAllBtn" data-cx-tmins="' + Math.max(1, Math.ceil(totalSec / 60)) + '" data-cx-tlabel="' + esc(selRcp.name + '含前置') + '">⏳ 排入全程計時（' + Math.max(1, Math.ceil(totalSec / 60)) + '分）</button>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="cx-time-steps">' +
+                timeSteps.map(st =>
+                  '<span class="cx-time-chip' + (st.isSelf ? ' self' : '') + '">' +
+                    (st.isSelf ? '🏁 ' : '↳ ') + esc(st.name) + '（' + st.batches + '批・' + formatSec(st.totalSec) + '）' +
+                  '</span>'
+                ).join('') +
+              '</div>' +
+              (timerToastMsg ? '<div style="margin-top:6px;font-size:0.77rem;color:var(--accent-emerald);font-weight:700;">' + esc(timerToastMsg) + '</div>' : '') +
+            '</div>'
+          : '';
 
         const altSwitcher = altRecipes.length > 1
           ? '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;align-items:center;">' +
@@ -457,7 +557,8 @@
               '<div>' +
                 '<span class="r-tag" style="margin-right:6px;">' + esc(selRcp.catLabel + '・' + selRcp.sub) + '</span>' +
                 '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(selRcp.name) + '</strong> ' +
-                '<span class="hl-gold" style="font-size:0.9rem;">× ' + totalOut + '</span>' +
+                '<span class="hl-gold" style="font-size:0.9rem;">× ' + totalOut + '</span> ' +
+                '<button type="button" class="mini-pill-btn' + (isFav ? ' active' : '') + '" id="cxToggleFavBtn" data-cx-fav="' + esc(selRcp.id) + '" style="margin-left:4px;min-height:26px;padding:2px 9px;font-size:0.74rem;">' + (isFav ? '⭐ 已收藏' : '☆ 收藏常用') + '</button>' +
                 '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">' +
                   '設施：' + esc(selRcp.fac || selRcp.sub) +
                   (selRcp.skillLv ? ' ｜ ' + esc(selRcp.skillLv) : '') +
@@ -474,6 +575,7 @@
               '</div>' +
             '</div>' +
             altSwitcher +
+            timeStackHtml +
             '<div class="cx-detail-cols">' +
               '<div class="cx-sub-box">' +
                 '<div class="cx-sub-title">📋 直接所需材料（共 ' + craftBatches + ' 批 → 產出 ' + totalOut + ' 個）</div>' +
@@ -499,7 +601,7 @@
 
       const catTabsHtml =
         '<div class="filter-tabs" style="margin:12px 0 8px;">' +
-          CAT_DEFS.map(c =>
+          getCatDefs().map(c =>
             '<button type="button" class="tab-btn' + (catFilter === c.k ? ' active' : '') + '" data-cx-cat="' + c.k + '">' + c.lbl + ' (' + c.count + ')</button>'
           ).join('') +
         '</div>' +
@@ -515,17 +617,22 @@
         ? '<div class="cx-card-grid">' +
             shown.map(r => {
               const isSel = selRcp && r.id === selRcp.id;
+              const rFav = favIds.has(r.id);
               return '<button type="button" class="cx-rcp-card' + (isSel ? ' active' : '') + '" data-cx-pick-rcp="' + esc(r.id) + '">' +
                 '<div class="cx-rcp-top">' +
-                  '<strong style="color:var(--text-main);font-size:0.9rem;">' + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
+                  '<strong style="color:var(--text-main);font-size:0.9rem;">' + (rFav ? '⭐ ' : '') + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
                   '<span class="r-tag">' + esc(r.catLabel) + '</span>' +
                 '</div>' +
-                '<div class="cx-rcp-meta">' + esc(r.fac || r.sub) + (r.time ? '・' + esc(r.time) : '') + '</div>' +
+                '<div class="cx-rcp-meta">' + esc(r.fac || r.sub) + (r.time ? '・⏱️ ' + esc(r.time) : '') + '</div>' +
                 '<div class="cx-rcp-ings">' + r.ings.map(i => esc(i.n) + '×' + i.q).join('、') + '</div>' +
               '</button>';
             }).join('') +
           '</div>'
-        : '<div class="empty-state visible" style="margin-top:8px;">找不到符合條件的配方，請換個關鍵字或切換「🔄 查材料」模式。</div>';
+        : '<div class="empty-state visible" style="margin-top:8px;">' +
+            (catFilter === 'fav'
+              ? '尚未收藏任何常用配方；點選任一配方後按上方「☆ 收藏常用」即可加入此清單。'
+              : '找不到符合條件的配方，請換個關鍵字或切換「🔄 查材料」模式。') +
+          '</div>';
 
       const moreHtml = remaining > 0
         ? '<div class="load-more-wrap"><button type="button" class="load-more-btn" id="cxLoadMoreBtn">顯示更多配方（還有 ' + remaining + ' 筆）</button></div>'
@@ -556,10 +663,38 @@
         btn.addEventListener('click', () => {
           selectedRecipeId = btn.getAttribute('data-cx-pick-rcp');
           craftBatches = 1;
+          timerToastMsg = '';
           renderAll();
           const box = document.getElementById('cxDetailCard');
           if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
+      });
+
+      const favBtn = document.getElementById('cxToggleFavBtn');
+      if (favBtn) {
+        favBtn.addEventListener('click', () => {
+          const id = favBtn.getAttribute('data-cx-fav');
+          if (!id) return;
+          if (favIds.has(id)) favIds.delete(id);
+          else favIds.add(id);
+          persistFavs();
+          renderAll();
+        });
+      }
+
+      ['cxTimerSelfBtn', 'cxTimerAllBtn'].forEach(btnId => {
+        const tb = document.getElementById(btnId);
+        if (tb) {
+          tb.addEventListener('click', () => {
+            const mins = Number(tb.getAttribute('data-cx-tmins')) || 1;
+            const lbl = tb.getAttribute('data-cx-tlabel') || '加工倒數';
+            if (typeof window.MABI_ADD_TIMER === 'function') {
+              window.MABI_ADD_TIMER(lbl, mins, false);
+              timerToastMsg = '✓ 已加入「⏳ 計時」：' + lbl + '（' + mins + ' 分鐘），可點擊頁首計時按鈕查看進度。';
+              renderAll();
+            }
+          });
+        }
       });
 
       dynBody.querySelectorAll('[data-cx-batch]').forEach(btn => {

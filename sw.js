@@ -1,11 +1,14 @@
 // Lightweight Network-First Service Worker for PWA installability + fast offline fallback
-const CACHE_NAME = 'mabi-s1-v9-5';
+const CACHE_NAME = 'mabi-s1-v10-0';
 const SHELL_FILES = [
   './',
   './index.html',
   './themes.css',
   './favicon.svg',
-  './manifest.json'
+  './manifest.json',
+  './life-planners.js',
+  './endgame-codex.js',
+  './ux-helper.js'
 ];
 
 self.addEventListener('install', event => {

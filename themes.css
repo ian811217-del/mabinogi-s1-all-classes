@@ -1310,3 +1310,112 @@ html[data-theme="parchment"] .rl-owned-btn.owned {
   border-color: #34d399 !important;
   color: #6ee7b7 !important;
 }
+
+/* v10.0 parchment high-contrast overrides (main class pin, badges, time stack, compare stats, planners, enchants) */
+html[data-theme="parchment"] .ux-main-cls-select {
+  background: #fffaf0 !important;
+  color: #7c3f00 !important;
+  border-color: #b45309 !important;
+}
+
+html[data-theme="parchment"] .ux-stat-chip.active-bell {
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+html[data-theme="parchment"] .ux-stat-chip.active-bell .ux-stat-lbl {
+  color: #065f46 !important;
+}
+
+html[data-theme="parchment"] .ver-badge.s1 {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #059669 !important;
+}
+html[data-theme="parchment"] .ver-badge.s0 {
+  background: #e7dfd1 !important;
+  color: #3f3328 !important;
+  border-color: #9c8a72 !important;
+}
+html[data-theme="parchment"] .ver-badge.kr {
+  background: #f3e8ff !important;
+  color: #6b21a8 !important;
+  border-color: #9333ea !important;
+}
+
+html[data-theme="parchment"] .cx-time-stack {
+  background: #faf3e5 !important;
+  border-color: #d97706 !important;
+}
+html[data-theme="parchment"] .cx-time-chip {
+  background: #fffdf9 !important;
+  color: #2f251d !important;
+  border-color: #c8b69b !important;
+}
+html[data-theme="parchment"] .cx-time-chip.self {
+  color: #7c3f00 !important;
+  border-color: #b45309 !important;
+  background: #fef3c7 !important;
+}
+
+html[data-theme="parchment"] .stat-delta { color: #8a4b00 !important; }
+html[data-theme="parchment"] .stat-max-v { color: #0b5394 !important; }
+html[data-theme="parchment"] .sim-diag-chip {
+  background: #f5ebd8 !important;
+  color: #2f251d !important;
+  border-color: #c8b69b !important;
+}
+html[data-theme="parchment"] .sim-diag-chip.s8 { color: #7c3f00 !important; border-color: #b45309 !important; }
+html[data-theme="parchment"] .sim-diag-chip.s7 { color: #9d174d !important; border-color: #db2777 !important; }
+html[data-theme="parchment"] .sim-diag-chip.ok { color: #065f46 !important; border-color: #059669 !important; }
+html[data-theme="parchment"] .sim-diag-chip.warn { color: #9f1239 !important; border-color: #e11d48 !important; }
+html[data-theme="parchment"] .util-cat-box {
+  background: #fbf5e9 !important;
+  border-color: #d5c3a8 !important;
+}
+html[data-theme="parchment"] .util-cat-box.is-defect {
+  background: #fff1f2 !important;
+  border-color: #e11d48 !important;
+}
+html[data-theme="parchment"] .util-cat-hd { color: #0b5394 !important; }
+html[data-theme="parchment"] .util-cat-box.is-defect .util-cat-hd { color: #9f1239 !important; }
+
+html[data-theme="parchment"] .lp-plan-chip {
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+  color: #0c4a6e !important;
+}
+html[data-theme="parchment"] .lp-qty-val { color: #8a4b00 !important; }
+html[data-theme="parchment"] .lp-rcp-row.active {
+  background: #fef3c7 !important;
+  border-color: #b45309 !important;
+}
+html[data-theme="parchment"] .eg-row-hl {
+  background: rgba(180, 83, 9, 0.1) !important;
+}
+html[data-theme="parchment"] .rl-main-verdict.ok {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #059669 !important;
+}
+html[data-theme="parchment"] .rl-main-verdict.mid {
+  background: #e0f2fe !important;
+  color: #075985 !important;
+  border-color: #0284c7 !important;
+}
+html[data-theme="parchment"] .rl-main-verdict.warn {
+  background: #ffe4e6 !important;
+  color: #9f1239 !important;
+  border-color: #e11d48 !important;
+}
+html[data-theme="parchment"] .footer-portal a {
+  background: #f5ebd8 !important;
+  border-color: #c8b69b !important;
+  color: #0b5394 !important;
+}
+
+/* v10.0 obsidian high-contrast emerald badge on highlighted rows */
+html[data-theme="obsidian"] .ver-badge.s1 {
+  color: #6ee7b7 !important;
+  background: rgba(16, 185, 129, 0.2) !important;
+  border-color: rgba(110, 231, 183, 0.5) !important;
+}

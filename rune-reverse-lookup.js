@@ -633,7 +633,28 @@
           }
         }
 
-        // 總結一句話
+        // 總結一句話 ＋ 本尊職業快速判斷
+        let mainBadgeHtml = '';
+        try {
+          const pinnedMain = localStorage.getItem('mabi_s1_main_class_v1') || '';
+          if (pinnedMain && classById[pinnedMain]) {
+            const mCls = classById[pinnedMain];
+            const inDirect = (res.directClasses || []).some(x => x.cid === pinnedMain) || (res.isExclusive && res.exclusiveClass && res.exclusiveClass.id === pinnedMain);
+            const inSeries = (res.seriesClasses || []).some(x => x.cid === pinnedMain);
+            const inSyn = (res.synergyTop || []).some(x => x.cid === pinnedMain);
+            const inWarn = (res.cautionList || []).some(x => x.cls && x.cls.id === pinnedMain);
+            if (inDirect) {
+              mainBadgeHtml = '<div class="rl-main-verdict ok">⭐ <strong>本尊（' + esc(mCls.name) + '）直接採用此符文！</strong>可直接點下方按鈕帶入模擬器。</div>';
+            } else if (inSeries) {
+              mainBadgeHtml = '<div class="rl-main-verdict ok">⭐ <strong>本尊（' + esc(mCls.name) + '）同系列過渡／進階適用！</strong></div>';
+            } else if (inWarn) {
+              mainBadgeHtml = '<div class="rl-main-verdict warn">⚠️ <strong>本尊（' + esc(mCls.name) + '）有缺陷衝突提醒</strong>，不建議優先裝備。</div>';
+            } else if (inSyn) {
+              mainBadgeHtml = '<div class="rl-main-verdict mid">⭐ <strong>本尊（' + esc(mCls.name) + '）機制契合</strong>，可作為替代備選。</div>';
+            }
+          }
+        } catch (e) {}
+
         let summaryTxt = '';
         if (res.isExclusive) {
           summaryTxt = '此符文為「' + esc(res.exclusiveClass.name) + '」專屬飾品符文，僅限該職業裝備。';
@@ -660,6 +681,7 @@
               '</div>' +
               '<div class="rl-banner-effect">' + esc(r.effect) + '</div>' +
               '<div class="rl-banner-summary">' + summaryTxt + '</div>' +
+              mainBadgeHtml +
               siblingHtml +
             '</div>' +
             bodySections +
@@ -796,6 +818,8 @@
 
     // 供測試驗證匯出
     window.__MABI_ANALYZE_RUNE = analyzeRune;
+
+    window.addEventListener('mabi:mainclass-change', () => render());
 
     render();
   }
