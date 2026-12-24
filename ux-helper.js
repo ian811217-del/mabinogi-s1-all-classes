@@ -17,7 +17,7 @@
 
   // 免密碼帳號雲端即時同步設定（Google Apps Script Web App → GitHub user-data 分支 users/<帳號>.json）
   // 站長完成 cloud-sync/google-apps-script.gs 部署後，將 https://script.google.com/macros/s/.../exec 貼入下方即可全站生效
-  const CLOUD_SYNC_API_URL = '';
+  const CLOUD_SYNC_API_URL = 'https://script.google.com/macros/s/AKfycbwA5TLOvY6yQ6YM8EGyzLEfDmE97plzXDXEVulaXByKgJMAo0bIAkaGsxoS-ELxy5i3/exec';
   const CLOUD_ACCOUNT_KEY = 'mabi_s1_cloud_account_v1';
   const CLOUD_META_KEY = 'mabi_s1_cloud_meta_v1';
   const CLOUD_API_OVERRIDE_KEY = 'mabi_s1_cloud_api_v1';
