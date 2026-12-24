@@ -44,7 +44,7 @@
 - **YouTube 實戰教學參考**：
   - 阿翊｜睡覺也能提升生活技能（自動釣魚、採集、掛機攻略）：https://www.youtube.com/watch?v=Iyo5OKSLaGU
   - 阿翊｜最狂 1500 次無差別自動採集＆全 13 種黃金材料、5 種材料立即直接用攻略：https://www.youtube.com/watch?v=KB1O01C4z4A
-- **ErinnData（韓服 S2 職業別符文配置速查表參考）**：https://erinndata.pages.dev/cheatsheet/
+- **ErinnData（韓服 S2 職業別符文與技能特化速查表，2026/10–12 實測校對）**：https://erinndata.pages.dev/cheatsheet/
 
 ---
 
