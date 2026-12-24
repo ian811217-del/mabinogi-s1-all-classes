@@ -1,4 +1,6 @@
-// Bidirectional Crafting & Material Codex (Forward: Product -> Materials + Recursive Base Tree; Reverse: Material -> All Recipes + Barter + Gathering Spot)
+// Bidirectional Crafting & Material Codex
+// Forward: Product -> Direct Materials + Recursive Base Tree + Stacked Time + Timer Bridge
+// Reverse: Material -> Direct Recipes (All 7 Categories) + Multi-Stage Derived Products + All-10-Region Barter + Gathering Spot
 (function () {
   const norm = s => String(s || '').replace(/＋/g, '+').trim();
 
@@ -9,6 +11,19 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+
+  const REGION_LABELS = {
+    tir: '堤爾克那',
+    dugald: '杜加德走廊',
+    dunbarton: '杜巴頓',
+    colhen: '庫漢',
+    lairt: '萊爾特丘陵',
+    bangor: '班克爾',
+    frost: '冰霜峽谷',
+    samil: '山米爾臨時營地',
+    emain: '艾明馬夏',
+    cat: '地下城・貓商人'
+  };
 
   // Map raw material names to matching gather-lookup entries in window.MABI_GATHER_CATEGORIES
   const GATHER_KEYWORD_OVERRIDES = {
@@ -99,6 +114,25 @@
     '肉': 'hunt_hide'
   };
 
+  // 使用者口語／別名自動對應到正式材料鍵
+  const SEARCH_ALIASES = {
+    '奶油': '鮮奶油',
+    '飯': '白飯',
+    '泡水的米': '泡水米',
+    '壯壯蘑菇汁': '壯壯蘑菇汁液',
+    '厚皮馬鈴薯': '厚實的馬鈴薯'
+  };
+
+  const REV_GROUP_DEFS = [
+    { k: 'processing', title: '⚒️ 可加工成半成品', short: '⚒️ 加工' },
+    { k: 'cooking',    title: '🍳 可製作料理',     short: '🍳 料理' },
+    { k: 'pharmacy',   title: '🧪 可調製藥水／染色', short: '🧪 製藥' },
+    { k: 'handicraft', title: '🛠️ 可製作工具／飾品道具', short: '🛠️ 工具道具' },
+    { k: 'weapon',     title: '⚔️ 可打造武器（鍛造／木工／魔工）', short: '⚔️ 武器製作' },
+    { k: 'armor',      title: '🛡️ 可製作防具（重甲／輕甲／布衣）', short: '🛡️ 防具製作' },
+    { k: 'decor',      title: '🪑 可製作裝飾家具箱', short: '🪑 裝飾家具' }
+  ];
+
   function findGatherInfo(matName) {
     const cats = Array.isArray(window.MABI_GATHER_CATEGORIES) ? window.MABI_GATHER_CATEGORIES : [];
     const targetId = GATHER_KEYWORD_OVERRIDES[norm(matName)];
@@ -148,20 +182,31 @@
     return parts.join(' ') || '0 秒';
   }
 
+  function parseBarterPay(payStr) {
+    const raw = String(payStr || '').trim();
+    const m = raw.match(/^(.+?)\s*[×xX]\s*([0-9～~-]+)$/);
+    if (!m) return { mat: raw, qty: '1' };
+    return { mat: m[1].trim(), qty: m[2].trim() };
+  }
+
   function initCraftingCodex() {
     const root = document.getElementById('craftingCodexRoot');
     if (!root) return;
 
     const recipes = Array.isArray(window.MABI_RECIPES) ? window.MABI_RECIPES : [];
-    const barterUses = Array.isArray(window.MABI_BARTER_USES) ? window.MABI_BARTER_USES : [];
+    const legacyBarterUses = Array.isArray(window.MABI_BARTER_USES) ? window.MABI_BARTER_USES : [];
+    const allRegionBarters = Array.isArray(window.MABI_ALL_BARTERS) ? window.MABI_ALL_BARTERS : [];
 
     // Build normalized indexes
+    const recipeById = {};
     const recipesByNormProd = {};
     const recipesByNormIng = {};
     const displayNameByNorm = {};
     const barterByNormMat = {};
+    const barterDedup = new Set();
 
     recipes.forEach(r => {
+      recipeById[r.id] = r;
       const pn = norm(r.name);
       if (!displayNameByNorm[pn]) displayNameByNorm[pn] = r.name;
       (recipesByNormProd[pn] = recipesByNormProd[pn] || []).push(r);
@@ -172,10 +217,49 @@
       });
     });
 
-    barterUses.forEach(b => {
-      const bn = norm(b.mat);
-      if (!displayNameByNorm[bn]) displayNameByNorm[bn] = b.mat;
-      (barterByNormMat[bn] = barterByNormMat[bn] || []).push(b);
+    function addBarterEntry(matName, entry) {
+      const bn = norm(matName);
+      if (!bn) return;
+      const sig = bn + '|' + norm(entry.npc) + '|' + norm(entry.get);
+      if (barterDedup.has(sig)) return;
+      barterDedup.add(sig);
+      if (!displayNameByNorm[bn]) displayNameByNorm[bn] = matName;
+      (barterByNormMat[bn] = barterByNormMat[bn] || []).push(entry);
+    }
+
+    // 優先使用全 10 區 133 筆以物易物總表（barter-codex.js）；僅當總表未載入時才回退傳統 20 筆清單，避免同 NPC 重複顯示
+    if (allRegionBarters.length) {
+      allRegionBarters.forEach(b => {
+        const { mat, qty } = parseBarterPay(b.pay);
+        const town = REGION_LABELS[b.r] || b.r || '';
+        const npcDisp = town ? (town + '・' + b.npc) : b.npc;
+        addBarterEntry(mat, {
+          mat,
+          npc: npcDisp,
+          qty,
+          get: b.get,
+          limit: b.limit || '',
+          star: Number(b.star) || 0,
+          bp: !!b.bp
+        });
+      });
+    } else {
+      legacyBarterUses.forEach(b => {
+        addBarterEntry(b.mat, {
+          mat: b.mat,
+          npc: b.npc,
+          qty: String(b.qty),
+          get: b.get,
+          limit: '',
+          star: 1,
+          bp: false
+        });
+      });
+    }
+
+    // 依推薦星等排序以物易物項目
+    Object.keys(barterByNormMat).forEach(k => {
+      barterByNormMat[k].sort((a, b) => (b.star || 0) - (a.star || 0));
     });
 
     // Prefer cleaner primary recipe when expanding (e.g., for 鐵錠 prefer 鐵礦石×10 over 礦石×20)
@@ -188,10 +272,10 @@
       return list[0];
     }
 
-    // Recursive base raw-material & stacked crafting-time calculator (exact batch ceil for intermediate outputs)
+    // Recursive base raw-material & stacked crafting-time calculator
     function expandBaseMaterials(recipe, batches) {
-      const baseTotals = {}; // normName -> { name, qty }
-      const interSteps = []; // intermediate craftable steps summary
+      const baseTotals = {};
+      const interSteps = [];
 
       function walk(rcp, mult, visited) {
         const rNorm = norm(rcp.name);
@@ -224,7 +308,6 @@
       const safeBatches = Math.max(1, batches);
       walk(recipe, safeBatches, new Set());
 
-      // Merge duplicate intermediate steps by name
       const mergedInter = {};
       interSteps.forEach(st => {
         const k = norm(st.name);
@@ -264,7 +347,72 @@
       };
     }
 
-    // All unique materials sorted by usage count (recipes + barter)
+    // BFS 多階下游反查：找出某材料經由半成品延伸可做出的全部進階成品（含最短路徑與中介半成品統計）
+    const downstreamCache = {};
+    function getDownstreamUses(startNorm) {
+      if (downstreamCache[startNorm]) return downstreamCache[startNorm];
+      const directList = recipesByNormIng[startNorm] || [];
+      const directIds = new Set(directList.map(u => u.recipe.id));
+      const seenDerivedIds = new Set();
+      const derivedList = []; // { recipe, viaChain: string[], depth: number }
+      const visitedMats = new Set([startNorm]);
+      const queue = [];
+
+      // 第一層：把直接產出的半成品推入佇列（僅當該半成品本身也能當作其他配方的材料時）
+      directList.forEach(u => {
+        const pn = norm(u.recipe.name);
+        if (!visitedMats.has(pn) && recipesByNormIng[pn] && recipesByNormIng[pn].length) {
+          visitedMats.add(pn);
+          queue.push({ matNorm: pn, viaChain: [u.recipe.name] });
+        }
+      });
+
+      while (queue.length > 0) {
+        const cur = queue.shift();
+        if (cur.viaChain.length > 4) continue;
+        const nextUses = recipesByNormIng[cur.matNorm] || [];
+        for (const u of nextUses) {
+          const r = u.recipe;
+          if (!directIds.has(r.id) && !seenDerivedIds.has(r.id)) {
+            seenDerivedIds.add(r.id);
+            derivedList.push({
+              recipe: r,
+              viaChain: cur.viaChain,
+              depth: cur.viaChain.length
+            });
+          }
+          const pn = norm(r.name);
+          if (cur.viaChain.length < 4 && !visitedMats.has(pn) && recipesByNormIng[pn] && recipesByNormIng[pn].length) {
+            visitedMats.add(pn);
+            queue.push({ matNorm: pn, viaChain: cur.viaChain.concat([r.name]) });
+          }
+        }
+      }
+
+      // 依「生活實用度（料理→製藥→工具道具→加工→武器→防具→家具）」與階層深度排序
+      const catRank = { cooking: 0, pharmacy: 1, handicraft: 2, processing: 3, weapon: 4, armor: 5, decor: 6 };
+      derivedList.sort((a, b) =>
+        a.depth - b.depth ||
+        (catRank[a.recipe.cat] ?? 9) - (catRank[b.recipe.cat] ?? 9) ||
+        a.recipe.name.localeCompare(b.recipe.name, 'zh-Hant')
+      );
+
+      // 統計第一層半成品分別延伸出多少進階成品
+      const viaSummaryMap = {};
+      derivedList.forEach(d => {
+        const firstInter = d.viaChain[0];
+        viaSummaryMap[firstInter] = (viaSummaryMap[firstInter] || 0) + 1;
+      });
+      const viaSummary = Object.entries(viaSummaryMap)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count);
+
+      const res = { derivedList, viaSummary };
+      downstreamCache[startNorm] = res;
+      return res;
+    }
+
+    // All unique materials sorted by practical usage (direct + barter)
     const allMaterials = Object.keys(recipesByNormIng)
       .concat(Object.keys(barterByNormMat))
       .filter((v, i, a) => a.indexOf(v) === i)
@@ -284,9 +432,13 @@
     let subFilter = 'all';
     let searchKw = '';
     let selectedRecipeId = (recipes.find(r => r.name === '合金鋼錠') || recipes[0] || {}).id || null;
-    let selectedMatNorm = '鐵礦石';
+    let selectedMatNorm = '鮮奶油';
+    if (!recipesByNormIng[selectedMatNorm] && allMaterials[0]) selectedMatNorm = allMaterials[0].normKey;
     let craftBatches = 1;
     let visibleLimit = 36;
+    let derivedCatFilter = 'all';
+    let derivedVisibleLimit = 18;
+    const expandedDirectCats = new Set();
     let timerToastMsg = '';
     const favIds = new Set();
     try {
@@ -300,26 +452,29 @@
 
     function getCatDefs() {
       return [
-        { k: 'all', lbl: '全部配方', count: recipes.length },
-        { k: 'fav', lbl: '⭐ 我的最愛', count: favIds.size },
-        { k: 'processing', lbl: '⚒️ 加工', count: recipes.filter(r => r.cat === 'processing').length },
-        { k: 'cooking', lbl: '🍳 料理', count: recipes.filter(r => r.cat === 'cooking').length },
-        { k: 'pharmacy', lbl: '🧪 製藥', count: recipes.filter(r => r.cat === 'pharmacy').length },
-        { k: 'handicraft', lbl: '🛠️ 工具＆道具', count: recipes.filter(r => r.cat === 'handicraft').length }
+        { k: 'all',        lbl: '全部配方',      count: recipes.length },
+        { k: 'fav',        lbl: '⭐ 我的最愛',   count: favIds.size },
+        { k: 'processing', lbl: '⚒️ 加工',       count: recipes.filter(r => r.cat === 'processing').length },
+        { k: 'cooking',    lbl: '🍳 料理',       count: recipes.filter(r => r.cat === 'cooking').length },
+        { k: 'pharmacy',   lbl: '🧪 製藥',       count: recipes.filter(r => r.cat === 'pharmacy').length },
+        { k: 'handicraft', lbl: '🛠️ 工具＆道具', count: recipes.filter(r => r.cat === 'handicraft').length },
+        { k: 'weapon',     lbl: '⚔️ 武器製作',   count: recipes.filter(r => r.cat === 'weapon').length },
+        { k: 'armor',      lbl: '🛡️ 防具製作',   count: recipes.filter(r => r.cat === 'armor').length },
+        { k: 'decor',      lbl: '🪑 裝飾家具',   count: recipes.filter(r => r.cat === 'decor').length }
       ];
     }
 
-    const QUICK_PRODUCTS = ['合金鋼錠', '銀合金錠', '高級木材＋', '奶油醬牛排', '蘋果鮮奶油蛋糕', '鱸魚辣魚湯', '沙威瑪', '暴擊秘藥', '熟練營火套組'];
-    const QUICK_MATERIALS = ['鐵礦石', '煤炭', '高級原木', '牛奶', '蘋果', '生皮', '鋼錠', '裝水的瓶子', '鱸魚', '四葉草'];
+    const QUICK_PRODUCTS = ['蘋果鮮奶油蛋糕', '奶油醬牛排', '合金鋼錠', '銀合金錠', '高級木材＋', '鱸魚辣魚湯', '沙威瑪', '暴擊秘藥', '熟練營火套組'];
+    const QUICK_MATERIALS = ['鮮奶油', '牛奶', '麵粉', '雞蛋', '鐵礦石', '鐵錠', '煤炭', '原木', '木材', '皮革', '布料', '裝飾製作零件', '裝水的瓶子', '四葉草'];
 
-    // Static shell (keeps search input outside dynamic re-renders so Zhuyin IME never breaks!)
+    // Static shell (keeps search input outside dynamic re-renders so Zhuyin IME never breaks)
     root.innerHTML =
       '<div class="cx-mode-bar" role="tablist" aria-label="雙向查詢模式">' +
         '<button type="button" class="cx-mode-btn active" data-cx-mode="product">📦 查成品：這東西需要什麼材料？</button>' +
         '<button type="button" class="cx-mode-btn" data-cx-mode="material">🔄 查材料：我這材料能做什麼？</button>' +
       '</div>' +
       '<div class="cx-search-row" style="display:flex;gap:6px;align-items:center;">' +
-        '<input type="text" id="cxSearchInput" class="search-box" style="margin-bottom:0;font-size:16px;flex:1 1 auto;" placeholder="🔍 輸入成品或材料即時顯示詳情（例：合金鋼錠、奶油醬牛排、鐵礦石、暴擊秘藥）..." aria-label="搜尋配方或材料" />' +
+        '<input type="text" id="cxSearchInput" class="search-box" style="margin-bottom:0;font-size:16px;flex:1 1 auto;" placeholder="🔍 輸入成品或材料即時顯示詳情（例：鮮奶油、奶油、牛奶、蘋果鮮奶油蛋糕、鐵礦石、木材）..." aria-label="搜尋配方或材料" />' +
         '<button type="button" id="cxClearSearchBtn" class="reset-btn" style="display:none;min-height:38px;padding:0 11px;white-space:nowrap;" aria-label="清除搜尋">✕ 清除</button>' +
       '</div>' +
       '<div id="cxQuickPills" class="alt-quick-chips" style="margin-top:8px;"></div>' +
@@ -360,8 +515,8 @@
       if (clearSearchBtn) clearSearchBtn.style.display = 'none';
     }
 
-    function selectProductByNorm(nKey) {
-      const rcp = pickPrimaryRecipe(nKey);
+    function selectProductById(rcpId) {
+      const rcp = recipeById[rcpId];
       if (!rcp) return;
       if (searchKw && !norm(rcp.name).toLowerCase().includes(norm(searchKw).toLowerCase())) {
         clearSearchState();
@@ -369,10 +524,17 @@
       mode = 'product';
       selectedRecipeId = rcp.id;
       craftBatches = 1;
+      timerToastMsg = '';
       modeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cx-mode') === 'product'));
       renderAll();
       const box = document.getElementById('cxDetailCard');
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function selectProductByNorm(nKey) {
+      const rcp = pickPrimaryRecipe(nKey);
+      if (!rcp) return;
+      selectProductById(rcp.id);
     }
 
     function selectMaterialByNorm(nKey) {
@@ -382,6 +544,9 @@
       }
       mode = 'material';
       selectedMatNorm = nKey;
+      derivedCatFilter = 'all';
+      derivedVisibleLimit = 18;
+      expandedDirectCats.clear();
       modeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cx-mode') === 'material'));
       renderAll();
       const box = document.getElementById('cxDetailCard');
@@ -394,7 +559,7 @@
       quickPillsEl.innerHTML =
         '<span class="pill-group-lbl" style="align-self:center;">' + lbl + '</span>' +
         list.map(name =>
-          '<button type="button" class="alt-quick-btn" data-cx-quick="' + esc(norm(name)) + '">' + esc(name) + '</button>'
+          '<button type="button" class="alt-quick-btn' + (mode === 'material' && norm(name) === selectedMatNorm ? ' active' : '') + '" data-cx-quick="' + esc(norm(name)) + '">' + esc(name) + '</button>'
         ).join('');
       quickPillsEl.querySelectorAll('[data-cx-quick]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -406,7 +571,6 @@
     }
 
     function renderProductMode() {
-      // 1. Filter & rank recipes FIRST so search input immediately updates the top detail card
       const kw = norm(searchKw).toLowerCase();
       const catPool = catFilter === 'fav'
         ? recipes.filter(r => favIds.has(r.id))
@@ -434,7 +598,6 @@
         filtered = filtered.slice().sort((a, b) => rankScore(a) - rankScore(b));
       }
 
-      // Auto-sync top detail box when searching (so user sees instant material breakdown without scrolling)
       let selRcp = null;
       if (kw) {
         if (filtered.length > 0) {
@@ -448,7 +611,7 @@
           }
         }
       } else {
-        selRcp = recipes.find(r => r.id === selectedRecipeId) || recipes[0];
+        selRcp = recipeById[selectedRecipeId] || recipes[0];
       }
       autoSelectBestOnSearch = false;
 
@@ -456,7 +619,6 @@
       const altRecipes = selRcp ? (recipesByNormProd[selNorm] || []) : [];
       const barterHits = selRcp ? (barterByNormMat[selNorm] || []) : [];
 
-      // Compact inline candidate bar when search matches multiple recipes
       const searchMatchBar = (kw && filtered.length > 1)
         ? '<div class="alt-quick-chips" style="margin-top:8px;">' +
             '<span class="pill-group-lbl" style="align-self:center;">搜尋結果（' + filtered.length + ' 筆，點擊切換）：</span>' +
@@ -472,6 +634,7 @@
         const totalOut = (selRcp.out || 1) * craftBatches;
         const { baseList, interList, selfSec, interSec, totalSec, timeSteps } = expandBaseMaterials(selRcp, craftBatches);
         const isFav = favIds.has(selRcp.id);
+        const usedAsIngCount = (recipesByNormIng[selNorm] || []).length;
 
         const directRows = (selRcp.ings || []).map(ing => {
           const inorm = norm(ing.n);
@@ -538,15 +701,21 @@
           ? '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;align-items:center;">' +
               '<span style="font-size:0.76rem;color:var(--text-muted);font-weight:700;">此成品有多種配方：</span>' +
               altRecipes.map((ar, idx) =>
-                '<button type="button" class="mini-pill-btn' + (ar.id === selRcp.id ? ' active' : '') + '" data-cx-pick-rcp="' + esc(ar.id) + '">配方 ' + (idx + 1) + '（' + esc(ar.ings[0].n) + '）</button>'
+                '<button type="button" class="mini-pill-btn' + (ar.id === selRcp.id ? ' active' : '') + '" data-cx-pick-rcp="' + esc(ar.id) + '">配方 ' + (idx + 1) + '（' + esc(ar.ings[0] ? ar.ings[0].n : ar.fac) + '）</button>'
               ).join('') +
             '</div>'
           : '';
 
         const barterBanner = barterHits.length
           ? '<div class="callout tip" style="margin-top:9px;margin-bottom:0;padding:8px 11px;">' +
-              '<strong>🔄 此成品可用於高性價比以物易物：</strong>' +
-              barterHits.map(b => '<span style="display:inline-block;margin-right:10px;"><strong>' + esc(b.npc) + '</strong>：交 ×' + b.qty + ' → ' + esc(b.get) + '</span>').join('') +
+              '<strong>🔄 此成品可用於 NPC 以物易物（' + barterHits.length + ' 處）：</strong>' +
+              barterHits.map(b =>
+                '<span style="display:inline-block;margin-right:10px;">' +
+                  (b.star === 2 ? '★★ ' : (b.star === 1 ? '★ ' : '')) +
+                  '<strong>' + esc(b.npc) + '</strong>：交 ×' + esc(b.qty) + ' → ' + esc(b.get) +
+                  (b.limit ? '（' + esc(b.limit) + '）' : '') +
+                '</span>'
+              ).join('') +
             '</div>'
           : '';
 
@@ -559,6 +728,7 @@
                 '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(selRcp.name) + '</strong> ' +
                 '<span class="hl-gold" style="font-size:0.9rem;">× ' + totalOut + '</span> ' +
                 '<button type="button" class="mini-pill-btn' + (isFav ? ' active' : '') + '" id="cxToggleFavBtn" data-cx-fav="' + esc(selRcp.id) + '" style="margin-left:4px;min-height:26px;padding:2px 9px;font-size:0.74rem;">' + (isFav ? '⭐ 已收藏' : '☆ 收藏常用') + '</button>' +
+                (usedAsIngCount > 0 ? ' <button type="button" class="cx-mini-link rev" style="margin-left:4px;" data-cx-go-mat="' + esc(selNorm) + '">🔄 反查此物能做什麼（' + usedAsIngCount + '）</button>' : '') +
                 '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">' +
                   '設施：' + esc(selRcp.fac || selRcp.sub) +
                   (selRcp.skillLv ? ' ｜ ' + esc(selRcp.skillLv) : '') +
@@ -623,7 +793,7 @@
                   '<strong style="color:var(--text-main);font-size:0.9rem;">' + (rFav ? '⭐ ' : '') + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
                   '<span class="r-tag">' + esc(r.catLabel) + '</span>' +
                 '</div>' +
-                '<div class="cx-rcp-meta">' + esc(r.fac || r.sub) + (r.time ? '・⏱️ ' + esc(r.time) : '') + '</div>' +
+                '<div class="cx-rcp-meta">' + esc(r.sub || r.fac) + (r.time ? '・⏱️ ' + esc(r.time) : '') + '</div>' +
                 '<div class="cx-rcp-ings">' + r.ings.map(i => esc(i.n) + '×' + i.q).join('、') + '</div>' +
               '</button>';
             }).join('') +
@@ -640,7 +810,6 @@
 
       dynBody.innerHTML = detailHtml + catTabsHtml + gridHtml + moreHtml;
 
-      // Bind product-mode events
       dynBody.querySelectorAll('[data-cx-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
           catFilter = btn.getAttribute('data-cx-cat');
@@ -725,25 +894,36 @@
     }
 
     function renderMaterialMode() {
-      const kw = norm(searchKw).toLowerCase();
-      let filteredMats = allMaterials.filter(m => !kw || norm(m.name).toLowerCase().includes(kw));
+      const rawKw = norm(searchKw);
+      const aliasTarget = SEARCH_ALIASES[rawKw] || '';
+      const kw = rawKw.toLowerCase();
+      const aliasLow = aliasTarget.toLowerCase();
+
+      let filteredMats = allMaterials.filter(m => {
+        if (!kw) return true;
+        const mn = norm(m.name).toLowerCase();
+        return mn.includes(kw) || (aliasLow && mn.includes(aliasLow));
+      });
+
       if (kw && filteredMats.length > 1) {
         const rankMat = m => {
           const mn = norm(m.name).toLowerCase();
-          if (mn === kw) return 0;
-          if (mn.startsWith(kw)) return 1;
+          if (mn === kw || (aliasLow && mn === aliasLow)) return 0;
+          if (mn.startsWith(kw) || (aliasLow && mn.startsWith(aliasLow))) return 1;
           return 2;
         };
-        filteredMats = filteredMats.slice().sort((a, b) => rankMat(a) - rankMat(b));
+        filteredMats = filteredMats.slice().sort((a, b) => rankMat(a) - rankMat(b) || (b.useCount - a.useCount));
       }
 
-      // Auto-sync top material detail box when searching
       let hasMatResult = true;
       if (kw) {
         if (filteredMats.length > 0) {
           const curInFiltered = filteredMats.some(m => m.normKey === selectedMatNorm);
           if (autoSelectBestOnSearch || !curInFiltered) {
             selectedMatNorm = filteredMats[0].normKey;
+            derivedCatFilter = 'all';
+            derivedVisibleLimit = 18;
+            expandedDirectCats.clear();
           }
         } else {
           hasMatResult = false;
@@ -757,7 +937,7 @@
         ? '<div class="alt-quick-chips" style="margin-top:8px;">' +
             '<span class="pill-group-lbl" style="align-self:center;">符合材料（' + filteredMats.length + ' 種，點擊切換）：</span>' +
             filteredMats.slice(0, 10).map(m =>
-              '<button type="button" class="alt-quick-btn' + (m.normKey === selectedMatNorm ? ' active' : '') + '" data-cx-pick-mat="' + esc(m.normKey) + '">' + esc(m.name) + '</button>'
+              '<button type="button" class="alt-quick-btn' + (m.normKey === selectedMatNorm ? ' active' : '') + '" data-cx-pick-mat="' + esc(m.normKey) + '">' + esc(m.name) + ' (' + m.useCount + ')</button>'
             ).join('') +
           '</div>'
         : '';
@@ -767,18 +947,13 @@
       const bUses = barterByNormMat[selectedMatNorm] || [];
       const gInfo = findGatherInfo(matName);
       const isCraftable = !!(recipesByNormProd[selectedMatNorm] && recipesByNormProd[selectedMatNorm].length);
+      const { derivedList, viaSummary } = hasMatResult ? getDownstreamUses(selectedMatNorm) : { derivedList: [], viaSummary: [] };
 
-      // Group reverse recipe uses by category
-      const groups = { processing: [], cooking: [], pharmacy: [], handicraft: [] };
+      // 依 7 大製作分類整理「直接使用此材料」清單
+      const groups = { processing: [], cooking: [], pharmacy: [], handicraft: [], weapon: [], armor: [], decor: [] };
       uses.forEach(u => {
         if (groups[u.recipe.cat]) groups[u.recipe.cat].push(u);
       });
-      const groupLabels = [
-        { k: 'processing', title: '⚒️ 可加工成半成品' },
-        { k: 'cooking', title: '🍳 可製作料理' },
-        { k: 'pharmacy', title: '🧪 可調製藥水／煉金' },
-        { k: 'handicraft', title: '🛠️ 可製作工具／實用道具' }
-      ];
 
       function colorizeTowns(htmlStr) {
         return htmlStr
@@ -786,6 +961,7 @@
           .replace(/堤爾克那|提爾克那/g, m => '<span class="town-tir">' + m + '</span>')
           .replace(/杜加德走廊/g, m => '<span class="town-dugald">' + m + '</span>')
           .replace(/杜巴頓/g, m => '<span class="town-dunbarton">' + m + '</span>')
+          .replace(/庫漢/g, m => '<span class="town-colhen">' + m + '</span>')
           .replace(/班克爾/g, m => '<span class="town-bangor">' + m + '</span>')
           .replace(/萊爾特丘陵/g, m => '<span class="town-lairt">' + m + '</span>')
           .replace(/艾明馬夏/g, m => '<span class="town-emain">' + m + '</span>');
@@ -804,32 +980,110 @@
 
       const barterHtml = bUses.length
         ? '<div class="cx-sub-box" style="margin-bottom:10px;border-left:3px solid var(--accent-gold);">' +
-            '<div class="cx-sub-title" style="color:var(--accent-gold);">🔄 高 CP 以物易物 NPC 收購（' + bUses.length + ' 處）</div>' +
+            '<div class="cx-sub-title" style="color:var(--accent-gold);">🔄 NPC 以物易物直接收購（全 10 區共 ' + bUses.length + ' 處）</div>' +
             '<ul class="clean-list">' +
-              bUses.map(b => '<li><strong>' + colorizeTowns(esc(b.npc)) + '</strong>：交付 <strong>×' + b.qty + '</strong> → 換取 <strong class="hl-emerald">' + colorizeTowns(esc(b.get)) + '</strong></li>').join('') +
+              bUses.map(b =>
+                '<li>' +
+                  (b.star === 2 ? '<span class="hl-gold">★★</span> ' : (b.star === 1 ? '<span class="hl-gold">★</span> ' : (b.bp ? '☆ ' : ''))) +
+                  '<strong>' + colorizeTowns(esc(b.npc)) + '</strong>：交付 <strong>×' + esc(b.qty) + '</strong> → 換取 <strong class="hl-emerald">' + colorizeTowns(esc(b.get)) + '</strong>' +
+                  (b.limit ? ' <span style="font-size:0.75rem;color:var(--text-muted);">（' + esc(b.limit) + '）</span>' : '') +
+                '</li>'
+              ).join('') +
             '</ul>' +
           '</div>'
         : '';
 
-      const groupsHtml = groupLabels
-        .filter(g => groups[g.k].length > 0)
-        .map(g =>
-          '<div class="cx-sub-box" style="margin-bottom:10px;">' +
-            '<div class="cx-sub-title">' + g.title + '（' + groups[g.k].length + ' 項・點擊成品看完整配方）</div>' +
+      const directGroupsHtml = REV_GROUP_DEFS
+        .filter(g => groups[g.k] && groups[g.k].length > 0)
+        .map(g => {
+          const list = groups[g.k];
+          const isExp = expandedDirectCats.has(g.k);
+          const cap = isExp ? list.length : 12;
+          const shownList = list.slice(0, cap);
+          const rem = list.length - shownList.length;
+          return '<div class="cx-sub-box" style="margin-bottom:10px;">' +
+            '<div class="cx-sub-title">' + g.title + '（' + list.length + ' 項・點擊成品看完整配方）</div>' +
             '<div class="cx-rev-grid">' +
-              groups[g.k].map(u => {
+              shownList.map(u => {
                 const r = u.recipe;
-                return '<button type="button" class="cx-rev-item" data-cx-go-prod="' + esc(norm(r.name)) + '">' +
+                const hasBarter = !!(barterByNormMat[norm(r.name)] && barterByNormMat[norm(r.name)].length);
+                return '<button type="button" class="cx-rev-item" data-cx-go-prod-id="' + esc(r.id) + '">' +
                   '<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;">' +
                     '<strong style="color:var(--text-main);font-size:0.86rem;">' + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
                     '<span class="cx-qty-badge">耗此料 ×' + u.qty + '</span>' +
                   '</div>' +
-                  '<div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">' + esc(r.fac || r.sub) + '</div>' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:3px;">' +
+                    '<span style="font-size:0.73rem;color:var(--text-muted);">' + esc(r.sub || r.fac) + '</span>' +
+                    (hasBarter ? '<span class="cx-barter-mini-tag">🔄 可換物</span>' : '') +
+                  '</div>' +
                 '</button>';
               }).join('') +
             '</div>' +
-          '</div>'
-        ).join('');
+            (rem > 0
+              ? '<div style="margin-top:8px;"><button type="button" class="cx-inline-more-btn" data-cx-exp-direct="' + g.k + '">展開全部 ' + list.length + ' 項（還有 ' + rem + ' 項）</button></div>'
+              : (isExp && list.length > 12 ? '<div style="margin-top:8px;"><button type="button" class="cx-inline-more-btn" data-cx-exp-direct="' + g.k + '">收合此分類</button></div>' : '')) +
+          '</div>';
+        }).join('');
+
+      // Section 2：透過半成品多階延伸可做出的進階成品（例：牛奶 → 鮮奶油 → 蘋果鮮奶油蛋糕、奶油醬牛排…）
+      let derivedHtml = '';
+      if (derivedList.length > 0) {
+        const dCounts = {};
+        derivedList.forEach(d => { dCounts[d.recipe.cat] = (dCounts[d.recipe.cat] || 0) + 1; });
+        if (derivedCatFilter !== 'all' && !dCounts[derivedCatFilter]) derivedCatFilter = 'all';
+        const filteredDerived = derivedCatFilter === 'all'
+          ? derivedList
+          : derivedList.filter(d => d.recipe.cat === derivedCatFilter);
+        const shownDerived = filteredDerived.slice(0, derivedVisibleLimit);
+        const remDerived = filteredDerived.length - shownDerived.length;
+
+        const dTabs =
+          '<div class="pill-group" style="margin:6px 0 9px;">' +
+            '<button type="button" class="mini-pill-btn' + (derivedCatFilter === 'all' ? ' active' : '') + '" data-cx-dcat="all">全部延伸 (' + derivedList.length + ')</button>' +
+            REV_GROUP_DEFS.filter(g => dCounts[g.k] > 0).map(g =>
+              '<button type="button" class="mini-pill-btn' + (derivedCatFilter === g.k ? ' active' : '') + '" data-cx-dcat="' + g.k + '">' + g.short + ' (' + dCounts[g.k] + ')</button>'
+            ).join('') +
+          '</div>';
+
+        const viaLine = viaSummary.length
+          ? '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">主要經由半成品：' +
+              viaSummary.slice(0, 6).map(v =>
+                '<button type="button" class="cx-mini-link rev" style="margin:2px 4px 2px 0;min-height:22px;padding:1px 7px;font-size:0.72rem;" data-cx-go-mat="' + esc(norm(v.name)) + '">' + esc(v.name) + '（' + v.count + '）</button>'
+              ).join('') +
+              (viaSummary.length > 6 ? ' 等 ' + viaSummary.length + ' 項半成品' : '') +
+            '</div>'
+          : '';
+
+        derivedHtml =
+          '<div class="cx-sub-box cx-derived-box" style="margin-bottom:10px;">' +
+            '<div class="cx-sub-title" style="color:var(--accent-emerald);">🌿 加工後可延伸做出的進階成品（共 ' + derivedList.length + ' 項・點成品看完整材料樹）</div>' +
+            viaLine +
+            dTabs +
+            '<div class="cx-rev-grid">' +
+              shownDerived.map(d => {
+                const r = d.recipe;
+                const hasBarter = !!(barterByNormMat[norm(r.name)] && barterByNormMat[norm(r.name)].length);
+                return '<button type="button" class="cx-rev-item" data-cx-go-prod-id="' + esc(r.id) + '">' +
+                  '<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;">' +
+                    '<strong style="color:var(--text-main);font-size:0.86rem;">' + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
+                    '<span class="r-tag">' + esc(r.catLabel) + '</span>' +
+                  '</div>' +
+                  '<div style="margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;">' +
+                    '<span class="cx-via-tag">↳ 經由：' + esc(d.viaChain.join(' → ')) + '</span>' +
+                    (hasBarter ? '<span class="cx-barter-mini-tag">🔄 可換物</span>' : '') +
+                  '</div>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+            (remDerived > 0
+              ? '<div style="margin-top:8px;"><button type="button" class="cx-inline-more-btn" id="cxMoreDerivedBtn">顯示更多延伸成品（還有 ' + remDerived + ' 項）</button></div>'
+              : '') +
+          '</div>';
+      }
+
+      const aliasNote = (aliasTarget && rawKw !== aliasTarget)
+        ? '<div style="font-size:0.76rem;color:var(--accent-gold);margin-top:3px;">💡 遊戲內正式材料名稱為「' + esc(aliasTarget) + '」，已自動為您對齊全部成品。</div>'
+        : '';
 
       const detailHtml = hasMatResult
         ? matMatchBar +
@@ -838,13 +1092,20 @@
               '<div>' +
                 '<span class="r-tag" style="margin-right:6px;">🔄 材料反向查詢</span>' +
                 '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(matName) + '</strong> ' +
-                '<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">共可用於 ' + uses.length + ' 種配方' + (bUses.length ? ' ＋ ' + bUses.length + ' 處以物易物' : '') + '</span>' +
+                '<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">' +
+                  '直接用於 ' + uses.length + ' 項配方' +
+                  (derivedList.length ? ' ＋ 延伸可做 ' + derivedList.length + ' 項進階成品' : '') +
+                  (bUses.length ? ' ＋ ' + bUses.length + ' 處以物易物' : '') +
+                '</span>' +
+                aliasNote +
               '</div>' +
               (isCraftable ? '<button type="button" class="sim-btn primary" style="min-height:34px;padding:5px 11px;font-size:0.78rem;" data-cx-go-prod="' + esc(selectedMatNorm) + '">📦 看「' + esc(matName) + '」怎麼製作 →</button>' : '') +
             '</div>' +
             gatherBanner +
             barterHtml +
-            (groupsHtml || '<div style="font-size:0.82rem;color:var(--text-muted);">此材料目前主要用於上述以物易物或任務用途。</div>') +
+            (directGroupsHtml || '') +
+            derivedHtml +
+            (!directGroupsHtml && !derivedHtml && !bUses.length ? '<div style="font-size:0.82rem;color:var(--text-muted);">此材料目前主要用於活動或任務用途。</div>' : '') +
           '</div>'
         : '<div class="cx-detail-card" id="cxDetailCard" style="text-align:center;color:var(--text-muted);font-size:0.86rem;">' +
             '找不到名稱符合「<strong style="color:var(--text-main);">' + esc(searchKw) + '</strong>」的製作材料；若要查成品需要什麼原料，請切換上方「📦 查成品」模式。' +
@@ -854,7 +1115,7 @@
       const remMats = filteredMats.length - shownMats.length;
       const matPickerHtml =
         '<div style="margin:12px 0 6px;font-size:0.82rem;color:var(--accent-cyan);font-weight:700;">' +
-          '點選任一材料反查全部用途（共 ' + filteredMats.length + ' 種，依實用度排序）：' +
+          '點選任一材料反查直接＋多階延伸用途（共 ' + filteredMats.length + ' 種材料，依直接實用度排序）：' +
         '</div>' +
         '<div class="cx-mat-cloud">' +
           shownMats.map(m => {
@@ -871,11 +1132,39 @@
       dynBody.querySelectorAll('[data-cx-pick-mat]').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedMatNorm = btn.getAttribute('data-cx-pick-mat');
+          derivedCatFilter = 'all';
+          derivedVisibleLimit = 18;
+          expandedDirectCats.clear();
           renderAll();
           const box = document.getElementById('cxDetailCard');
           if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       });
+
+      dynBody.querySelectorAll('[data-cx-exp-direct]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-cx-exp-direct');
+          if (expandedDirectCats.has(k)) expandedDirectCats.delete(k);
+          else expandedDirectCats.add(k);
+          renderAll();
+        });
+      });
+
+      dynBody.querySelectorAll('[data-cx-dcat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          derivedCatFilter = btn.getAttribute('data-cx-dcat');
+          derivedVisibleLimit = 18;
+          renderAll();
+        });
+      });
+
+      const moreDerivedBtn = document.getElementById('cxMoreDerivedBtn');
+      if (moreDerivedBtn) {
+        moreDerivedBtn.addEventListener('click', () => {
+          derivedVisibleLimit += 36;
+          renderAll();
+        });
+      }
 
       const moreMatBtn = document.getElementById('cxLoadMoreMatBtn');
       if (moreMatBtn) {
@@ -889,6 +1178,9 @@
     }
 
     function bindCrossLinks() {
+      dynBody.querySelectorAll('[data-cx-go-prod-id]').forEach(btn => {
+        btn.addEventListener('click', () => selectProductById(btn.getAttribute('data-cx-go-prod-id')));
+      });
       dynBody.querySelectorAll('[data-cx-go-prod]').forEach(btn => {
         btn.addEventListener('click', () => selectProductByNorm(btn.getAttribute('data-cx-go-prod')));
       });

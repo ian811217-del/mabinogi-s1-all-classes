@@ -89,7 +89,7 @@
 - `rune-reverse-lookup.js`：符文適用職業反查器與本尊適用判斷
 - `skill-spec-tool.js`：全 20 職 Lv.30 技能特化、接技循環與 10 部位特化最佳化輔助器
 - `barter-codex.js`：全 10 區 NPC 以物易物總表與今日備料採購清單
-- `crafting-data.js` / `crafting-codex.js`：262 筆雙向配方圖鑑、底層原料展開、加工總耗時堆疊與計時連動
+- `crafting-data.js` / `crafting-codex.js`：1,287 筆雙向配方圖鑑（加工／料理／製藥／工具道具／武器／防具／裝飾家具）、底層原料展開、多階材料反查、加工總耗時堆疊、計時連動與全 10 區以物易物整合
 - `life-planners.js`：料理 NPC 週限購分單規劃器與每週任務佈告欄（117 卷軸×1～6 角色）備料獎勵彙整
 - `endgame-codex.js`：全 24 種附魔卷軸圖鑑（含 +1/+2 增幅）與秘術骰階級區間速查表
 - `ux-helper.js`：頁首即時狀態列（含深淵黑洞預估與結界整點提醒）、全站本尊釘選、Ctrl+K 快搜、多角矩陣、6 組倒數計時器與 JSON 備份

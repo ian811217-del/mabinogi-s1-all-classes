@@ -1470,3 +1470,23 @@ html[data-theme="obsidian"] .sp-era-badge.kr-s2 {
   background: rgba(168, 85, 247, 0.24) !important;
   border-color: rgba(216, 180, 254, 0.52) !important;
 }
+
+/* v10.2 crafting-codex derived downstream products parchment contrast */
+html[data-theme="parchment"] .cx-derived-box {
+  border-left-color: #059669 !important;
+}
+html[data-theme="parchment"] .cx-via-tag {
+  color: #075985 !important;
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+html[data-theme="parchment"] .cx-barter-mini-tag {
+  color: #7c3f00 !important;
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+html[data-theme="parchment"] .cx-inline-more-btn {
+  color: #075985 !important;
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}

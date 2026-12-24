@@ -457,7 +457,7 @@
     if (exportBtn) {
       exportBtn.addEventListener('click', () => {
         try {
-          const payload = { version: 'v10.1', exportedAt: new Date().toISOString(), data: {} };
+          const payload = { version: 'v10.2', exportedAt: new Date().toISOString(), data: {} };
           for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
             if (k && k.startsWith('mabi_s1_')) {
@@ -674,7 +674,7 @@
         });
       }
 
-      // 3. 配方＆材料（262 筆）
+      // 3. 配方＆材料（1,287 筆）
       const recipes = Array.isArray(window.MABI_RECIPES) ? window.MABI_RECIPES : [];
       const recHits = recipes.filter(r =>
         (r.name + ' ' + (r.sub || '') + ' ' + (r.ings || []).map(i => i.n).join(' ')).toLowerCase().includes(kw)
