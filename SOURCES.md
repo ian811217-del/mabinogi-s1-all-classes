@@ -92,7 +92,7 @@
 - `crafting-data.js` / `crafting-codex.js`：1,287 筆雙向配方圖鑑（加工／料理／製藥／工具道具／武器／防具／裝飾家具）、底層原料展開、多階材料反查、加工總耗時堆疊、計時連動與全 10 區以物易物整合
 - `life-planners.js`：料理 NPC 週限購分單規劃器與每週任務佈告欄（117 卷軸×1～6 角色）備料獎勵彙整
 - `endgame-codex.js`：全 24 種附魔卷軸圖鑑（含 +1/+2 增幅）與秘術骰階級區間速查表
-- `ux-helper.js`：頁首即時狀態列（含深淵黑洞預估與結界整點提醒）、全站本尊釘選、Ctrl+K 快搜、多角矩陣、6 組倒數計時器與 JSON 備份
+- `ux-helper.js`：頁首即時狀態列（含深淵黑洞預估與結界整點提醒）、全站本尊釘選、Ctrl+K 快搜、多角矩陣、6 組倒數計時器與免密碼帳號雲端即時同步（搭配 `cloud-sync/google-apps-script.gs` 存至 GitHub `user-data` 分支）
 - `SOURCES.md`：本參考來源總表
 
 ### 日後更新推送指令（PowerShell）

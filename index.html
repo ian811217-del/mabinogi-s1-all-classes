@@ -3571,6 +3571,25 @@
       border-color: rgba(56, 189, 248, 0.55);
       color: var(--accent-cyan);
     }
+    .ux-tool-btn.account-cta {
+      border-color: rgba(251, 191, 36, 0.55);
+      color: var(--accent-gold);
+    }
+    .ux-tool-btn.account-logged {
+      border-color: rgba(52, 211, 153, 0.6);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+    .ux-tool-btn.account-logged.syncing {
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent-cyan);
+    }
+    .ux-tool-btn.account-logged.err {
+      border-color: rgba(244, 63, 94, 0.6);
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+    }
     .ux-status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -3703,7 +3722,7 @@
     .ux-regen-res { font-size: 0.77rem; color: var(--accent-emerald); font-weight: 700; }
     .ux-regen-res.warn { color: var(--accent-gold); }
 
-    /* 全站快搜＆備份彈窗 */
+    /* 全站快搜＆帳號雲端同步彈窗 */
     .ux-modal-box {
       max-width: 680px;
       width: 100%;
@@ -3754,6 +3773,71 @@
     .ux-gs-main strong { font-size: 0.84rem; }
     .ux-gs-main span { font-size: 0.74rem; color: var(--text-sub); }
     .ux-backup-status { margin-top: 10px; font-size: 0.82rem; font-weight: 700; color: var(--accent-emerald); }
+    .ux-acc-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .ux-acc-tab {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-inner);
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ux-acc-tab.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+    }
+    .ux-acc-card {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ux-acc-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+    .ux-acc-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .ux-acc-status.ok { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45); }
+    .ux-acc-status.syncing { color: #7dd3fc; background: rgba(14, 165, 233, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); }
+    .ux-acc-status.err { color: #fda4af; background: rgba(244, 63, 94, 0.18); border: 1px solid rgba(244, 63, 94, 0.45); }
+    .ux-acc-msg { margin-top: 10px; font-size: 0.82rem; font-weight: 700; line-height: 1.5; }
+    .ux-acc-msg.ok { color: var(--accent-emerald); }
+    .ux-acc-msg.err { color: #fb7185; }
+    .ux-acc-msg.info { color: var(--accent-cyan); }
+    .ux-acc-note {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px dashed var(--border-color);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
     .ux-back-top {
       position: fixed;
       right: 16px;
@@ -4157,15 +4241,15 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v10.2</span>
+          <span class="ver-pill latest">v10.3</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
           <button type="button" class="ux-tool-btn search-cta" id="uxGlobalSearchBtn" title="全站快速搜尋（快捷鍵 Ctrl+K）">🔍 快搜</button>
           <button type="button" class="ux-tool-btn" id="uxTimerBtn" title="加工／排程倒數計時器（最多 6 組）">⏳ 計時</button>
-          <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="設定本尊職業、風格、字體與備份">⚙️ 設定</button>
+          <button type="button" class="ux-tool-btn account-cta" id="uxAccountBtn" title="免密碼註冊／登入帳號，跨裝置即時同步個人資料庫">👤 帳號登入</button>
+          <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="設定本尊職業、風格、字體與帳號同步">⚙️ 設定</button>
           <button type="button" class="ux-tool-btn ux-desk-only" id="uxFontScaleBtn" title="切換網頁閱讀字體大小（100% / 110% / 120%）">🔤 100%</button>
-          <button type="button" class="ux-tool-btn ux-desk-only" id="uxBackupBtn" title="匯出或還原個人勾選與配裝紀錄（JSON）">💾 備份</button>
           <div class="theme-bar ux-desk-only" id="themeBar" role="group" aria-label="切換網頁風格">
             <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
             <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
@@ -4176,11 +4260,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v10.2</strong> (12/24) 雙向配方＆材料圖鑑全面擴充至 1,287 筆（補齊武器／防具／裝飾家具），升級「查材料」多階延伸成品反查（如牛奶→鮮奶油→蛋糕）與全 10 區以物易物連動</span>
+          <span class="ver-log-summary">📜 <strong>v10.3</strong> (12/24) 移除手動 JSON 備份匯入／匯出，全面改為「👤 免密碼帳號註冊／登入＋即時雲端同步」（資料存於 GitHub 獨立 user-data 分支，跨裝置自動載入）</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v10.2</span><span class="ver-date">12/24</span><span>「📖 雙向配方＆材料圖鑑」大擴充（262 → <strong>1,287 筆</strong>台服全開放生活製作配方）：① 補齊鍛造／木工／魔法工藝武器（266 筆）、重甲／輕甲／布衣防具（210 筆）與裝飾製作台家具箱（549 筆），並修復大盛宴等稀有度色標材料漏抓與泡水米／白飯／壯壯蘑菇汁液名稱斷鏈；② 「🔄 查材料：我這材料能做什麼？」全面升級為「直接使用（7 大分類）＋ 透過半成品多階延伸可做出的進階成品（如查牛奶立即帶出鮮奶油→蘋果鮮奶油蛋糕／奶油醬牛排等，輸入『奶油』自動對齊『鮮奶油』）」；③ 即時整合全 10 區 133 筆 NPC 以物易物收購（補上杜巴頓格莉娜收鮮奶油等全部 NPC），並在可換物成品上顯示「🔄 可換物」標記。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v10.3</span><span class="ver-date">12/24</span><span>全新「👤 免密碼簡易帳號登入＆雲端即時同步」取代舊版手動備份：① 徹底移除原本的 JSON 檔案匯出／匯入按鈕與彈窗；② 玩家僅需輸入自訂帳號名稱（2～24 字，免密碼）即可一鍵註冊或登入，所有個人進度（本尊職業、多角色每日清單、自訂以物易物、符文配裝＆已持有收集、技能特化、675 規劃、常用配方最愛與計時器）皆即時自動同步至 GitHub 專屬 <code>user-data</code> 分支之 <code>users/&lt;帳號&gt;.json</code>；③ 換手機或電腦開啟網站時自動比對並拉取最新雲端進度。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v10.2</span><span class="ver-date">12/24</span><span>「📖 雙向配方＆材料圖鑑」大擴充（262 → <strong>1,287 筆</strong>台服全開放生活製作配方）：① 補齊鍛造／木工／魔法工藝武器（266 筆）、重甲／輕甲／布衣防具（210 筆）與裝飾製作台家具箱（549 筆），並修復大盛宴等稀有度色標材料漏抓與泡水米／白飯／壯壯蘑菇汁液名稱斷鏈；② 「🔄 查材料：我這材料能做什麼？」全面升級為「直接使用（7 大分類）＋ 透過半成品多階延伸可做出的進階成品（如查牛奶立即帶出鮮奶油→蘋果鮮奶油蛋糕／奶油醬牛排等，輸入『奶油』自動對齊『鮮奶油』）」；③ 即時整合全 10 區 133 筆 NPC 以物易物收購（補上杜巴頓格莉娜收鮮奶油等全部 NPC），並在可換物成品上顯示「🔄 可換物」標記。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.1</span><span class="ver-date">12/24</span><span>「🎯 技能特化＆接技」全 20 職版本大校對（參考台版 S1 8★ 飾品、韓服 S1 技改與 ErinnData 韓服 S2 實測速查表）：① 徹底移除 5 筆過時 S0 舊組合（戰士 1-2-4、大劍 1-2-5、劍術士 3-4-5、弓手 1-3-5、吟遊詩人 2-3-4），並自動遷移舊快取至最新 S1 主流；② 每個推薦組合標示「🇹🇼 台版 S1／🇰🇷 韓版 S1／🚀 未來 S2／✨ S1→S2 保值」版本標籤、S1→S2 演進摘要與對應飾品；③ 全 20 職總表改版為三時代對照欄（台版 S1／韓版 S1／未來 S2），支援版本篩選與點擊組合膠囊直接跳轉模擬。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.0</span><span class="ver-date">12/23</span><span>六大旗艦升級（參考星月酒館、愛爾琳網、MabiRoutine、ErinnData 與飯飯的魔法小屋）：① 頂部即時狀態列新增「深淵黑色坑洞」36h15m 近期 6 場預估時程（含維修校準）與「召喚結界」整點提醒開關；② 新增全站「⭐ 我的本尊職業」全域釘選，自動連動職業頁、配裝模擬器、詞條表、技能特化與符文反查；③ 雙向配方圖鑑新增「加工總耗時遞迴堆疊」、「⭐ 我的最愛」與一鍵排入計時器；④ 配方分頁新增「料理 NPC 週限購分單規劃器」與「每週任務佈告欄（117 卷軸×1～6 角色）」備料獎勵計算；⑤ 符文配裝模擬器新增「⚖️ 常駐 vs 滿層爆發對照」與 5 大分類非數值機能特效整理；⑥ 老手分頁補齊「附魔卷軸圖鑑（24 種含 +1/+2 增幅）」、「秘術骰數值對照表（1940～3983）」、全站版本鮮度標章與頁尾精選工具傳送門。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v9.5</span><span class="ver-date">12/22</span><span>五大便利升級：自訂選做以物易物自動彙總「今日材料總採購清單（含最底層原物料展開）」、符文庫新增「已持有」標記並連動模擬器「僅篩選已持有」、多角色每日清單新增「橫向矩陣總覽」、新增 6 組加工／排程倒數計時器（含提示音與通知），並優化手機頁首高度（⚙️ 設定抽屜＋2×2 狀態格）與 PWA 加入主畫面支援。</span></li>
@@ -5760,7 +5845,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v10.2</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v10.3</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
@@ -5807,26 +5892,14 @@
     </div>
   </div>
 
-  <!-- 個人進度 JSON 備份／還原彈窗 -->
-  <div class="modal-overlay" id="uxBackupModal" role="dialog" aria-modal="true" aria-label="個人進度備份與還原">
-    <div class="ux-modal-box" style="max-width:520px;">
+  <!-- 免密碼簡易帳號登入與雲端即時同步彈窗 -->
+  <div class="modal-overlay" id="uxAccountModal" role="dialog" aria-modal="true" aria-label="帳號登入與雲端即時同步">
+    <div class="ux-modal-box" style="max-width:500px;">
       <div class="ux-modal-head">
-        <strong style="color:var(--accent-gold);font-size:0.95rem;">💾 個人進度備份與跨裝置還原</strong>
-        <button type="button" class="reset-btn" id="uxBackupClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
+        <strong style="color:var(--accent-gold);font-size:0.95rem;">👤 簡易帳號登入＆雲端即時同步</strong>
+        <button type="button" class="reset-btn" id="uxAccountClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
       </div>
-      <div class="ux-modal-body">
-        <p style="font-size:0.83rem;color:var(--text-sub);line-height:1.6;margin-bottom:12px;">
-          一次打包本網站所有本機紀錄（多角色每日勾選、銀幣／貢品紀錄、自訂以物易物選做、10 槽符文配裝、10 部位技能特化、675 職等規劃與風格字體設定）為 JSON 檔，方便換手機或電腦無痛搬家。
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button type="button" class="sp-run-btn cyan" id="uxExportJsonBtn">📥 匯出備份檔（.json）</button>
-          <label class="sp-run-btn emerald" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
-            📤 匯入備份檔還原
-            <input type="file" id="uxImportJsonInput" accept="application/json,.json" style="display:none;" />
-          </label>
-        </div>
-        <div class="ux-backup-status" id="uxBackupStatus"></div>
-      </div>
+      <div class="ux-modal-body" id="uxAccountBody"></div>
     </div>
   </div>
 
@@ -5853,10 +5926,10 @@
   </div>
 
   <!-- 手機版設定抽屜彈窗 -->
-  <div class="modal-overlay" id="uxSettingsModal" role="dialog" aria-modal="true" aria-label="網頁顯示設定與備份">
+  <div class="modal-overlay" id="uxSettingsModal" role="dialog" aria-modal="true" aria-label="網頁顯示設定與帳號同步">
     <div class="ux-modal-box" style="max-width:440px;">
       <div class="ux-modal-head">
-        <strong style="color:var(--accent-gold);font-size:0.95rem;">⚙️ 本尊職業・風格・字體與備份</strong>
+        <strong style="color:var(--accent-gold);font-size:0.95rem;">⚙️ 本尊職業・風格・字體與帳號同步</strong>
         <button type="button" class="reset-btn" id="uxSettingsClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
       </div>
       <div class="ux-modal-body" style="display:flex;flex-direction:column;gap:14px;">
@@ -5881,8 +5954,8 @@
           </div>
         </div>
         <div>
-          <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">💾 個人進度搬家（JSON）</div>
-          <button type="button" class="sp-run-btn cyan" id="uxMobOpenBackupBtn" style="width:100%;">📥 匯出／還原個人紀錄備份檔</button>
+          <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">☁️ 免密碼帳號雲端同步</div>
+          <button type="button" class="sp-run-btn cyan" id="uxMobOpenAccountBtn" style="width:100%;">👤 帳號註冊／登入（雲端即時同步）</button>
         </div>
       </div>
     </div>
@@ -6953,7 +7026,7 @@
     let altVisibleCount = 12;
     let altLastSwapMsg = '';
 
-    // 符文「已持有／已記憶」收集紀錄（自動包含於 JSON 備份還原）
+    // 符文「已持有／已記憶」收集紀錄（自動包含於雲端帳號即時同步）
     const OWNED_RUNES_KEY = 'mabi_s1_owned_runes_v1';
     const ownedRuneIds = new Set();
     let currentRuneOwned = 'all'; // 'all' | 'owned' | 'missing'

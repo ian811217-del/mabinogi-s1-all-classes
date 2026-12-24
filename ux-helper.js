@@ -15,6 +15,18 @@
   const BARRIER_ALERT_KEY = 'mabi_s1_barrier_alert_v1';
   const BH_ANCHOR_KEY = 'mabi_s1_bh_anchor_v1';
 
+  // 免密碼帳號雲端即時同步設定（Google Apps Script Web App → GitHub user-data 分支 users/<帳號>.json）
+  // 站長完成 cloud-sync/google-apps-script.gs 部署後，將 https://script.google.com/macros/s/.../exec 貼入下方即可全站生效
+  const CLOUD_SYNC_API_URL = '';
+  const CLOUD_ACCOUNT_KEY = 'mabi_s1_cloud_account_v1';
+  const CLOUD_META_KEY = 'mabi_s1_cloud_meta_v1';
+  const CLOUD_API_OVERRIDE_KEY = 'mabi_s1_cloud_api_v1';
+  const CLOUD_EXCLUDED_KEYS = {
+    mabi_s1_cloud_account_v1: true,
+    mabi_s1_cloud_meta_v1: true,
+    mabi_s1_cloud_api_v1: true
+  };
+
   // 深淵黑色坑洞基準時間（星月酒館實測：2026/12/16 14:34 UTC+8，週期 36 小時 15 分，開放 15 分鐘）
   const DEFAULT_BH_ANCHOR_UTC = Date.UTC(2026, 11, 16, 14 - 8, 34, 0);
   const BH_CYCLE_MS = (36 * 60 + 15) * 60000;
@@ -432,84 +444,564 @@
   }
 
   // =====================================================================
-  // 3. 個人進度 JSON 匯出／匯入（換裝置無痛搬家）
+  // 3. 免密碼簡易帳號註冊／登入 ＆ GitHub 雲端即時 JSON 同步（取代舊 JSON 備份）
   // =====================================================================
-  function initDataBackupModal() {
-    const openBtn = document.getElementById('uxBackupBtn');
-    const modal = document.getElementById('uxBackupModal');
-    if (!openBtn || !modal) return;
+  function initCloudAccountSync() {
+    const openBtn = document.getElementById('uxAccountBtn');
+    const modal = document.getElementById('uxAccountModal');
+    const bodyEl = document.getElementById('uxAccountBody');
+    const closeBtn = document.getElementById('uxAccountClose');
+    if (!openBtn || !modal || !bodyEl) return;
 
-    const closeBtn = document.getElementById('uxBackupClose');
-    const exportBtn = document.getElementById('uxExportJsonBtn');
-    const importInput = document.getElementById('uxImportJsonInput');
-    const statusEl = document.getElementById('uxBackupStatus');
+    const origSetItem = Storage.prototype.setItem;
+    const origRemoveItem = Storage.prototype.removeItem;
 
-    function close() { modal.classList.remove('open'); }
-    function open() {
-      if (statusEl) statusEl.textContent = '';
-      modal.classList.add('open');
+    function rawGet(k) {
+      try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
     }
+    function rawSet(k, v) {
+      try { origSetItem.call(localStorage, k, String(v)); } catch (e) {}
+    }
+    function rawRemove(k) {
+      try { origRemoveItem.call(localStorage, k); } catch (e) {}
+    }
+
+    function getApiUrl() {
+      const preset = String(CLOUD_SYNC_API_URL || '').trim();
+      if (preset) return preset;
+      return rawGet(CLOUD_API_OVERRIDE_KEY).trim();
+    }
+
+    function getMeta() {
+      try { return JSON.parse(rawGet(CLOUD_META_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveMeta(patch) {
+      const next = Object.assign({}, getMeta(), patch);
+      rawSet(CLOUD_META_KEY, JSON.stringify(next));
+      return next;
+    }
+
+    function sanitizeAccountInput(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return { ok: false, error: '請輸入帳號名稱（2～24 字，免密碼）。' };
+      const normalized = s.replace(/[A-Z]/g, ch => ch.toLowerCase());
+      if (normalized.length < 2 || normalized.length > 24) {
+        return { ok: false, error: '帳號名稱長度需為 2～24 個字元。' };
+      }
+      if (!/^[a-z0-9_\-\u4e00-\u9fff]+$/.test(normalized)) {
+        return { ok: false, error: '帳號僅支援中文、英文、數字、底線(_)與減號(-)。' };
+      }
+      return { ok: true, account: normalized };
+    }
+
+    function collectSyncPayload() {
+      const data = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('mabi_s1_') && !CLOUD_EXCLUDED_KEYS[k]) {
+            const v = localStorage.getItem(k);
+            if (typeof v === 'string') data[k] = v;
+          }
+        }
+      } catch (e) {}
+      return data;
+    }
+
+    function formatLocalTime(iso) {
+      if (!iso) return '尚未同步';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '尚未同步';
+      try {
+        return d.toLocaleString('zh-TW', {
+          timeZone: 'Asia/Taipei',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+      } catch (e) {
+        return d.toISOString().slice(5, 19).replace('T', ' ');
+      }
+    }
+
+    let currentAccount = rawGet(CLOUD_ACCOUNT_KEY).trim();
+    let tabMode = 'login'; // 'login' | 'register'
+    let syncState = 'idle'; // 'idle' | 'syncing' | 'ok' | 'err'
+    let modalMsg = '';
+    let modalMsgType = 'info';
+    let isBusy = false;
+    let isApplyingCloud = false;
+    let dirtyTimer = null;
+    let hasPendingDirty = false;
+
+    function applyCloudData(dataObj) {
+      isApplyingCloud = true;
+      try {
+        const toRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('mabi_s1_') && !CLOUD_EXCLUDED_KEYS[k]) {
+            toRemove.push(k);
+          }
+        }
+        toRemove.forEach(k => rawRemove(k));
+        let restored = 0;
+        if (dataObj && typeof dataObj === 'object') {
+          Object.entries(dataObj).forEach(([k, v]) => {
+            if (k.startsWith('mabi_s1_') && !CLOUD_EXCLUDED_KEYS[k] && typeof v === 'string') {
+              rawSet(k, v);
+              restored++;
+            }
+          });
+        }
+        return restored;
+      } finally {
+        isApplyingCloud = false;
+      }
+    }
+
+    async function callCloudApi(payload, keepalive) {
+      const apiUrl = getApiUrl();
+      if (!apiUrl) {
+        return { ok: false, code: 'NO_API', error: '尚未設定雲端同步服務網址（Google Apps Script 部署網址）。' };
+      }
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        keepalive: !!keepalive
+      });
+      if (!res.ok) {
+        return { ok: false, error: '雲端連線失敗（HTTP ' + res.status + '）' };
+      }
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return { ok: false, error: '雲端回傳格式異常，請確認 Google Apps Script 已部署為「所有人可存取」。' };
+      }
+    }
+
+    function updateHeaderButton() {
+      const mobBtn = document.getElementById('uxMobOpenAccountBtn');
+      if (!currentAccount) {
+        openBtn.className = 'ux-tool-btn account-cta';
+        openBtn.textContent = '👤 帳號登入';
+        openBtn.title = '免密碼註冊／登入帳號，跨裝置即時同步個人資料庫';
+        if (mobBtn) mobBtn.textContent = '👤 帳號註冊／登入（雲端即時同步）';
+        return;
+      }
+      const shortName = currentAccount.length > 10 ? (currentAccount.slice(0, 9) + '…') : currentAccount;
+      if (syncState === 'syncing') {
+        openBtn.className = 'ux-tool-btn account-logged syncing';
+        openBtn.textContent = '☁️ 同步中…';
+        openBtn.title = '帳號：' + currentAccount + '｜正在同步至 GitHub 雲端…';
+      } else if (syncState === 'err') {
+        openBtn.className = 'ux-tool-btn account-logged err';
+        openBtn.textContent = '⚠️ ' + shortName;
+        openBtn.title = '帳號：' + currentAccount + '｜上次雲端同步失敗，點擊重試';
+      } else {
+        openBtn.className = 'ux-tool-btn account-logged';
+        openBtn.textContent = '☁️ ' + shortName;
+        openBtn.title = '已登入帳號：' + currentAccount + '｜上次同步：' + formatLocalTime(getMeta().lastSyncedAt);
+      }
+      if (mobBtn) mobBtn.textContent = '☁️ 已登入：' + currentAccount + '（管理雲端同步）';
+    }
+
+    async function pushToCloud(reason) {
+      if (!currentAccount) return false;
+      if (!getApiUrl()) {
+        syncState = 'err';
+        updateHeaderButton();
+        return false;
+      }
+      if (dirtyTimer) { clearTimeout(dirtyTimer); dirtyTimer = null; }
+      hasPendingDirty = false;
+      syncState = 'syncing';
+      updateHeaderButton();
+      if (modal.classList.contains('open')) renderModal();
+      try {
+        const data = collectSyncPayload();
+        const out = await callCloudApi({
+          action: 'save',
+          account: currentAccount,
+          version: 'v10.3',
+          data: data
+        }, reason === 'unload');
+        if (out && out.ok) {
+          syncState = 'ok';
+          saveMeta({
+            lastSyncedAt: out.updatedAt || new Date().toISOString(),
+            lastCount: typeof out.count === 'number' ? out.count : Object.keys(data).length
+          });
+          if (reason === 'manual') {
+            modalMsg = '✓ 已將 ' + Object.keys(data).length + ' 項個人資料同步至 GitHub（user-data／users/' + currentAccount + '.json）！';
+            modalMsgType = 'ok';
+          }
+          updateHeaderButton();
+          if (modal.classList.contains('open')) renderModal();
+          return true;
+        }
+        syncState = 'err';
+        if (reason === 'manual') {
+          modalMsg = (out && out.error) ? out.error : '雲端同步失敗，請稍後再試。';
+          modalMsgType = 'err';
+        }
+        updateHeaderButton();
+        if (modal.classList.contains('open')) renderModal();
+        return false;
+      } catch (err) {
+        syncState = 'err';
+        if (reason === 'manual') {
+          modalMsg = '網路連線失敗：' + (err && err.message ? err.message : String(err));
+          modalMsgType = 'err';
+        }
+        updateHeaderButton();
+        if (modal.classList.contains('open')) renderModal();
+        return false;
+      }
+    }
+
+    function scheduleAutoSync() {
+      if (!currentAccount || isApplyingCloud || !getApiUrl()) return;
+      hasPendingDirty = true;
+      syncState = 'syncing';
+      updateHeaderButton();
+      if (dirtyTimer) clearTimeout(dirtyTimer);
+      dirtyTimer = setTimeout(() => {
+        dirtyTimer = null;
+        pushToCloud('auto');
+      }, 2000);
+    }
+
+    // 攔截本站任何模組對 localStorage(mabi_s1_*) 的異動，自動於背景即時同步至 GitHub
+    if (!window.__MABI_STORAGE_HOOKED) {
+      window.__MABI_STORAGE_HOOKED = true;
+      Storage.prototype.setItem = function (k, v) {
+        origSetItem.call(this, k, v);
+        if (this === window.localStorage && typeof k === 'string' && k.startsWith('mabi_s1_') && !CLOUD_EXCLUDED_KEYS[k]) {
+          scheduleAutoSync();
+        }
+      };
+      Storage.prototype.removeItem = function (k) {
+        origRemoveItem.call(this, k);
+        if (this === window.localStorage && typeof k === 'string' && k.startsWith('mabi_s1_') && !CLOUD_EXCLUDED_KEYS[k]) {
+          scheduleAutoSync();
+        }
+      };
+    }
+
+    function flushOnExit() {
+      if (!currentAccount || !hasPendingDirty || !getApiUrl()) return;
+      if (dirtyTimer) { clearTimeout(dirtyTimer); dirtyTimer = null; }
+      hasPendingDirty = false;
+      try {
+        fetch(getApiUrl(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'save',
+            account: currentAccount,
+            version: 'v10.3',
+            data: collectSyncPayload()
+          }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flushOnExit();
+    });
+    window.addEventListener('pagehide', flushOnExit);
+
+    async function handleAuthSubmit(mode, rawAccount) {
+      const chk = sanitizeAccountInput(rawAccount);
+      if (!chk.ok) {
+        modalMsg = chk.error;
+        modalMsgType = 'err';
+        renderModal();
+        return;
+      }
+      if (!getApiUrl()) {
+        modalMsg = '尚未接通雲端同步網址，請先展開下方「站長設定雲端網址」填入 Google Apps Script 部署網址。';
+        modalMsgType = 'err';
+        renderModal();
+        return;
+      }
+      isBusy = true;
+      modalMsg = mode === 'register' ? '正在於 GitHub 建立專屬帳號資料庫…' : '正在讀取雲端個人資料庫…';
+      modalMsgType = 'info';
+      renderModal();
+
+      try {
+        if (mode === 'register') {
+          const localData = collectSyncPayload();
+          const out = await callCloudApi({
+            action: 'register',
+            account: chk.account,
+            version: 'v10.3',
+            data: localData
+          });
+          isBusy = false;
+          if (!out || !out.ok) {
+            modalMsg = (out && out.error) ? out.error : '註冊失敗，請稍後再試。';
+            modalMsgType = 'err';
+            renderModal();
+            return;
+          }
+          currentAccount = out.account || chk.account;
+          rawSet(CLOUD_ACCOUNT_KEY, currentAccount);
+          saveMeta({
+            lastSyncedAt: out.updatedAt || new Date().toISOString(),
+            lastCount: typeof out.count === 'number' ? out.count : Object.keys(localData).length
+          });
+          syncState = 'ok';
+          modalMsg = '✓ 註冊成功！已建立「' + currentAccount + '」並即時同步 ' + Object.keys(localData).length + ' 項個人資料，之後任何改動皆會自動存檔。';
+          modalMsgType = 'ok';
+          updateHeaderButton();
+          renderModal();
+          return;
+        }
+
+        // Login mode
+        const out = await callCloudApi({ action: 'login', account: chk.account });
+        isBusy = false;
+        if (!out || !out.ok) {
+          modalMsg = (out && out.error) ? out.error : '登入失敗，請稍後再試。';
+          modalMsgType = 'err';
+          renderModal();
+          return;
+        }
+        currentAccount = out.account || chk.account;
+        rawSet(CLOUD_ACCOUNT_KEY, currentAccount);
+        const restored = applyCloudData(out.data || {});
+        saveMeta({
+          lastSyncedAt: out.updatedAt || new Date().toISOString(),
+          lastCount: restored
+        });
+        syncState = 'ok';
+        modalMsg = '✓ 登入「' + currentAccount + '」成功！已套用雲端 ' + restored + ' 項個人資料，正在更新畫面…';
+        modalMsgType = 'ok';
+        updateHeaderButton();
+        renderModal();
+        setTimeout(() => window.location.reload(), 550);
+      } catch (err) {
+        isBusy = false;
+        modalMsg = '連線失敗：' + (err && err.message ? err.message : String(err));
+        modalMsgType = 'err';
+        renderModal();
+      }
+    }
+
+    async function handlePullLatest() {
+      if (!currentAccount) return;
+      isBusy = true;
+      modalMsg = '正在從 GitHub 重新拉取最新資料…';
+      modalMsgType = 'info';
+      renderModal();
+      try {
+        const out = await callCloudApi({ action: 'login', account: currentAccount });
+        isBusy = false;
+        if (!out || !out.ok) {
+          modalMsg = (out && out.error) ? out.error : '拉取失敗，請稍後再試。';
+          modalMsgType = 'err';
+          renderModal();
+          return;
+        }
+        const restored = applyCloudData(out.data || {});
+        saveMeta({
+          lastSyncedAt: out.updatedAt || new Date().toISOString(),
+          lastCount: restored
+        });
+        syncState = 'ok';
+        modalMsg = '✓ 已重新載入雲端 ' + restored + ' 項最新資料，正在刷新頁面…';
+        modalMsgType = 'ok';
+        updateHeaderButton();
+        renderModal();
+        setTimeout(() => window.location.reload(), 500);
+      } catch (err) {
+        isBusy = false;
+        modalMsg = '拉取失敗：' + (err && err.message ? err.message : String(err));
+        modalMsgType = 'err';
+        renderModal();
+      }
+    }
+
+    function renderModal() {
+      const apiUrl = getApiUrl();
+      const meta = getMeta();
+      const localCount = Object.keys(collectSyncPayload()).length;
+
+      let html = '';
+      if (!currentAccount) {
+        html +=
+          '<div class="ux-acc-tabs" role="tablist">' +
+            '<button type="button" class="ux-acc-tab' + (tabMode === 'login' ? ' active' : '') + '" data-acc-tab="login">🔑 登入帳號</button>' +
+            '<button type="button" class="ux-acc-tab' + (tabMode === 'register' ? ' active' : '') + '" data-acc-tab="register">✨ 註冊新帳號</button>' +
+          '</div>' +
+          '<p style="font-size:0.82rem;color:var(--text-sub);line-height:1.58;margin-bottom:10px;">' +
+            (tabMode === 'login'
+              ? '輸入已註冊的帳號名稱（<strong>無需密碼</strong>），立即從雲端載入你的每日清單、本尊職業、符文配裝、技能特化、以物易物與常用配方。'
+              : '輸入一個專屬帳號名稱（<strong>無需密碼</strong>），立即在 GitHub 建立你的個人 JSON 雲端資料庫並同步目前進度。') +
+          '</p>' +
+          '<form id="uxAccountForm" style="display:flex;flex-direction:column;gap:9px;">' +
+            '<input type="text" id="uxAccountInput" class="search-box" style="margin-bottom:0;font-size:16px;" maxlength="24" autocomplete="username" placeholder="輸入帳號名稱（2～24 字，支援中英文／數字，例：ian811217）" aria-label="帳號名稱" ' + (isBusy ? 'disabled' : '') + ' />' +
+            '<button type="submit" class="sp-run-btn ' + (tabMode === 'login' ? 'cyan' : 'emerald') + '" style="width:100%;min-height:40px;font-size:0.88rem;" ' + (isBusy ? 'disabled' : '') + '>' +
+              (isBusy
+                ? '⏳ 連線處理中…'
+                : (tabMode === 'login' ? '🔑 登入並載入雲端資料庫' : '✨ 註冊帳號並開啟即時同步')) +
+            '</button>' +
+          '</form>' +
+          '<div class="ux-acc-note">' +
+            '💡 <strong>簡易免密碼模式</strong>：登入後所有勾選與配裝改動皆會自動即時存檔至 GitHub（<code>user-data</code> 分支），換手機或電腦輸入同一個帳號即可無縫銜接。建議取不容易撞名的專屬代號，勿存放個人私密資訊。' +
+          '</div>';
+      } else {
+        const statusCls = syncState === 'syncing' ? 'syncing' : (syncState === 'err' ? 'err' : 'ok');
+        const statusTxt = syncState === 'syncing' ? '⏳ 同步中…' : (syncState === 'err' ? '⚠️ 待重試同步' : '✓ 已開啟即時同步');
+        html +=
+          '<div class="ux-acc-card">' +
+            '<div class="ux-acc-row">' +
+              '<span><strong style="color:var(--text-main);font-size:0.96rem;">👤 ' + esc(currentAccount) + '</strong></span>' +
+              '<span class="ux-acc-status ' + statusCls + '">' + statusTxt + '</span>' +
+            '</div>' +
+            '<div class="ux-acc-row" style="color:var(--text-sub);">' +
+              '<span>上次雲端同步時間</span><strong>' + esc(formatLocalTime(meta.lastSyncedAt)) + '</strong>' +
+            '</div>' +
+            '<div class="ux-acc-row" style="color:var(--text-sub);">' +
+              '<span>目前同步項目數</span><strong>' + localCount + ' 項個人資料</strong>' +
+            '</div>' +
+            '<div class="ux-acc-row" style="color:var(--text-muted);font-size:0.74rem;">' +
+              '<span>GitHub 儲存路徑</span><code>user-data / users/' + esc(currentAccount) + '.json</code>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '<button type="button" class="sp-run-btn emerald" id="uxAccPushBtn" style="flex:1 1 150px;" ' + (isBusy ? 'disabled' : '') + '>🔄 立即同步至雲端</button>' +
+            '<button type="button" class="sp-run-btn cyan" id="uxAccPullBtn" style="flex:1 1 150px;" ' + (isBusy ? 'disabled' : '') + '>⬇️ 從雲端重新載入</button>' +
+            '<button type="button" class="reset-btn" id="uxAccLogoutBtn" style="width:100%;min-height:36px;">🚪 登出此裝置（雲端資料會保留）</button>' +
+          '</div>' +
+          '<div class="ux-acc-note">' +
+            '✨ 已啟用自動即時同步：你在本網站勾選每日、改配裝、標記已持有符文、調整特化或收藏配方後約 2 秒就會自動存入雲端；換別台裝置登入 <strong>' + esc(currentAccount) + '</strong> 即可自動同步最新狀態。' +
+          '</div>';
+      }
+
+      if (modalMsg) {
+        html += '<div class="ux-acc-msg ' + modalMsgType + '">' + esc(modalMsg) + '</div>';
+      }
+
+      // 僅當站長尚未將部署網址寫死在程式碼內時，提供可收合的本機測試端點欄位
+      if (!String(CLOUD_SYNC_API_URL || '').trim()) {
+        html +=
+          '<details style="margin-top:12px;font-size:0.76rem;color:var(--text-muted);"' + (!apiUrl ? ' open' : '') + '>' +
+            '<summary style="cursor:pointer;font-weight:800;color:var(--accent-gold);">🔧 站長設定：填入 Google Apps Script 同步網址' + (apiUrl ? '（已於本機設定）' : '（尚未設定）') + '</summary>' +
+            '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<input type="url" id="uxCloudApiInp" class="search-box" style="margin-bottom:0;font-size:14px;flex:1 1 220px;" placeholder="https://script.google.com/macros/s/.../exec" value="' + esc(apiUrl) + '" />' +
+              '<button type="button" class="sp-run-btn primary" id="uxSaveApiBtn" style="min-height:36px;">套用網址</button>' +
+            '</div>' +
+          '</details>';
+      }
+
+      bodyEl.innerHTML = html;
+
+      bodyEl.querySelectorAll('[data-acc-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabMode = btn.getAttribute('data-acc-tab') === 'register' ? 'register' : 'login';
+          modalMsg = '';
+          renderModal();
+        });
+      });
+
+      const form = document.getElementById('uxAccountForm');
+      const inp = document.getElementById('uxAccountInput');
+      if (form && inp) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!isBusy) handleAuthSubmit(tabMode, inp.value);
+        });
+      }
+
+      const pushBtn = document.getElementById('uxAccPushBtn');
+      if (pushBtn) pushBtn.addEventListener('click', () => pushToCloud('manual'));
+
+      const pullBtn = document.getElementById('uxAccPullBtn');
+      if (pullBtn) pullBtn.addEventListener('click', () => handlePullLatest());
+
+      const logoutBtn = document.getElementById('uxAccLogoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          if (dirtyTimer) { clearTimeout(dirtyTimer); dirtyTimer = null; }
+          hasPendingDirty = false;
+          currentAccount = '';
+          rawRemove(CLOUD_ACCOUNT_KEY);
+          rawRemove(CLOUD_META_KEY);
+          syncState = 'idle';
+          modalMsg = '✓ 已從此裝置登出（GitHub 雲端檔案仍完整保留）。';
+          modalMsgType = 'ok';
+          updateHeaderButton();
+          renderModal();
+        });
+      }
+
+      const saveApiBtn = document.getElementById('uxSaveApiBtn');
+      const apiInp = document.getElementById('uxCloudApiInp');
+      if (saveApiBtn && apiInp) {
+        saveApiBtn.addEventListener('click', () => {
+          const u = apiInp.value.trim();
+          if (u) rawSet(CLOUD_API_OVERRIDE_KEY, u);
+          else rawRemove(CLOUD_API_OVERRIDE_KEY);
+          modalMsg = u ? '✓ 已在本機套用雲端同步網址，現在可直接測試註冊與登入！' : '已清除本機測試網址。';
+          modalMsgType = 'ok';
+          renderModal();
+        });
+      }
+    }
+
+    function open() {
+      modalMsg = '';
+      renderModal();
+      modal.classList.add('open');
+      setTimeout(() => {
+        const inp = document.getElementById('uxAccountInput');
+        if (inp) inp.focus();
+      }, 40);
+    }
+    function close() { modal.classList.remove('open'); }
 
     openBtn.addEventListener('click', open);
     if (closeBtn) closeBtn.addEventListener('click', close);
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
 
-    if (exportBtn) {
-      exportBtn.addEventListener('click', () => {
+    updateHeaderButton();
+
+    // 開啟網頁時若已登入且雲端有更新版本（別台裝置剛修改過），自動拉取並同步！
+    if (currentAccount && getApiUrl()) {
+      (async () => {
         try {
-          const payload = { version: 'v10.2', exportedAt: new Date().toISOString(), data: {} };
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k && k.startsWith('mabi_s1_')) {
-              payload.data[k] = localStorage.getItem(k);
+          const out = await callCloudApi({ action: 'login', account: currentAccount });
+          if (out && out.ok && out.updatedAt) {
+            const localSyncTs = Date.parse(getMeta().lastSyncedAt || '') || 0;
+            const cloudTs = Date.parse(out.updatedAt) || 0;
+            if (cloudTs > localSyncTs + 1500 && !hasPendingDirty) {
+              const restored = applyCloudData(out.data || {});
+              saveMeta({ lastSyncedAt: out.updatedAt, lastCount: restored });
+              window.location.reload();
+              return;
             }
+            syncState = 'ok';
+            updateHeaderButton();
           }
-          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          const d = new Date();
-          const ds = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-          a.href = url;
-          a.download = 'mabi-s1-backup-' + ds + '.json';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          if (statusEl) statusEl.textContent = '✓ 已匯出 ' + Object.keys(payload.data).length + ' 項個人設定與進度！';
-        } catch (err) {
-          if (statusEl) statusEl.textContent = '匯出失敗：' + err.message;
-        }
-      });
+        } catch (e) {}
+      })();
     }
 
-    if (importInput) {
-      importInput.addEventListener('change', () => {
-        const file = importInput.files && importInput.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || ''));
-            if (!parsed || typeof parsed.data !== 'object') {
-              throw new Error('檔案格式不符（請選擇本網站匯出的 JSON 備份檔）');
-            }
-            let restored = 0;
-            Object.entries(parsed.data).forEach(([k, v]) => {
-              if (k.startsWith('mabi_s1_') && typeof v === 'string') {
-                localStorage.setItem(k, v);
-                restored++;
-              }
-            });
-            if (statusEl) statusEl.textContent = '✓ 已還原 ' + restored + ' 項紀錄，即將重新載入畫面…';
-            setTimeout(() => window.location.reload(), 650);
-          } catch (err) {
-            if (statusEl) statusEl.textContent = '匯入失敗：' + err.message;
-          }
-        };
-        reader.readAsText(file);
-        importInput.value = '';
-      });
-    }
+    window.__MABI_CLOUD_SYNC = {
+      getAccount: () => currentAccount,
+      getApiUrl,
+      collectSyncPayload,
+      pushToCloud
+    };
   }
 
   // =====================================================================
@@ -1459,7 +1951,7 @@
   }
 
   // =====================================================================
-  // 7. ⚙️ 手機版設定彈窗（整合風格、字體與備份，瘦身手機頁首）
+  // 7. ⚙️ 手機版設定彈窗（整合本尊職業、風格、字體與帳號雲端同步）
   // =====================================================================
   function initMobileSettingsModal() {
     const openBtn = document.getElementById('uxSettingsBtn');
@@ -1474,12 +1966,12 @@
     if (closeBtn) closeBtn.addEventListener('click', close);
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
 
-    const mobBackupBtn = document.getElementById('uxMobOpenBackupBtn');
-    if (mobBackupBtn) {
-      mobBackupBtn.addEventListener('click', () => {
+    const mobAccBtn = document.getElementById('uxMobOpenAccountBtn');
+    if (mobAccBtn) {
+      mobAccBtn.addEventListener('click', () => {
         close();
-        const bBtn = document.getElementById('uxBackupBtn');
-        if (bBtn) bBtn.click();
+        const aBtn = document.getElementById('uxAccountBtn');
+        if (aBtn) aBtn.click();
       });
     }
   }
@@ -1504,7 +1996,7 @@
     initLiveStatusBar();
     initMainClassPin();
     initFontScaler();
-    initDataBackupModal();
+    initCloudAccountSync();
     initGlobalSearch();
     initMultiCharDaily();
     initTimersModal();

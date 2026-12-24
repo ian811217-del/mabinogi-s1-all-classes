@@ -1490,3 +1490,51 @@ html[data-theme="parchment"] .cx-inline-more-btn {
   background: #e0f2fe !important;
   border-color: #0284c7 !important;
 }
+
+/* v10.3 passwordless cloud account sync parchment contrast */
+html[data-theme="parchment"] .ux-tool-btn.account-cta {
+  color: #7c3f00 !important;
+  border-color: #d97706 !important;
+  background: #fef3c7 !important;
+}
+html[data-theme="parchment"] .ux-tool-btn.account-logged {
+  color: #065f46 !important;
+  border-color: #059669 !important;
+  background: #d1fae5 !important;
+}
+html[data-theme="parchment"] .ux-tool-btn.account-logged.syncing {
+  color: #075985 !important;
+  border-color: #0284c7 !important;
+  background: #e0f2fe !important;
+}
+html[data-theme="parchment"] .ux-tool-btn.account-logged.err {
+  color: #9f1239 !important;
+  border-color: #e11d48 !important;
+  background: #ffe4e6 !important;
+}
+html[data-theme="parchment"] .ux-acc-tab.active {
+  color: #075985 !important;
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+html[data-theme="parchment"] .ux-acc-status.ok {
+  color: #065f46 !important;
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+html[data-theme="parchment"] .ux-acc-status.syncing {
+  color: #075985 !important;
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+html[data-theme="parchment"] .ux-acc-status.err {
+  color: #9f1239 !important;
+  background: #ffe4e6 !important;
+  border-color: #e11d48 !important;
+}
+html[data-theme="parchment"] .ux-acc-note {
+  background: #f7efe0 !important;
+  border-color: #c8b69b !important;
+  color: #4b3d33 !important;
+}
+html[data-theme="parchment"] .ux-acc-msg.err { color: #be123c !important; }
