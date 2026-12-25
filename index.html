@@ -3838,6 +3838,103 @@
       color: var(--text-muted);
       line-height: 1.55;
     }
+
+    /* v11.0 全自動／半自動／純手操流派標籤與總覽矩陣 */
+    .ps-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .ps-badge.auto {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .ps-badge.semi {
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .ps-badge.manual {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(251, 113, 133, 0.48);
+    }
+    .ps-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+    @media (max-width: 780px) {
+      .ps-matrix-grid { grid-template-columns: 1fr; }
+    }
+    .ps-cls-card {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ps-cls-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 5px;
+    }
+    .ps-build-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ps-build-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      text-align: left;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      border-left-width: 3px;
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .ps-build-btn.auto { border-left-color: #34d399; }
+    .ps-build-btn.semi { border-left-color: #38bdf8; }
+    .ps-build-btn.manual { border-left-color: #fb7185; }
+    .ps-build-btn:hover {
+      border-color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.1);
+    }
+    .ps-build-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .ps-build-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
     .ux-back-top {
       position: fixed;
       right: 16px;
@@ -4241,7 +4338,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v10.3</span>
+          <span class="ver-pill latest">v11.0</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
@@ -4260,11 +4357,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v10.3</strong> (12/24) 移除手動 JSON 備份匯入／匯出，全面改為「👤 免密碼帳號註冊／登入＋即時雲端同步」（資料存於 GitHub 獨立 user-data 分支，跨裝置自動載入）</span>
+          <span class="ver-log-summary">📜 <strong>v11.0</strong> (12/25) 全 20 職符文流派大擴充（43 → 84 套！）：補齊冰霜／大劍／修道士等「🤖 全自動輪椅流」、「⚙️ 半自動續航流」與「🎯 純手操永恆無缺陷核爆流」並新增全職操作適配總覽</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v10.3</span><span class="ver-date">12/24</span><span>全新「👤 免密碼簡易帳號登入＆雲端即時同步」取代舊版手動備份：① 徹底移除原本的 JSON 檔案匯出／匯入按鈕與彈窗；② 玩家僅需輸入自訂帳號名稱（2～24 字，免密碼）即可一鍵註冊或登入，所有個人進度（本尊職業、多角色每日清單、自訂以物易物、符文配裝＆已持有收集、技能特化、675 規劃、常用配方最愛與計時器）皆即時自動同步至 GitHub 專屬 <code>user-data</code> 分支之 <code>users/&lt;帳號&gt;.json</code>；③ 換手機或電腦開啟網站時自動比對並拉取最新雲端進度。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v11.0</span><span class="ver-date">12/25</span><span>全 20 職業符文流派翻倍升級（43 → <strong>84 套</strong>全驗證配置）：① 每職均擴充至 4～5 套完整 10 槽流派，完整收錄 <strong>🤖 全自動輪椅掛機流（33 套）</strong>（含冰霜「極光聖域永動法坦／結晶冰凍追擊」、大劍「迴盪震怒吸血輪椅／平民無神話反擊」、修道士「無限聖域不死坦補」、戰士「聖域霸氣不動坦」、暗黑術士「節制吸血全自動」、盜賊「無限毒蛇吸血流」等）、<strong>⚙️ 半自動續航流（28 套）</strong> 與 <strong>🎯 純手操＆永恆無缺陷神話畢業流（23 套）</strong>；② 符文庫新增「🎮 全 20 職操作模式流派總覽」支援依全自動／半自動／純手操／永恆無缺陷篩選並一鍵帶入 10 槽模擬器；③ 配裝模擬器、職業詳情彈窗與符文反查器全面同步 84 套流派與操作模式建議。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v10.3</span><span class="ver-date">12/24</span><span>全新「👤 免密碼簡易帳號登入＆雲端即時同步」取代舊版手動備份：① 徹底移除原本的 JSON 檔案匯出／匯入按鈕與彈窗；② 玩家僅需輸入自訂帳號名稱（2～24 字，免密碼）即可一鍵註冊或登入，所有個人進度（本尊職業、多角色每日清單、自訂以物易物、符文配裝＆已持有收集、技能特化、675 規劃、常用配方最愛與計時器）皆即時自動同步至 GitHub 專屬 <code>user-data</code> 分支之 <code>users/&lt;帳號&gt;.json</code>；③ 換手機或電腦開啟網站時自動比對並拉取最新雲端進度。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.2</span><span class="ver-date">12/24</span><span>「📖 雙向配方＆材料圖鑑」大擴充（262 → <strong>1,287 筆</strong>台服全開放生活製作配方）：① 補齊鍛造／木工／魔法工藝武器（266 筆）、重甲／輕甲／布衣防具（210 筆）與裝飾製作台家具箱（549 筆），並修復大盛宴等稀有度色標材料漏抓與泡水米／白飯／壯壯蘑菇汁液名稱斷鏈；② 「🔄 查材料：我這材料能做什麼？」全面升級為「直接使用（7 大分類）＋ 透過半成品多階延伸可做出的進階成品（如查牛奶立即帶出鮮奶油→蘋果鮮奶油蛋糕／奶油醬牛排等，輸入『奶油』自動對齊『鮮奶油』）」；③ 即時整合全 10 區 133 筆 NPC 以物易物收購（補上杜巴頓格莉娜收鮮奶油等全部 NPC），並在可換物成品上顯示「🔄 可換物」標記。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.1</span><span class="ver-date">12/24</span><span>「🎯 技能特化＆接技」全 20 職版本大校對（參考台版 S1 8★ 飾品、韓服 S1 技改與 ErinnData 韓服 S2 實測速查表）：① 徹底移除 5 筆過時 S0 舊組合（戰士 1-2-4、大劍 1-2-5、劍術士 3-4-5、弓手 1-3-5、吟遊詩人 2-3-4），並自動遷移舊快取至最新 S1 主流；② 每個推薦組合標示「🇹🇼 台版 S1／🇰🇷 韓版 S1／🚀 未來 S2／✨ S1→S2 保值」版本標籤、S1→S2 演進摘要與對應飾品；③ 全 20 職總表改版為三時代對照欄（台版 S1／韓版 S1／未來 S2），支援版本篩選與點擊組合膠囊直接跳轉模擬。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.0</span><span class="ver-date">12/23</span><span>六大旗艦升級（參考星月酒館、愛爾琳網、MabiRoutine、ErinnData 與飯飯的魔法小屋）：① 頂部即時狀態列新增「深淵黑色坑洞」36h15m 近期 6 場預估時程（含維修校準）與「召喚結界」整點提醒開關；② 新增全站「⭐ 我的本尊職業」全域釘選，自動連動職業頁、配裝模擬器、詞條表、技能特化與符文反查；③ 雙向配方圖鑑新增「加工總耗時遞迴堆疊」、「⭐ 我的最愛」與一鍵排入計時器；④ 配方分頁新增「料理 NPC 週限購分單規劃器」與「每週任務佈告欄（117 卷軸×1～6 角色）」備料獎勵計算；⑤ 符文配裝模擬器新增「⚖️ 常駐 vs 滿層爆發對照」與 5 大分類非數值機能特效整理；⑥ 老手分頁補齊「附魔卷軸圖鑑（24 種含 +1/+2 增幅）」、「秘術骰數值對照表（1940～3983）」、全站版本鮮度標章與頁尾精選工具傳送門。</span></li>
@@ -5516,6 +5614,7 @@
       <div class="vet-quick-bar" aria-label="符文庫快速導覽">
         <span style="font-size:0.78rem;font-weight:800;color:var(--text-muted);align-self:center;">🔮 符文庫快速跳轉：</span>
         <a href="#runeReverseLookupCard" class="jump-btn" style="text-decoration:none;">🧭 符文適用職業反查</a>
+        <a href="#playstyleMatrixCard" class="jump-btn" style="text-decoration:none;">🎮 自動／半自動／手操流派</a>
         <a href="#s0s1RuneDiff" class="jump-btn" style="text-decoration:none;">📘 S0 → S1 差異</a>
         <a href="#runeAffixGuide" class="jump-btn" style="text-decoration:none;">✨ 符文詞條＆重設稜鏡推薦</a>
         <a href="#runeSimulatorCard" class="jump-btn" style="text-decoration:none;">🧪 10 槽配裝模擬器</a>
@@ -5668,6 +5767,26 @@
             <li><strong>④ 寶石細工以 1～2 有效標籤為目標：</strong>3 詞條全對成本過高，優先洗出 1～2 條對應主力技能標籤（如 <code>#強擊</code>、<code>#連擊</code>、<code>#元素</code>），高階細工道具保留予菁英寶石或<strong>星光稜鏡</strong>。</li>
           </ul>
         </div>
+      </div>
+
+      <div class="card" id="playstyleMatrixCard">
+        <h2>🎮 全 20 職「🤖 全自動 ／ ⚙️ 半自動 ／ 🎯 純手操」符文流派總覽（84 套）<span class="card-hd-meta"><span class="ver-badge s1">全職 4～5 套・點擊直載模擬器</span></span></h2>
+        <p class="lead">依操作習慣快速挑職業與符文配法！已收錄全自動輪椅掛機、平民 8★ 無神話、半自動續航與神話「永恆」消除缺陷極限手操流；點擊下方任一流派立即帶入 10 槽配裝模擬器。</p>
+        <div class="info-grid" style="margin-bottom:12px;">
+          <div class="mini-card border-emerald">
+            <h3>🤖 全自動輪椅首選（掛機最安逸）</h3>
+            <p style="font-size:0.81rem;color:var(--text-sub);line-height:1.58;"><strong>T0 代表：</strong>冰霜術士（極光聖域法坦）、修道士（無限聖域不死坦補）、大劍戰士（迴盪震怒吸血輪椅）、治癒師、祭司、吟遊詩人、弩手（電弩／白烏鴉）、魔法師、戰士（聖域坦）、火焰術士（烈焰火海）。<br><span style="color:var(--text-muted);">關鍵符文：聖域+、掠奪者、不死、鬥士、黃金原野、樹皮、白烏鴉、無限。</span></p>
+          </div>
+          <div class="mini-card border-cyan">
+            <h3>⚙️ 半自動順滑推薦（日常自動＋王戰閃招）</h3>
+            <p style="font-size:0.81rem;color:var(--text-sub);line-height:1.58;"><strong>代表職業：</strong>大劍戰士、弩手（火藥砲台）、長弓兵、暗黑術士（黃昏時刻）、電擊術士、火焰術士、弓手（無數軌跡追蹤隼）、劍術士（白烏鴉）、舞者（掠奪者）、盜賊（毒霧爆炸）、格鬥家（無限熱血）、雙刀客（無數軌跡吸血）。</p>
+          </div>
+          <div class="mini-card border-gold">
+            <h3>🎯 純手操＆永恆無缺陷（極限衝榜）</h3>
+            <p style="font-size:0.81rem;color:var(--text-sub);line-height:1.58;"><strong>高上限代表：</strong>劍術士（十層劍氣）、雙刀客（4 層氣泡千針）、格鬥家（5-4-4 連拳）、舞者（雙態切換）、樂師（普攻消後搖）、弓手（席捲風箏）、暗黑術士（深淵壓血）。<br><span style="color:var(--text-muted);">高配核心：神話防具「永恆」配角鬥士+／隱士+／暴君／鍛造之光／神殿騎士！</span></p>
+          </div>
+        </div>
+        <div id="playstyleMatrixRoot"></div>
       </div>
 
       <div class="card" id="runeSimulatorCard">
@@ -5845,7 +5964,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v10.3</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v11.0</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
@@ -6203,7 +6322,8 @@
         sustain: { title: '⚡ 資源／回復／吸血', items: [] },
         defect:  { title: '⚠️ 缺陷代價提醒', items: [] }
       };
-      const diag = { count: 0, s8: 0, s7: 0, s6: 0, defects: [] };
+      const hasEternal = equippedRuneObjs.some(r => r && (r.id === 'r_8_s1_armor_74' || r.name === '永恆'));
+      const diag = { count: 0, s8: 0, s7: 0, s6: 0, defects: [], hasEternal, neutralizedDefects: [] };
 
       function pushUtil(catKey, runeName, text) {
         const clean = String(text || '').trim();
@@ -6247,9 +6367,9 @@
           });
         };
         addTo(baseTotals, r.st);
-        addTo(baseTotals, r.fl);
+        if (!hasEternal) addTo(baseTotals, r.fl);
         addTo(maxTotals, r.st);
-        addTo(maxTotals, r.fl);
+        if (!hasEternal) addTo(maxTotals, r.fl);
         addTo(maxTotals, r.mx);
 
         if (Array.isArray(r.nc) && r.nc.length) {
@@ -6259,15 +6379,22 @@
           });
         }
 
-        // 自動從 r.effect 補抓未寫入 r.nc 的關鍵非量化機能與缺陷代價
+        // 自動從 r.effect 補抓未寫入 r.nc 的關鍵非量化機能與缺陷代價（排除神話「永恆」本身之「移除所有缺陷效果」）
         const eff = String(r.effect || '').trim();
-        if (eff) {
+        const isEternalRune = (r.id === 'r_8_s1_armor_74' || r.name === '永恆');
+        if (isEternalRune) {
+          pushUtil('survive', r.name, '移除整套裝備的所有缺陷負面效果，保留全額正面倍率');
+        } else if (eff) {
           const defIdx = eff.indexOf('缺陷');
           const posPart = defIdx >= 0 ? eff.slice(0, defIdx) : eff;
           const defPart = defIdx >= 0 ? eff.slice(defIdx) : '';
           if (r.hasDefect || defPart) {
-            diag.defects.push(r.name);
-            pushUtil('defect', r.name, defPart || '附帶缺陷副作用（請留意實戰走位或搭配減傷）');
+            if (hasEternal) {
+              diag.neutralizedDefects.push(r.name);
+            } else {
+              diag.defects.push(r.name);
+              pushUtil('defect', r.name, defPart || '附帶缺陷副作用（請留意實戰走位或搭配減傷）');
+            }
           }
           if (!Array.isArray(r.nc) || !r.nc.length) {
             const strippedPos = posPart.replace(/[（(][^）)]*冷卻[^）)]*[）)]/g, '');
@@ -6336,7 +6463,9 @@
             (diag.s8 ? '<span class="sim-diag-chip s8">★8 ×' + diag.s8 + '</span>' : '') +
             (diag.s7 ? '<span class="sim-diag-chip s7">★7 ×' + diag.s7 + '</span>' : '') +
             (diag.s6 ? '<span class="sim-diag-chip s6">★6 ×' + diag.s6 + '</span>' : '') +
-            (diag.defects.length ? '<span class="sim-diag-chip warn">⚠️ 含 ' + diag.defects.length + ' 顆缺陷符文</span>' : '<span class="sim-diag-chip ok">✓ 無缺陷副作用</span>') +
+            (diag.hasEternal && diag.neutralizedDefects && diag.neutralizedDefects.length
+              ? '<span class="sim-diag-chip ok">✨ 永恆已消除 ' + diag.neutralizedDefects.length + ' 顆缺陷副作用</span>'
+              : (diag.defects.length ? '<span class="sim-diag-chip warn">⚠️ 含 ' + diag.defects.length + ' 顆缺陷符文</span>' : '<span class="sim-diag-chip ok">✓ 無缺陷副作用</span>')) +
           '</div>'
         : '';
 
@@ -6473,17 +6602,27 @@
       const statRes = computeLoadoutStats(allEquipped, modalStatMode);
       const { pillsHtml, specHtml } = renderStatSummaryHtml(statRes, modalStatMode);
 
+      const PLAYSTYLE_META = {
+        auto:   { icon: '🤖', label: '🤖 全自動', cls: 'auto' },
+        semi:   { icon: '⚙️', label: '⚙️ 半自動', cls: 'semi' },
+        manual: { icon: '🎯', label: '🎯 純手操', cls: 'manual' }
+      };
+      const psMetaOf = ps => PLAYSTYLE_META[ps] || PLAYSTYLE_META.semi;
+
       const switcherHtml = builds.length > 1
         ? '<div class="build-tabs-row">' +
             builds.map((item, bi) => {
               const isSix = item.tier === 6;
               const tierCls = isSix ? ' tier-6' : ' tier-8';
-              const prefix = isSix ? '★6 過渡｜' : '★8 畢業｜';
+              const pm = psMetaOf(item.playstyle);
+              const prefix = (isSix ? '★6 ' : '★8 ') + pm.icon + '｜';
               const shortTitle = item.title.replace(/^全6★過渡：/, '');
               return '<button type="button" class="build-tab-btn' + tierCls + (bi === modalBuildIdx ? ' active' : '') + '" data-mbuild="' + bi + '">' + prefix + escapeHtml(shortTitle) + '</button>';
             }).join('') +
           '</div>'
         : '';
+
+      const activePm = psMetaOf(b.playstyle);
 
       const renderRuneMini = r => {
         if (!r) return '';
@@ -6500,7 +6639,7 @@
         '<h3>🎯 推薦流派＆ 10 槽配裝（含 <span class="rune-s8-mythic-txt">8★金神話</span>／<span class="rune-s8-legend-txt">8★橘傳說</span> ＆ <span class="rune-s6-legend-txt">6★白傳說過渡</span>）</h3>' +
         switcherHtml +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
-          '<div><strong style="color:var(--text-main);font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
+          '<div><strong style="color:var(--text-main);font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="ps-badge ' + activePm.cls + '">' + activePm.label + '</span> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
             '<button type="button" class="sim-btn primary" id="modalLoadToSim" style="min-height:34px;padding:5px 11px;font-size:0.79rem;">🧪 帶入配裝器自由微調 →</button>' +
             '<button type="button" class="sim-btn" id="modalOpenSpec" style="min-height:34px;padding:5px 11px;font-size:0.79rem;">🎯 特化 Lv.30 ＆ 接技 →</button>' +
@@ -6526,6 +6665,7 @@
           '<div class="special-effects-box">' + specHtml + '</div>' +
         '</div>' +
         '<div class="callout" style="margin-top:10px;">' +
+          (b.playstyleNote ? '<strong>操作模式（' + activePm.label + '）：</strong>' + escapeHtml(b.playstyleNote) + '<br>' : '') +
           '<strong>屬性優先：</strong>' + escapeHtml(b.statPriority) + '<br>' +
           '<strong>裝備升級建議：</strong>' + escapeHtml(b.upgradeNote) + '<br>' +
           '<strong>打王實戰提醒：</strong>' + escapeHtml(b.bossTip) +
@@ -7660,16 +7800,22 @@
       const ld = getCurrentLoadout();
       if (window.renderSimAffixHint) window.renderSimAffixHint(simClassId);
 
-      // Preset buttons (distinguish ★8 yellow vs ★6 white transition)
+      // Preset buttons (distinguish ★8 yellow vs ★6 white transition + playstyle icon)
+      const SIM_PS_META = {
+        auto:   { icon: '🤖', label: '🤖 全自動', cls: 'auto' },
+        semi:   { icon: '⚙️', label: '⚙️ 半自動', cls: 'semi' },
+        manual: { icon: '🎯', label: '🎯 純手操', cls: 'manual' }
+      };
       const builds = buildMap[simClassId] || [];
       const activeIdx = simActivePresetByClass[simClassId];
       simPresetBtns.innerHTML = builds.map((b, bi) => {
         const isSix = b.tier === 6;
         const cls = isSix ? 'sim-btn preset-6' : 'sim-btn preset-8';
         const act = (activeIdx === bi) ? ' active' : '';
-        const prefix = isSix ? '★6 過渡｜' : '★8 畢業｜';
+        const pm = SIM_PS_META[b.playstyle] || SIM_PS_META.semi;
+        const prefix = (isSix ? '★6 ' : '★8 ') + pm.icon + '｜';
         const shortTitle = b.title.replace(/^全6★過渡：/, '');
-        return '<button type="button" class="' + cls + act + '" data-apply-preset="' + bi + '">' + prefix + escapeHtml(shortTitle) + '</button>';
+        return '<button type="button" class="' + cls + act + '" data-apply-preset="' + bi + '" title="' + escapeHtml(pm.label + '：' + (b.playstyleNote || b.styleTag)) + '">' + prefix + escapeHtml(shortTitle) + '</button>';
       }).join('');
       simPresetBtns.querySelectorAll('[data-apply-preset]').forEach(btn => {
         btn.addEventListener('click', () => applyBuildPresetToSim(simClassId, Number(btn.getAttribute('data-apply-preset')) || 0));
@@ -7680,12 +7826,14 @@
       if (simActiveBuildNote) {
         if (activeBuild) {
           const isSix = activeBuild.tier === 6;
+          const pm = SIM_PS_META[activeBuild.playstyle] || SIM_PS_META.semi;
           simActiveBuildNote.style.display = 'block';
           simActiveBuildNote.className = 'sim-build-note ' + (isSix ? 'tier-6' : 'tier-8');
           simActiveBuildNote.innerHTML =
-            '<div style="margin-bottom:4px;"><strong class="' + (isSix ? 'rune-s6-legend-txt' : 'rune-s8-legend-txt') + '">' +
+            '<div style="margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;"><strong class="' + (isSix ? 'rune-s6-legend-txt' : 'rune-s8-legend-txt') + '">' +
               (isSix ? '★6 白字傳說過渡建議' : '★8 金神話／橘傳說畢業建議') + '｜' + escapeHtml(activeBuild.title) +
-            '</strong> <span class="r-tag" style="margin-left:4px;">' + escapeHtml(activeBuild.styleTag) + '</span></div>' +
+            '</strong> <span class="ps-badge ' + pm.cls + '">' + pm.label + '</span> <span class="r-tag">' + escapeHtml(activeBuild.styleTag) + '</span></div>' +
+            (activeBuild.playstyleNote ? '<div><strong>操作模式說明：</strong>' + escapeHtml(activeBuild.playstyleNote) + '</div>' : '') +
             '<div><strong>屬性優先：</strong>' + escapeHtml(activeBuild.statPriority) + '</div>' +
             '<div><strong>養成／升級建議：</strong>' + escapeHtml(activeBuild.upgradeNote) + '</div>' +
             '<div><strong>實戰提醒：</strong>' + escapeHtml(activeBuild.bossTip) + '</div>';
@@ -8488,8 +8636,123 @@
 
     renderClassCards();
     initSimUI();
+    initPlaystyleMatrix();
     initPlanner675();
     colorizeSiteTownNames();
+
+    function initPlaystyleMatrix() {
+      const root = document.getElementById('playstyleMatrixRoot');
+      if (!root) return;
+      const PS_INFO = {
+        auto:   { label: '🤖 全自動', cls: 'auto' },
+        semi:   { label: '⚙️ 半自動', cls: 'semi' },
+        manual: { label: '🎯 純手操', cls: 'manual' }
+      };
+      const FAM_LIST = [
+        { k: 'all', lbl: '全部 20 職' },
+        { k: 'warrior', lbl: '⚔️ 戰士系' },
+        { k: 'archer', lbl: '🏹 弓手系' },
+        { k: 'mage', lbl: '🔥 魔法師系' },
+        { k: 'healer', lbl: '✨ 治癒師系' },
+        { k: 'bard', lbl: '🎵 吟遊系' },
+        { k: 'thief', lbl: '🗡️ 盜賊系' }
+      ];
+      let modeFilter = 'all'; // 'all' | 'auto' | 'semi' | 'manual' | 'eternal' | 'tier8' | 'tier6'
+      let famFilter = 'all';
+
+      function matchesMode(b) {
+        if (modeFilter === 'all') return true;
+        if (modeFilter === 'auto' || modeFilter === 'semi' || modeFilter === 'manual') return b.playstyle === modeFilter;
+        if (modeFilter === 'eternal') return (b.armorIds || []).includes('r_8_s1_armor_74');
+        if (modeFilter === 'tier8') return b.tier !== 6;
+        if (modeFilter === 'tier6') return b.tier === 6;
+        return true;
+      }
+
+      const allFlat = [];
+      classList.forEach(c => {
+        (buildMap[c.id] || []).forEach((b, bi) => allFlat.push({ c, b, bi }));
+      });
+      const cntAll = allFlat.length;
+      const cntAuto = allFlat.filter(x => x.b.playstyle === 'auto').length;
+      const cntSemi = allFlat.filter(x => x.b.playstyle === 'semi').length;
+      const cntManual = allFlat.filter(x => x.b.playstyle === 'manual').length;
+      const cntEternal = allFlat.filter(x => (x.b.armorIds || []).includes('r_8_s1_armor_74')).length;
+
+      function render() {
+        const modeBtns = [
+          { k: 'all', lbl: '全部流派 (' + cntAll + ')' },
+          { k: 'auto', lbl: '🤖 僅看全自動 (' + cntAuto + ')' },
+          { k: 'semi', lbl: '⚙️ 僅看半自動 (' + cntSemi + ')' },
+          { k: 'manual', lbl: '🎯 僅看純手操 (' + cntManual + ')' },
+          { k: 'eternal', lbl: '💥 永恆無缺陷畢業 (' + cntEternal + ')' },
+          { k: 'tier8', lbl: '★8 畢業' },
+          { k: 'tier6', lbl: '★6 過渡' }
+        ];
+
+        const cards = [];
+        let shownBuilds = 0;
+        classList.forEach(c => {
+          if (famFilter !== 'all' && c.fam !== famFilter) return;
+          const bList = (buildMap[c.id] || []).map((b, bi) => ({ b, bi })).filter(x => matchesMode(x.b));
+          if (!bList.length) return;
+          shownBuilds += bList.length;
+          cards.push(
+            '<div class="ps-cls-card">' +
+              '<div class="ps-cls-head">' +
+                '<div><strong style="color:var(--text-main);font-size:0.9rem;">' + escapeHtml(c.name) + '</strong> <span style="font-size:0.73rem;color:var(--text-muted);">' + escapeHtml(c.famLabel) + '</span></div>' +
+                '<span style="font-size:0.73rem;color:var(--accent-cyan);font-weight:700;">' + bList.length + ' 套流派</span>' +
+              '</div>' +
+              '<div class="ps-build-list">' +
+                bList.map(({ b, bi }) => {
+                  const pi = PS_INFO[b.playstyle] || PS_INFO.semi;
+                  const wName = runeById[b.weaponId] ? runeById[b.weaponId].name : '';
+                  const eName = runeById[b.emblemId] ? runeById[b.emblemId].name : '';
+                  const accNames = (b.accessoryIds || []).map(id => runeById[id] ? runeById[id].name : '').filter(Boolean).join('／');
+                  const tierBadge = b.tier === 6 ? '<span class="r-tag">★6過渡</span>' : '<span class="r-tag" style="color:var(--accent-gold);">★8</span>';
+                  return '<button type="button" class="ps-build-btn ' + pi.cls + '" data-ps-load="' + escapeHtml(c.id) + '|' + bi + '">' +
+                    '<div class="ps-build-top">' +
+                      '<span class="ps-badge ' + pi.cls + '">' + pi.label + '</span>' +
+                      tierBadge +
+                      '<span>' + escapeHtml(b.title.replace(/^全6★過渡：/, '')) + '</span>' +
+                    '</div>' +
+                    '<div class="ps-build-sub">🗡️ ' + escapeHtml(wName) + '・🏅 ' + escapeHtml(eName) + '・💍 ' + escapeHtml(accNames) + '</div>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        });
+
+        root.innerHTML =
+          '<div class="pill-group" style="margin-bottom:7px;">' +
+            modeBtns.map(m => '<button type="button" class="mini-pill-btn' + (modeFilter === m.k ? ' active' : '') + '" data-ps-mode="' + m.k + '">' + m.lbl + '</button>').join('') +
+          '</div>' +
+          '<div class="pill-group" style="margin-bottom:8px;">' +
+            FAM_LIST.map(f => '<button type="button" class="mini-pill-btn' + (famFilter === f.k ? ' active' : '') + '" data-ps-fam="' + f.k + '">' + f.lbl + '</button>').join('') +
+            '<span style="font-size:0.77rem;color:var(--accent-emerald);font-weight:700;align-self:center;margin-left:4px;">符合 ' + shownBuilds + ' 套流派（點擊直接裝入下方 10 槽模擬器）</span>' +
+          '</div>' +
+          '<div class="ps-matrix-grid">' + cards.join('') + '</div>';
+
+        root.querySelectorAll('[data-ps-mode]').forEach(btn => {
+          btn.addEventListener('click', () => { modeFilter = btn.getAttribute('data-ps-mode'); render(); });
+        });
+        root.querySelectorAll('[data-ps-fam]').forEach(btn => {
+          btn.addEventListener('click', () => { famFilter = btn.getAttribute('data-ps-fam'); render(); });
+        });
+        root.querySelectorAll('[data-ps-load]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [cid, biStr] = (btn.getAttribute('data-ps-load') || '').split('|');
+            if (!cid) return;
+            selectSimClass(cid, false);
+            applyBuildPresetToSim(cid, Number(biStr) || 0);
+            const simCard = document.getElementById('runeSimulatorCard');
+            if (simCard) simCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+      render();
+    }
 
     // 符文庫快捷跳轉至老手分頁之附魔／秘術骰查表
     const jumpEncBtn = document.getElementById('jumpEnchantsFromRunes');

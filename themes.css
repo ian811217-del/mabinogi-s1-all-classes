@@ -1538,3 +1538,36 @@ html[data-theme="parchment"] .ux-acc-note {
   color: #4b3d33 !important;
 }
 html[data-theme="parchment"] .ux-acc-msg.err { color: #be123c !important; }
+
+/* v11.0 playstyle badges & matrix parchment / obsidian contrast */
+html[data-theme="parchment"] .ps-badge.auto {
+  color: #065f46 !important;
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+html[data-theme="parchment"] .ps-badge.semi {
+  color: #075985 !important;
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+html[data-theme="parchment"] .ps-badge.manual {
+  color: #9f1239 !important;
+  background: #ffe4e6 !important;
+  border-color: #e11d48 !important;
+}
+html[data-theme="parchment"] .ps-build-btn {
+  background: #fffcf5 !important;
+  border-color: #c8b69b !important;
+}
+html[data-theme="parchment"] .ps-build-btn.auto { border-left-color: #059669 !important; }
+html[data-theme="parchment"] .ps-build-btn.semi { border-left-color: #0284c7 !important; }
+html[data-theme="parchment"] .ps-build-btn.manual { border-left-color: #e11d48 !important; }
+html[data-theme="parchment"] .ps-build-btn:hover {
+  background: #fef3c7 !important;
+  border-color: #b45309 !important;
+}
+html[data-theme="obsidian"] .ps-badge.auto {
+  color: #6ee7b7 !important;
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(110, 231, 183, 0.52) !important;
+}

@@ -628,7 +628,7 @@
         const out = await callCloudApi({
           action: 'save',
           account: currentAccount,
-          version: 'v10.3',
+          version: 'v11.0',
           data: data
         }, reason === 'unload');
         if (out && out.ok) {
@@ -705,7 +705,7 @@
           body: JSON.stringify({
             action: 'save',
             account: currentAccount,
-            version: 'v10.3',
+            version: 'v11.0',
             data: collectSyncPayload()
           }),
           keepalive: true
@@ -742,7 +742,7 @@
           const out = await callCloudApi({
             action: 'register',
             account: chk.account,
-            version: 'v10.3',
+            version: 'v11.0',
             data: localData
           });
           isBusy = false;
