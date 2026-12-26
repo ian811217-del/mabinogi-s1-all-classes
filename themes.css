@@ -1632,3 +1632,40 @@ html[data-theme="obsidian"] .sp-rl-chip.hit,
 html[data-theme="obsidian"] .sim-spec-sync-tag {
   color: #6ee7b7 !important;
 }
+
+/* v12.0 sub-tab bars, collapsible rule cards & status summary bar contrast overrides */
+html[data-theme="parchment"] .ux-status-summary-btn {
+  background: #f5ebd8 !important;
+  border-color: #c8b69b !important;
+  color: #3f3328 !important;
+}
+html[data-theme="parchment"] .ux-status-sum-txt strong { color: #8a4b00 !important; }
+html[data-theme="parchment"] .ux-status-sum-act { color: #0b5394 !important; }
+html[data-theme="parchment"] .sub-tab-bar {
+  background: #f8f1e4 !important;
+  border-color: #c8b69b !important;
+}
+html[data-theme="parchment"] .sub-tab-btn {
+  background: #fffcf5 !important;
+  border-color: #c8b69b !important;
+  color: #3f3328 !important;
+}
+html[data-theme="parchment"] .sub-tab-btn:hover {
+  border-color: #0b5394 !important;
+  color: #0b5394 !important;
+}
+html[data-theme="parchment"] .sub-tab-btn.active {
+  background-color: #8b3a12 !important;
+  background-image: var(--theme-accent-grad) !important;
+  border-color: var(--theme-accent-border) !important;
+  color: #ffffff !important;
+}
+html[data-theme="parchment"] .sub-tab-extra-btn {
+  color: #0b5394 !important;
+  border-color: #0284c7 !important;
+}
+html[data-theme="parchment"] .card-collapse-toggle {
+  background: #f5ebd8 !important;
+  border-color: #c8b69b !important;
+  color: #0b5394 !important;
+}

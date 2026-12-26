@@ -14,6 +14,7 @@
   const MAIN_CLASS_KEY = 'mabi_s1_main_class_v1';
   const BARRIER_ALERT_KEY = 'mabi_s1_barrier_alert_v1';
   const BH_ANCHOR_KEY = 'mabi_s1_bh_anchor_v1';
+  const STATUS_COLLAPSED_KEY = 'mabi_s1_status_collapsed_v1';
 
   // 免密碼帳號雲端即時同步設定（Google Apps Script Web App → GitHub user-data 分支 users/<帳號>.json）
   // 站長完成 cloud-sync/google-apps-script.gs 部署後，將 https://script.google.com/macros/s/.../exec 貼入下方即可全站生效
@@ -169,6 +170,14 @@
       barrierAlertOn = localStorage.getItem(BARRIER_ALERT_KEY) === '1';
     } catch (e) {}
 
+    // 頁首狀態列精簡收合狀態（手機版預設精簡單行摘要，桌面預設展開；使用者點選後記憶）
+    let statusCollapsed = window.innerWidth <= 640;
+    try {
+      const savedCol = localStorage.getItem(STATUS_COLLAPSED_KEY);
+      if (savedCol === '1') statusCollapsed = true;
+      else if (savedCol === '0') statusCollapsed = false;
+    } catch (e) {}
+
     function closeBhModal() { if (bhModal) bhModal.classList.remove('open'); }
     if (bhClose) bhClose.addEventListener('click', closeBhModal);
     if (bhModal) bhModal.addEventListener('click', e => { if (e.target === bhModal) closeBhModal(); });
@@ -308,31 +317,57 @@
       const gameDayParts = getTaipeiParts(now - 6 * 3600000);
       const wdInfo = WEEKDAY_DUNGEON[gameDayParts.dow] || WEEKDAY_DUNGEON[0];
 
-      bar.innerHTML =
-        '<span class="ux-stat-chip" title="台灣時間每日 06:00 重置">' +
-          '<span class="ux-stat-lbl">🌅 每日重置</span>' +
-          '<strong class="ux-stat-val">' + formatDuration(dailyRem) + '</strong>' +
-        '</span>' +
-        '<span class="ux-stat-chip" title="台灣時間每週一 06:00 重置">' +
-          '<span class="ux-stat-lbl">📆 每週重置</span>' +
-          '<strong class="ux-stat-val">' + formatDuration(weeklyRem) + '</strong>' +
-        '</span>' +
-        '<span class="ux-stat-chip' + (bossSoon ? ' warn' : '') + '" title="每日 12:00 / 18:00 / 20:00 / 22:00 出現">' +
-          '<span class="ux-stat-lbl">👹 野外王 ' + String(nextBossHour).padStart(2, '0') + ':00</span>' +
-          '<strong class="ux-stat-val">' + (bossSoon ? '即將 ' : '剩 ') + formatDuration(bossRem) + '</strong>' +
-        '</span>' +
-        '<button type="button" class="ux-stat-chip action' + (bhSoon ? ' warn' : '') + '" id="uxBlackHoleBtn" title="點擊查看深淵黑色坑洞近期 6 場預估時程（36h15m 週期）">' +
-          '<span class="ux-stat-lbl">🕳️ 深淵黑洞</span>' +
-          '<strong class="ux-stat-val">' + (bhFirst.isOpen ? '開啟中 ' + formatDuration(bhRem) : formatDuration(bhRem)) + '</strong>' +
-        '</button>' +
-        '<button type="button" class="ux-stat-chip action' + (barrierAlertOn ? ' active-bell' : '') + '" id="uxBarrierAlertBtn" title="開啟後將於每整點召喚結界前 2 分鐘響鈴／通知">' +
-          '<span class="ux-stat-lbl">' + (barrierAlertOn ? '🔔 結界提醒開' : '🔕 整點結界') + '</span>' +
-          '<strong class="ux-stat-val">剩 ' + barrierRemMin + ' 分</strong>' +
-        '</button>' +
-        '<button type="button" class="ux-stat-chip action" id="uxTodayDungeonBtn" title="前往每日必做與週幾地下城對照表">' +
-          '<span class="ux-stat-lbl">📅 ' + wdInfo.day + '</span>' +
-          '<strong class="ux-stat-val">' + wdInfo.label + '</strong>' +
+      bar.classList.toggle('is-collapsed', statusCollapsed);
+      const summaryLineHtml =
+        '<button type="button" class="ux-status-summary-btn" id="uxStatusToggleBtn" aria-expanded="' + (!statusCollapsed) + '" title="點擊展開或收合完整 6 項即時狀態列">' +
+          '<span class="ux-status-sum-txt">' +
+            '🌅 每日剩 <strong>' + formatDuration(dailyRem) + '</strong>' +
+            ' · 👹 王 ' + String(nextBossHour).padStart(2, '0') + ':00（' + formatDuration(bossRem) + '）' +
+            ' · 🕳️ 黑洞' + (bhFirst.isOpen ? '開啟中' : ' ' + formatDuration(bhRem)) +
+          '</span>' +
+          '<span class="ux-status-sum-act">' + (statusCollapsed ? '▾ 展開 6 項' : '▴ 收合') + '</span>' +
         '</button>';
+
+      const chipsGridHtml =
+        '<div class="ux-status-chips-wrap">' +
+          '<span class="ux-stat-chip" title="台灣時間每日 06:00 重置">' +
+            '<span class="ux-stat-lbl">🌅 每日重置</span>' +
+            '<strong class="ux-stat-val">' + formatDuration(dailyRem) + '</strong>' +
+          '</span>' +
+          '<span class="ux-stat-chip" title="台灣時間每週一 06:00 重置">' +
+            '<span class="ux-stat-lbl">📆 每週重置</span>' +
+            '<strong class="ux-stat-val">' + formatDuration(weeklyRem) + '</strong>' +
+          '</span>' +
+          '<span class="ux-stat-chip' + (bossSoon ? ' warn' : '') + '" title="每日 12:00 / 18:00 / 20:00 / 22:00 出現">' +
+            '<span class="ux-stat-lbl">👹 野外王 ' + String(nextBossHour).padStart(2, '0') + ':00</span>' +
+            '<strong class="ux-stat-val">' + (bossSoon ? '即將 ' : '剩 ') + formatDuration(bossRem) + '</strong>' +
+          '</span>' +
+          '<button type="button" class="ux-stat-chip action' + (bhSoon ? ' warn' : '') + '" id="uxBlackHoleBtn" title="點擊查看深淵黑色坑洞近期 6 場預估時程（36h15m 週期）">' +
+            '<span class="ux-stat-lbl">🕳️ 深淵黑洞</span>' +
+            '<strong class="ux-stat-val">' + (bhFirst.isOpen ? '開啟中 ' + formatDuration(bhRem) : formatDuration(bhRem)) + '</strong>' +
+          '</button>' +
+          '<button type="button" class="ux-stat-chip action' + (barrierAlertOn ? ' active-bell' : '') + '" id="uxBarrierAlertBtn" title="開啟後將於每整點召喚結界前 2 分鐘響鈴／通知">' +
+            '<span class="ux-stat-lbl">' + (barrierAlertOn ? '🔔 結界提醒開' : '🔕 整點結界') + '</span>' +
+            '<strong class="ux-stat-val">剩 ' + barrierRemMin + ' 分</strong>' +
+          '</button>' +
+          '<button type="button" class="ux-stat-chip action" id="uxTodayDungeonBtn" title="前往每日必做與週幾地下城對照表">' +
+            '<span class="ux-stat-lbl">📅 ' + wdInfo.day + '</span>' +
+            '<strong class="ux-stat-val">' + wdInfo.label + '</strong>' +
+          '</button>' +
+          '<button type="button" class="ux-stat-chip action ux-stat-collapse-inline" id="uxStatusCollapseInlineBtn" title="收合狀態列為單行精簡模式">▴ 收合</button>' +
+        '</div>';
+
+      bar.innerHTML = summaryLineHtml + chipsGridHtml;
+
+      const toggleStatus = () => {
+        statusCollapsed = !statusCollapsed;
+        try { localStorage.setItem(STATUS_COLLAPSED_KEY, statusCollapsed ? '1' : '0'); } catch (e) {}
+        update();
+      };
+      const sumToggleBtn = document.getElementById('uxStatusToggleBtn');
+      if (sumToggleBtn) sumToggleBtn.addEventListener('click', toggleStatus);
+      const inlineColBtn = document.getElementById('uxStatusCollapseInlineBtn');
+      if (inlineColBtn) inlineColBtn.addEventListener('click', toggleStatus);
 
       const bhBtn = document.getElementById('uxBlackHoleBtn');
       if (bhBtn) bhBtn.addEventListener('click', openBhModal);
@@ -1233,6 +1268,7 @@
             run: () => {
               close();
               if (window.MABI_SWITCH_SECTION) window.MABI_SWITCH_SECTION('veteran');
+              if (window.MABI_SET_SUBTAB) window.MABI_SET_SUBTAB('veteran', 'endgame');
               setTimeout(() => {
                 const el = document.getElementById('enchantCodexCard');
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1992,6 +2028,133 @@
     });
   }
 
+  // =====================================================================
+  // 9. 全站二層子分頁（Sub-Tabs）＋ 說明規則智慧收合 ＋ 跨頁自動定位展開
+  // =====================================================================
+  function initSubTabsAndCollapsibles() {
+    const sections = Array.from(document.querySelectorAll('.section-panel[data-subtabs="true"]'));
+
+    function setSubTab(secEl, subKey) {
+      if (!secEl || !subKey) return;
+      const btns = Array.from(secEl.querySelectorAll('.sub-tab-bar [data-sub-target]'));
+      if (!btns.some(b => b.getAttribute('data-sub-target') === subKey)) return;
+      secEl.setAttribute('data-active-sub', subKey);
+      btns.forEach(b => {
+        const active = b.getAttribute('data-sub-target') === subKey;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const taggedCards = secEl.querySelectorAll(':scope > .card[data-sub-tab]');
+      taggedCards.forEach(card => {
+        const match = card.getAttribute('data-sub-tab') === subKey;
+        card.classList.toggle('sub-pane-hidden', !match);
+      });
+    }
+
+    sections.forEach(secEl => {
+      const defKey = secEl.getAttribute('data-default-sub') || '';
+      const btns = secEl.querySelectorAll('.sub-tab-bar [data-sub-target]');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setSubTab(secEl, btn.getAttribute('data-sub-target'));
+        });
+      });
+      if (defKey) setSubTab(secEl, defKey);
+    });
+
+    // 將標記 data-collapsible 的說明卡片轉為清爽可收合條
+    document.querySelectorAll('.card[data-collapsible]').forEach(card => {
+      if (card.dataset.colInited === '1') return;
+      const h2 = card.querySelector(':scope > h2');
+      if (!h2) return;
+      card.dataset.colInited = '1';
+
+      const bodyWrap = document.createElement('div');
+      bodyWrap.className = 'card-collapse-body';
+      while (h2.nextSibling) {
+        bodyWrap.appendChild(h2.nextSibling);
+      }
+      card.appendChild(bodyWrap);
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'card-collapse-toggle';
+      h2.classList.add('card-collapse-hd');
+      h2.appendChild(toggleBtn);
+
+      function applyCollapsed(collapsed) {
+        card.classList.toggle('is-collapsed', collapsed);
+        toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggleBtn.textContent = collapsed ? '▸ 展開說明' : '▾ 收合';
+      }
+
+      applyCollapsed(card.getAttribute('data-collapsible') === 'collapsed');
+      h2.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        applyCollapsed(!card.classList.contains('is-collapsed'));
+      });
+    });
+
+    function revealElement(elOrId) {
+      const el = typeof elOrId === 'string' ? document.getElementById(elOrId) : elOrId;
+      if (!el || !el.closest) return;
+      const secEl = el.closest('.section-panel');
+      if (secEl && secEl.getAttribute('data-subtabs') === 'true') {
+        let targetSub = '';
+        const taggedCard = el.closest('.card[data-sub-tab]');
+        if (taggedCard) {
+          targetSub = taggedCard.getAttribute('data-sub-tab');
+        } else if (secEl.id === 'sec-spec') {
+          if (el.id === 'specAllTableCard' || el.closest('#specAllTableCard')) targetSub = 'table';
+          else targetSub = 'guide';
+        }
+        if (targetSub) setSubTab(secEl, targetSub);
+      }
+      const colCard = el.closest('.card.is-collapsed');
+      if (colCard) {
+        colCard.classList.remove('is-collapsed');
+        const tBtn = colCard.querySelector(':scope > h2 .card-collapse-toggle');
+        if (tBtn) {
+          tBtn.setAttribute('aria-expanded', 'true');
+          tBtn.textContent = '▾ 收合';
+        }
+      }
+    }
+
+    window.MABI_SET_SUBTAB = function (secKey, subKey) {
+      const secEl = document.getElementById('sec-' + secKey);
+      if (secEl) setSubTab(secEl, subKey);
+    };
+    window.MABI_REVEAL_ELEMENT = revealElement;
+
+    // 攔截 scrollIntoView：任何模組（快搜、反查、雙向連動、採集、配方）捲動到目標前自動切子頁並展開收合卡
+    if (!Element.prototype.__mabiRevealWrapped) {
+      const origScroll = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (...args) {
+        try { revealElement(this); } catch (e) {}
+        return origScroll.apply(this, args);
+      };
+      Element.prototype.__mabiRevealWrapped = true;
+    }
+
+    // 攔截站內錨點連結（例如 <a href="#runeAffixGuide">）自動切換子頁並展開
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = (a.getAttribute('href') || '').slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const secEl = target.closest('.section-panel');
+      if (secEl && secEl.id && secEl.id.startsWith('sec-') && typeof window.MABI_SWITCH_SECTION === 'function') {
+        if (!secEl.classList.contains('active')) {
+          window.MABI_SWITCH_SECTION(secEl.id.slice(4));
+        }
+      }
+      revealElement(target);
+    });
+  }
+
   function initAllUxHelpers() {
     initLiveStatusBar();
     initMainClassPin();
@@ -2002,6 +2165,7 @@
     initTimersModal();
     initMobileSettingsModal();
     initBackToTop();
+    initSubTabsAndCollapsibles();
   }
 
   if (document.readyState === 'loading') {

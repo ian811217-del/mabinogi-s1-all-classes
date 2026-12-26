@@ -4477,6 +4477,129 @@
     @media (max-width: 720px) {
       .sp-rune-link-grid { grid-template-columns: 1fr; }
     }
+
+    /* v12.0 全站資訊減壓：頁首精簡、二層子分頁列（Sub-Tabs）與可收合規則卡 */
+    .hero { padding: 10px 14px; margin-bottom: 10px; }
+    .main-nav { padding: 7px 8px; gap: 6px; margin-bottom: 12px; }
+    .nav-btn { padding: 8px 10px; }
+    .ux-status-bar { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; padding-top: 7px; }
+    .ux-status-chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+    .ux-status-bar.is-collapsed .ux-status-chips-wrap { display: none; }
+    .ux-status-summary-btn {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ux-status-bar.is-collapsed .ux-status-summary-btn { display: flex; }
+    .ux-stat-collapse-inline { color: var(--accent-cyan) !important; font-weight: 800; }
+    .ux-status-summary-btn:hover { border-color: var(--accent-cyan); color: var(--text-main); }
+    .ux-status-sum-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .ux-status-sum-txt strong { color: var(--accent-gold); }
+    .ux-status-sum-act { flex-shrink: 0; font-weight: 800; color: var(--accent-cyan); white-space: nowrap; }
+
+    .sub-tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .sub-tab-btn {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-inner);
+      color: var(--text-sub);
+      font-size: 0.83rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sub-tab-btn:hover { border-color: var(--accent-cyan); color: var(--text-main); }
+    .sub-tab-btn.active {
+      background: var(--theme-accent-grad, linear-gradient(135deg, #b91c1c, #dc2626));
+      border-color: var(--theme-accent-border, #f87171);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .sub-tab-extra-btn {
+      margin-left: auto;
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 1px dashed var(--accent-cyan);
+      background: transparent;
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .sub-tab-extra-btn:hover { background: rgba(56, 189, 248, 0.12); }
+
+    .sub-pane-hidden { display: none !important; }
+    #sec-spec[data-active-sub="guide"] #specAllTableCard { display: none !important; }
+    #sec-spec[data-active-sub="table"] #specRulesCard,
+    #sec-spec[data-active-sub="table"] #specClassGuideCard,
+    #sec-spec[data-active-sub="table"] #specOptimizerCard { display: none !important; }
+
+    /* 可收合說明卡片 */
+    .card[data-collapsible].is-collapsed { padding-top: 12px; padding-bottom: 12px; }
+    .card[data-collapsible].is-collapsed .card-collapse-body { display: none; }
+    .card-collapse-hd {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .card[data-collapsible].is-collapsed .card-collapse-hd { margin-bottom: 0 !important; }
+    .card-collapse-toggle {
+      flex-shrink: 0;
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-inner);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .card-collapse-toggle:hover { border-color: var(--accent-cyan); }
+
+    @media (max-width: 640px) {
+      .ux-status-bar { display: flex; flex-direction: column; gap: 5px; }
+      .ux-status-chips-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: 100%; }
+      .ux-stat-collapse-inline { grid-column: 1 / -1; justify-content: center; }
+      .sub-tab-bar { padding: 6px; gap: 5px; }
+      .sub-tab-btn { flex: 1 1 auto; justify-content: center; font-size: 0.77rem; padding: 6px 8px; min-height: 34px; }
+      .sub-tab-extra-btn { width: 100%; margin-left: 0; text-align: center; }
+    }
   </style>
   <link rel="stylesheet" href="./themes.css" />
   <script>
@@ -4498,7 +4621,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v11.1</span>
+          <span class="ver-pill latest">v12.0</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
@@ -4517,11 +4640,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v11.1</strong> (12/27) 技能特化 ↔ 符文流派雙向即時連動與對應配置建議：特化頁自動配對 84 套流派一鍵帶入模擬器，模擬器與職業彈窗即時反推對應 Lv.30 特化</span>
+          <span class="ver-log-summary">📜 <strong>v12.0</strong> (12/27) 全站版面減壓大改版：7 大分頁全面升級「二層子分頁切換」、教學規則卡預設收合、頁首狀態列可一鍵精簡，頁面長度大幅縮減 60%～87%</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v11.1</span><span class="ver-date">12/27</span><span>「🎯 技能特化＆接技」與「🔮 符文流派＆10 槽配裝模擬器」全面雙向連動：① 技能特化頁依目前所選主力 3 招（支援 S1／S2 推薦與自訂 3 招）即時比對該職全部符文流派飾品契合度，顯示武器／徽章／飾品命中標記、專屬配置建議與「🧪 一鍵帶入配裝器」；② 10 槽配裝模擬器（含 84 套預設與手動自配）與職業深度彈窗即時反推對應 Lv.30 特化組合、10 部位分配建議與起手連段，一鍵跳轉即自動完成 10 部位最佳化演算。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v12.0</span><span class="ver-date">12/27</span><span>全站資訊架構減壓升級（徹底解決上下畫面過長雜亂）：① 將每日、新手、老手深淵、生活採集、技能特化、符文庫與配方圖鑑 7 大分頁升級為「二層子分頁切換」，一次僅呈現當前操作工具（符文庫原 16.8 螢幕縮減為 ~2 螢幕、老手深淵原 9 螢幕縮減為 ~1.5 螢幕）；② 規則與教學類卡片（S1 通用規則、特化規則、S0→S1 差異、8 大採集大圖表等）改為預設收合單行展開條，打開分頁直達核心功能；③ 頁首即時狀態列新增單行摘要與一鍵收合（手機版預設精簡），且全站快搜、反查與雙向連動皆自動切換目標子頁並展開卡片。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v11.1</span><span class="ver-date">12/27</span><span>「🎯 技能特化＆接技」與「🔮 符文流派＆10 槽配裝模擬器」全面雙向連動：① 技能特化頁依目前所選主力 3 招（支援 S1／S2 推薦與自訂 3 招）即時比對該職全部符文流派飾品契合度，顯示武器／徽章／飾品命中標記、專屬配置建議與「🧪 一鍵帶入配裝器」；② 10 槽配裝模擬器（含 84 套預設與手動自配）與職業深度彈窗即時反推對應 Lv.30 特化組合、10 部位分配建議與起手連段，一鍵跳轉即自動完成 10 部位最佳化演算。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v11.0</span><span class="ver-date">12/25</span><span>全 20 職業符文流派翻倍升級（43 → <strong>84 套</strong>全驗證配置）：① 每職均擴充至 4～5 套完整 10 槽流派，完整收錄 <strong>🤖 全自動輪椅掛機流（33 套）</strong>（含冰霜「極光聖域永動法坦／結晶冰凍追擊」、大劍「迴盪震怒吸血輪椅／平民無神話反擊」、修道士「無限聖域不死坦補」、戰士「聖域霸氣不動坦」、暗黑術士「節制吸血全自動」、盜賊「無限毒蛇吸血流」等）、<strong>⚙️ 半自動續航流（28 套）</strong> 與 <strong>🎯 純手操＆永恆無缺陷神話畢業流（23 套）</strong>；② 符文庫新增「🎮 全 20 職操作模式流派總覽」支援依全自動／半自動／純手操／永恆無缺陷篩選並一鍵帶入 10 槽模擬器；③ 配裝模擬器、職業詳情彈窗與符文反查器全面同步 84 套流派與操作模式建議。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.3</span><span class="ver-date">12/24</span><span>全新「👤 免密碼簡易帳號登入＆雲端即時同步」取代舊版手動備份：① 徹底移除原本的 JSON 檔案匯出／匯入按鈕與彈窗；② 玩家僅需輸入自訂帳號名稱（2～24 字，免密碼）即可一鍵註冊或登入，所有個人進度（本尊職業、多角色每日清單、自訂以物易物、符文配裝＆已持有收集、技能特化、675 規劃、常用配方最愛與計時器）皆即時自動同步至 GitHub 專屬 <code>user-data</code> 分支之 <code>users/&lt;帳號&gt;.json</code>；③ 換手機或電腦開啟網站時自動比對並拉取最新雲端進度。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.2</span><span class="ver-date">12/24</span><span>「📖 雙向配方＆材料圖鑑」大擴充（262 → <strong>1,287 筆</strong>台服全開放生活製作配方）：① 補齊鍛造／木工／魔法工藝武器（266 筆）、重甲／輕甲／布衣防具（210 筆）與裝飾製作台家具箱（549 筆），並修復大盛宴等稀有度色標材料漏抓與泡水米／白飯／壯壯蘑菇汁液名稱斷鏈；② 「🔄 查材料：我這材料能做什麼？」全面升級為「直接使用（7 大分類）＋ 透過半成品多階延伸可做出的進階成品（如查牛奶立即帶出鮮奶油→蘋果鮮奶油蛋糕／奶油醬牛排等，輸入『奶油』自動對齊『鮮奶油』）」；③ 即時整合全 10 區 133 筆 NPC 以物易物收購（補上杜巴頓格莉娜收鮮奶油等全部 NPC），並在可換物成品上顯示「🔄 可換物」標記。</span></li>
@@ -4569,8 +4693,12 @@
     <!-- ===================================================== -->
     <!-- SECTION 2: 新手入門＆避坑                                -->
     <!-- ===================================================== -->
-    <section id="sec-newbie" class="section-panel">
-      <div class="card">
+    <section id="sec-newbie" class="section-panel" data-subtabs="true" data-default-sub="guide">
+      <div class="sub-tab-bar" role="tablist" aria-label="新手入門子分類">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="guide">🌱 成長路線＆避坑</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="alt675">🧭 副職 vs 分身＆675 模擬器</button>
+      </div>
+      <div class="card" data-sub-tab="guide" data-collapsible="collapsed">
         <h2>🌱 核心系統與職業機制</h2>
         <div class="info-grid">
           <div class="mini-card border-emerald">
@@ -4588,7 +4716,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-sub-tab="guide">
         <h2>🗺️ 階段成長路線（Lv.1 → Lv.65）</h2>
         <div class="roadmap">
           <div class="step-box">
@@ -4623,7 +4751,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-sub-tab="guide" data-collapsible="collapsed">
         <h2>🤝 雙人組隊職業配置建議</h2>
         <table>
           <thead>
@@ -4652,7 +4780,7 @@
         </div>
       </div>
 
-      <div class="card" id="subClassVsAltGuide">
+      <div class="card" id="subClassVsAltGuide" data-sub-tab="alt675">
         <h2>🧭 主等 65／職等 45 規劃：副職業 vs 分身</h2>
         <p class="lead"><strong>Lv.65</strong> 解鎖全部核心玩法、<strong>職等 45</strong> 可領取主要大師勳章（25/35/45/55/65）。以下為本尊修副職業與經營分身的機制比較：</p>
 
@@ -4749,7 +4877,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-sub-tab="guide">
         <h2>🚨 前期資源規劃注意事項（7 項重點）</h2>
         <div class="pitfall-list">
           <div class="pitfall-item">
@@ -4791,8 +4919,13 @@
     <!-- ===================================================== -->
     <!-- SECTION 1: 每日必做＆貨幣商店（預設首頁）                   -->
     <!-- ===================================================== -->
-    <section id="sec-daily" class="section-panel active">
-      <div class="card">
+    <section id="sec-daily" class="section-panel active" data-subtabs="true" data-default-sub="checklist">
+      <div class="sub-tab-bar" role="tablist" aria-label="每日必做子分類">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="checklist">✅ 每日＆多角清單</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="barter">🔄 全區以物易物總表（133 筆）</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="currency">💰 週幾本＆貨幣商店</button>
+      </div>
+      <div class="card" data-sub-tab="checklist">
         <h2>✅ 每日／每週例行清單</h2>
         <p class="lead">勾選紀錄自動儲存於本機瀏覽器。</p>
         <div class="callout tip" style="margin-bottom:12px;">
@@ -4871,7 +5004,7 @@
         </div>
       </div>
 
-      <div class="card" id="highCpBarterCard">
+      <div class="card" id="highCpBarterCard" data-sub-tab="barter">
         <h2>🔄 全區域所有 NPC「以物易物」互動總表（推薦星標＆自訂加入選做）</h2>
         <p class="lead" style="margin-bottom:10px;">收錄全 10 大地區所有 NPC 以物易物項目，高性價比項目已標示 <strong>★★ 必換</strong>／<strong>★ 推薦</strong> 星星提示；點擊每列右側 <strong>「＋ 加入選做」</strong> 即可自訂加入到上方「✨ 選做項目」（設定與每日打勾進度會自動保存在本機瀏覽器）。</p>
         <div id="barterCodexRoot"></div>
@@ -4880,7 +5013,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-sub-tab="currency">
         <h2>📆 週幾地下城「完整星期對照表」</h2>
         <table>
           <thead>
@@ -4918,7 +5051,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-sub-tab="currency">
         <h2>💰 6 大貨幣用途與來源</h2>
         <div class="info-grid">
           <div class="mini-card border-gold">
@@ -4954,7 +5087,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-sub-tab="currency">
         <h2>🛒 商店購買優先度對照表</h2>
         <table>
           <thead>
@@ -4998,19 +5131,15 @@
     <!-- ===================================================== -->
     <!-- SECTION 3: 老手進階＆深淵攻略（深層地下城・巴里深淵・團本）   -->
     <!-- ===================================================== -->
-    <section id="sec-veteran" class="section-panel">
-      <div class="vet-quick-bar" aria-label="老手進階章節快速跳轉">
-        <span class="vet-quick-lbl">🧭 快速定位：</span>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="raidGuideCard">⚔️ 兩大團本（4人白魅魔＆8人小格）</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="deepDungeonGuide">🗺️ 深層＆古墳速查</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="bariAbyssGuide">🔥 S1 巴里深淵＆三關機制</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="enchantCodexCard">✨ 附魔卷軸圖鑑</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="mysticDiceCard">🎲 秘術骰數值表</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="undeadTowerGuide">🗼 亡靈之塔</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="campSocialGuide">🏕️ 營火＆組隊寵物</button>
+    <section id="sec-veteran" class="section-panel" data-subtabs="true" data-default-sub="raid">
+      <div class="sub-tab-bar" role="tablist" aria-label="老手進階子分類">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="raid">⚔️ 兩大團本（白魅魔／小格）</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="abyss">🔥 巴里深淵＆亡靈塔</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="deep">🗺️ 深層＆古墳掉落</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="endgame">✨ 附魔・秘術骰・營火</button>
       </div>
 
-      <div class="card" id="raidGuideCard">
+      <div class="card" id="raidGuideCard" data-sub-tab="raid">
         <h2>⚔️ 團隊副本攻略：4 人「白魅魔」＆ 8 人「格里斯貝恩」<span class="card-hd-meta"><span class="ver-badge s1">台服 S1・2026/12 查核</span></span></h2>
         <p class="lead">兩座週常團本皆支援單人模式，高難度與團隊獎勵為核心終局資源來源。</p>
 
@@ -5165,7 +5294,7 @@
         </div>
       </div>
 
-      <div class="card" id="deepDungeonGuide">
+      <div class="card" id="deepDungeonGuide" data-sub-tab="deep">
         <h2>🗺️ 深層地下城＆古墳階段掉落對照表</h2>
         <p class="lead">入場消耗 <strong>魔族貢品 ×1</strong>（每 12 小時恢復 1 個、上限 10 個；挑戰失敗退還貢品）。</p>
 
@@ -5218,7 +5347,7 @@
         </div>
       </div>
 
-      <div class="card" id="bariAbyssGuide">
+      <div class="card" id="bariAbyssGuide" data-sub-tab="abyss">
         <h2>🔥 S1「巴里深淵」入場門檻、戰力需求與代幣規則</h2>
         <p class="lead">S1 核心週常深淵副本（主要產出 8★ 傳說符文與「深淵的魔石」），以機制配合為主。</p>
 
@@ -5255,7 +5384,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-sub-tab="abyss">
         <h2>💀 巴里深淵三關核心機制總表</h2>
 
         <div class="mini-card border-rose" style="margin-bottom: 12px;">
@@ -5289,7 +5418,7 @@
         </div>
       </div>
 
-      <div class="card" id="undeadTowerGuide">
+      <div class="card" id="undeadTowerGuide" data-sub-tab="abyss">
         <h2>🗼 亡靈之塔三關對策（Lv.65 解鎖・每日上限 5 次）</h2>
         <p class="lead">角色達 Lv.65 並完成支線任務「跟隨影子」後解鎖。</p>
         <div class="info-grid">
@@ -5312,7 +5441,7 @@
         </div>
       </div>
 
-      <div class="card" id="enchantCodexCard">
+      <div class="card" id="enchantCodexCard" data-sub-tab="endgame">
         <h2>✨ 附魔卷軸圖鑑（全 24 種・含 +1 / +2 增幅）<span class="card-hd-meta"><span class="ver-badge s1">S1 ★8 / S0 ★6・2026/12 查核</span></span></h2>
         <p class="lead">支援依部位（武器／防具／飾品／徽章）、賽季與增幅階段一鍵切換對照；亦可透過頁首「🔍 快搜」直接查詢。</p>
         <div id="enchantCodexRoot"></div>
@@ -5321,7 +5450,7 @@
         </div>
       </div>
 
-      <div class="card" id="mysticDiceCard">
+      <div class="card" id="mysticDiceCard" data-sub-tab="endgame">
         <h2>🎲 秘術骰階級數值對照表（1940～3983）＆ 開骰避坑規則<span class="card-hd-meta"><span class="ver-badge s1">台服 S1 現行</span><span class="ver-badge kr">含韓服 S2 預告</span></span></h2>
         <p class="lead">輸入該部位目前歷史最高數值，自動推算當前解鎖之秘術骰區間與升級門檻，開骰前必先確認遊戲內「內容物資訊」。</p>
         <div id="mysticDiceRoot"></div>
@@ -5330,7 +5459,7 @@
         </div>
       </div>
 
-      <div class="card" id="campSocialGuide">
+      <div class="card" id="campSocialGuide" data-sub-tab="endgame" data-collapsible="collapsed">
         <h2>🏕️ 營火、演奏、組隊與寵物坐騎小百科</h2>
         <div class="info-grid two-col">
           <div class="mini-card border-emerald">
@@ -5354,19 +5483,15 @@
     <!-- ===================================================== -->
     <!-- SECTION 4: 生活與掛機採集（獨立分區卡片＋材料速查器）         -->
     <!-- ===================================================== -->
-    <section id="sec-life" class="section-panel">
-      <div class="vet-quick-bar" aria-label="生活採集章節快速跳轉">
-        <span class="vet-quick-lbl">🧭 快速定位：</span>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeLookupCard">🔍 材料雙層下拉速查</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeChartCard">🗺️ 8大採集視覺圖表</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="lifePrepCard">🔧 工具與事前準備</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeAfkMethodsCard">🚀 5大掛機＆魚餌表</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeGoldenCard">✨ 黃金材料獨立專區</button>
-        <button type="button" class="mini-pill-btn" data-vet-scroll="lifeBasicsCard">🌿 生活與負重賺錢</button>
+    <section id="sec-life" class="section-panel" data-subtabs="true" data-default-sub="lookup">
+      <div class="sub-tab-bar" role="tablist" aria-label="生活採集子分類">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="lookup">🧭 材料速查＆採集圖表</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="afk">🚀 掛機採集＆魚餌</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="golden">✨ 黃金材料＆生活基礎</button>
       </div>
 
       <!-- Card 1: 2-Level Cascading Material Lookup -->
-      <div class="card" id="lifeLookupCard">
+      <div class="card" id="lifeLookupCard" data-sub-tab="lookup">
         <h2>🧭 採集材料速查器（11 大類・64 項分級節點）</h2>
         <p class="lead">依生活技能細分並按需求等級（Lv.1 ～ Lv.30）排序；選擇類別與項目或輸入關鍵字（支援搜等級如 <code>Lv.20</code>）即可檢視產物、工具、地點與追蹤方式。</p>
 
@@ -5388,14 +5513,14 @@
       </div>
 
       <!-- Card 2: Standalone Visual 8-Skill Tracking Chart -->
-      <div class="card" id="lifeChartCard">
+      <div class="card" id="lifeChartCard" data-sub-tab="lookup" data-collapsible="collapsed">
         <h2>🗺️ 8 大生活採集追蹤素材圖表</h2>
         <p class="lead">粉色框標示之素材存在於圖鑑材料箱，無需預先掉落即可直接追蹤。</p>
         <div id="gatherVisualChart" class="gt-chart-wrap" style="margin-bottom:0;"></div>
       </div>
 
       <!-- Card 3: Standalone Prep & Money-Saving Tool Tips -->
-      <div class="card" id="lifePrepCard">
+      <div class="card" id="lifePrepCard" data-sub-tab="afk">
         <h2>🔧 掛機採集事前準備與工具策略</h2>
         <div class="info-grid two-col">
           <div class="mini-card border-gold">
@@ -5426,7 +5551,7 @@
       </div>
 
       <!-- Card 4: Standalone Concise 5 AFK Methods + Fishing Bait Table -->
-      <div class="card" id="lifeAfkMethodsCard">
+      <div class="card" id="lifeAfkMethodsCard" data-sub-tab="afk">
         <h2>🚀 5 種長時間自動採集方式 ＆ 🎣 悠閒釣魚魚餌換算</h2>
         <p class="lead">直接點擊採集點上限為 10 次；依進度選用以下 5 種機制可延長自動採集時數：</p>
 
@@ -5516,7 +5641,7 @@
       </div>
 
       <!-- Card 5: Dedicated Standalone Golden Materials Card -->
-      <div class="card" id="lifeGoldenCard">
+      <div class="card" id="lifeGoldenCard" data-sub-tab="golden">
         <h2>✨ 黃金材料取得方式與全 14 種對照表</h2>
         <p class="lead">黃金材料主要用於開啟長時間自動採集追蹤；以下區分圖鑑直用來源與首次刷取建議：</p>
 
@@ -5649,7 +5774,7 @@
       </div>
 
       <!-- Card 6: Life 3-Step Basics + Weight & Auction House -->
-      <div class="card" id="lifeBasicsCard">
+      <div class="card" id="lifeBasicsCard" data-sub-tab="golden">
         <h2>🌿 生活流程（採集 → 加工 → 製作）＆ 🎒 負重減重／拍賣場心法</h2>
         <div class="info-grid" style="margin-bottom:12px;">
           <div class="mini-card border-emerald">
@@ -5695,7 +5820,7 @@
     <!-- ===================================================== -->
     <section id="sec-classes" class="section-panel">
       <!-- S1 System Overview -->
-      <div class="card">
+      <div class="card" data-collapsible="collapsed">
         <h2>⚔️ S1 第一賽季通用核心規則速覽</h2>
         <table>
           <thead>
@@ -5741,7 +5866,7 @@
       <div class="empty-state" id="emptyState">找不到符合條件的職業或符文，請嘗試其他關鍵字或切換職業系別。</div>
 
       <!-- Quick Selection Guide -->
-      <div class="card">
+      <div class="card" data-collapsible="collapsed">
         <h2>S1 玩家快速選職／副職雙修建議</h2>
         <table>
           <thead>
@@ -5771,25 +5896,23 @@
     <!-- ===================================================== -->
     <!-- SECTION 6: 符文屬性圖鑑 ＆ 10 槽自由配裝模擬器            -->
     <!-- ===================================================== -->
-    <section id="sec-runes" class="section-panel">
-      <div class="vet-quick-bar" aria-label="符文庫快速導覽">
-        <span style="font-size:0.78rem;font-weight:800;color:var(--text-muted);align-self:center;">🔮 符文庫快速跳轉：</span>
-        <a href="#runeReverseLookupCard" class="jump-btn" style="text-decoration:none;">🧭 符文適用職業反查</a>
-        <a href="#playstyleMatrixCard" class="jump-btn" style="text-decoration:none;">🎮 自動／半自動／手操流派</a>
-        <a href="#s0s1RuneDiff" class="jump-btn" style="text-decoration:none;">📘 S0 → S1 差異</a>
-        <a href="#runeAffixGuide" class="jump-btn" style="text-decoration:none;">✨ 符文詞條＆重設稜鏡推薦</a>
-        <a href="#runeSimulatorCard" class="jump-btn" style="text-decoration:none;">🧪 10 槽配裝模擬器</a>
-        <a href="#runeLibraryCard" class="jump-btn" style="text-decoration:none;">📖 622 顆符文圖鑑</a>
-        <button type="button" class="jump-btn" id="jumpEnchantsFromRunes">✨ 附魔／秘術骰查表 →</button>
+    <section id="sec-runes" class="section-panel" data-subtabs="true" data-default-sub="sim">
+      <div class="sub-tab-bar" role="tablist" aria-label="符文庫子分類">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="sim">🧪 10 槽配裝模擬器</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="library">📖 622 顆符文圖鑑</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="lookup">🧭 符文適用反查</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="matrix">🎮 20 職流派總覽（84 套）</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="affix">✨ 詞條＆S0→S1 規則</button>
+        <button type="button" class="sub-tab-extra-btn" id="jumpEnchantsFromRunes">✨ 附魔／秘術骰 →</button>
       </div>
 
-      <div class="card" id="runeReverseLookupCard">
+      <div class="card" id="runeReverseLookupCard" data-sub-tab="lookup">
         <h2>🧭 符文適用職業反查器（查這顆符文給誰用最好）<span class="card-hd-meta"><span class="ver-badge s1">台服 S1・622 顆全收錄</span></span></h2>
         <p class="lead">輸入打到的 8★／7★／6★ 符文名稱，即時反查哪些職業流派直接採用、同系列過渡適用或機制契合，並可一鍵裝入該職模擬器試配。</p>
         <div id="runeReverseLookupRoot"></div>
       </div>
 
-      <div class="card" id="s0s1RuneDiff">
+      <div class="card" id="s0s1RuneDiff" data-sub-tab="affix" data-collapsible="collapsed">
         <h2>📘 S0 → S1 符文系統差異對照</h2>
         <table style="margin-bottom: 12px;">
           <thead>
@@ -5844,7 +5967,7 @@
         </div>
       </div>
 
-      <div class="card" id="runeAffixGuide">
+      <div class="card" id="runeAffixGuide" data-sub-tab="affix">
         <h2>✨ 符文詞條推薦與「符文重設稜鏡」指南</h2>
         <p class="lead">高階符文（史詩 5★／傳說 6★・8★）固定附帶 <strong>3 條能力詞條（1 固定＋2 隨機）</strong>；重設需消耗<strong>符文重設稜鏡</strong>，同顆符文的 2 條隨機詞條不會重複。</p>
 
@@ -5930,7 +6053,7 @@
         </div>
       </div>
 
-      <div class="card" id="playstyleMatrixCard">
+      <div class="card" id="playstyleMatrixCard" data-sub-tab="matrix">
         <h2>🎮 全 20 職「🤖 全自動 ／ ⚙️ 半自動 ／ 🎯 純手操」符文流派總覽（84 套）<span class="card-hd-meta"><span class="ver-badge s1">全職 4～5 套・點擊直載模擬器</span></span></h2>
         <p class="lead">依操作習慣快速挑職業與符文配法！已收錄全自動輪椅掛機、平民 8★ 無神話、半自動續航與神話「永恆」消除缺陷極限手操流；點擊下方任一流派立即帶入 10 槽配裝模擬器。</p>
         <div class="info-grid" style="margin-bottom:12px;">
@@ -5950,7 +6073,7 @@
         <div id="playstyleMatrixRoot"></div>
       </div>
 
-      <div class="card" id="runeSimulatorCard">
+      <div class="card" id="runeSimulatorCard" data-sub-tab="sim">
         <h2>🧪 10 槽符文配裝模擬器（<span class="rune-s8-mythic-txt">8★金神話</span>／<span class="rune-s8-legend-txt">8★橘傳說</span> ＆ <span class="rune-s6-legend-txt">6★白傳說</span>）</h2>
         <p class="lead">選擇職業並套用推薦配置即可即時計算能力值；點擊槽位「🔍 替代」或空槽「＋ 選…」可於原位開啟替代篩選面板。</p>
 
@@ -5997,7 +6120,7 @@
         </div>
       </div>
 
-      <div class="card" id="runeLibraryCard">
+      <div class="card" id="runeLibraryCard" data-sub-tab="library">
         <h2>📖 全量 8★・7★・6★ 符文圖鑑（共 622 顆）</h2>
         <input type="text" id="runeSearchInput" class="search-box" placeholder="🔍 搜尋符文名稱或效果（例：冷卻、暴擊、追擊、束縛、地獄、解決者）..." aria-label="搜尋符文名稱或效果" />
 
@@ -6056,15 +6179,14 @@
     <!-- ===================================================== -->
     <!-- SECTION 7: 雙向配方＆材料圖鑑 ＋ 料理採購 ＋ 任務佈告欄      -->
     <!-- ===================================================== -->
-    <section id="sec-codex" class="section-panel">
-      <div class="vet-quick-bar" aria-label="配方與採購工具快速跳轉">
-        <span class="vet-quick-lbl">📖 快速定位：</span>
-        <a href="#craftingCodexCard" class="mini-pill-btn" style="text-decoration:none;">📦 雙向配方＆耗時堆疊</a>
-        <a href="#cookingPlannerCard" class="mini-pill-btn" style="text-decoration:none;">🍳 料理 NPC 採購分單</a>
-        <a href="#missionBoardCard" class="mini-pill-btn" style="text-decoration:none;">📋 每週任務佈告欄備料</a>
+    <section id="sec-codex" class="section-panel" data-subtabs="true" data-default-sub="recipes">
+      <div class="sub-tab-bar" role="tablist" aria-label="配方與採購子分類">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="recipes">📦 雙向配方圖鑑（1,287 筆）</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="cooking">🍳 料理 NPC 採購分單</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="mission">📋 每週任務佈告欄</button>
       </div>
 
-      <div class="card" id="craftingCodexCard">
+      <div class="card" id="craftingCodexCard" data-sub-tab="recipes">
         <h2>📖 雙向配方＆材料圖鑑（1,287 筆）<span class="card-hd-meta"><span class="ver-badge s1">全 7 大分類・多階材料反查＆全區換物連動</span></span></h2>
         <p class="lead">完整收錄加工、料理、製藥、工具道具、武器製作、防具製作與裝飾家具共 1,287 筆台服配方；支援查成品展開底層原料與加工耗時堆疊，以及查材料列出「直接可做＋透過半成品延伸可做成品＋全 10 區以物易物」。</p>
         <div id="craftingCodexRoot"></div>
@@ -6073,7 +6195,7 @@
         </div>
       </div>
 
-      <div class="card" id="cookingPlannerCard">
+      <div class="card" id="cookingPlannerCard" data-sub-tab="cooking">
         <h2>🍳 料理 NPC 採購分單規劃器（1～6 角色）<span class="card-hd-meta"><span class="ver-badge s1">週限購 30/NPC 自動拆單</span></span></h2>
         <p class="lead">挑選欲製作的料理與角色數，自動拆出各城鎮 NPC 週限購採購單（含金幣總計與 7,000 生活分數項目標記）、前置半成品與自採原料。</p>
         <div id="cookingPlannerRoot"></div>
@@ -6082,7 +6204,7 @@
         </div>
       </div>
 
-      <div class="card" id="missionBoardCard">
+      <div class="card" id="missionBoardCard" data-sub-tab="mission">
         <h2>📋 每週任務佈告欄備料＆獎勵彙整器（1～6 角色）<span class="card-hd-meta"><span class="ver-badge s1">每角 117 卷軸完整試算</span></span></h2>
         <p class="lead">一鍵依角色數倍率展開每週佈告欄全部採集原物料、16 項加工細項，以及可獲得之生活經驗、角色經驗、金幣與各區材料箱總計。</p>
         <div id="missionBoardRoot"></div>
@@ -6095,16 +6217,13 @@
     <!-- ===================================================== -->
     <!-- SECTION 8: 全 20 職技能特化（Lv.30）＆ 接技 ＋ 10 部位輔助器 -->
     <!-- ===================================================== -->
-    <section id="sec-spec" class="section-panel">
-      <div class="vet-quick-bar" aria-label="技能特化快速跳轉">
-        <span style="font-size:0.78rem;font-weight:800;color:var(--text-muted);align-self:center;">🎯 快速跳轉：</span>
-        <a href="#specRulesCard" class="jump-btn" style="text-decoration:none;">📘 Lv.30 特化規則</a>
-        <a href="#specClassGuideCard" class="jump-btn" style="text-decoration:none;">⚔️ 單職推薦＆接技</a>
-        <a href="#specOptimizerCard" class="jump-btn" style="text-decoration:none;">🧮 10 部位特化輔助器</a>
-        <a href="#specAllTableCard" class="jump-btn" style="text-decoration:none;">📋 全 20 職總表</a>
+    <section id="sec-spec" class="section-panel" data-subtabs="true" data-default-sub="guide" data-active-sub="guide">
+      <div class="sub-tab-bar" role="tablist" aria-label="技能特化子分類">
+        <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="guide">⚔️ 單職特化＆10 部位輔助器</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="table">📋 全 20 職 S1／S2 總表</button>
       </div>
 
-      <div class="card" id="specRulesCard">
+      <div class="card" id="specRulesCard" data-collapsible="collapsed">
         <h2>📘 技能特化（Lv.30）與 10 部位裝備核心規則<span class="card-hd-meta"><span class="ver-badge s1">已汰除 S0 舊組合</span><span class="ver-badge kr">台版 S1／韓版 S1／未來 S2</span></span></h2>
         <div class="info-grid">
           <div class="mini-card border-gold">
@@ -6126,7 +6245,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v11.1</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.0</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
