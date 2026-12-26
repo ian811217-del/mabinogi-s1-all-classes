@@ -4317,6 +4317,166 @@
       .modal-footer { padding: 8px 10px; }
       .modal-nav-btn { font-size: 0.78rem; padding: 6px 9px; }
     }
+
+    /* v11.1 技能特化 ↔ 符文流派 雙向連動與配置建議面板 */
+    .sp-link-toast {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--text-main);
+      font-size: 0.82rem;
+    }
+    .sp-rune-link-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--bg-inner);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+    }
+    .sp-rune-link-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sp-rune-link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sp-rl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sp-rl-card.best {
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.25);
+    }
+    .sp-rl-card.tier-6 {
+      border-style: dashed;
+    }
+    .sp-rl-tier {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .sp-rl-tier.t8 { background: rgba(251, 146, 60, 0.18); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.45); }
+    .sp-rl-tier.t6 { background: rgba(226, 232, 240, 0.14); color: var(--text-main); border: 1px solid rgba(226, 232, 240, 0.38); }
+    .sp-rl-fit {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+    .sp-rl-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+    .sp-rl-runes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .sp-rl-chip {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+    }
+    .sp-rl-chip.core {
+      color: var(--accent-gold);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    .sp-rl-chip.hit {
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.48);
+      font-weight: 700;
+    }
+    .sp-rl-advice {
+      font-size: 0.79rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .sp-rl-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-rl-stat {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      flex: 1 1 130px;
+    }
+    .sp-rl-apply-btn {
+      min-height: 32px !important;
+      padding: 4px 10px !important;
+      font-size: 0.77rem !important;
+    }
+
+    .sim-spec-link-box {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-left: 3px solid var(--accent-cyan);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+    .sim-spec-link-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sim-spec-link-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .sim-spec-sync-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--accent-emerald);
+    }
+    @media (max-width: 720px) {
+      .sp-rune-link-grid { grid-template-columns: 1fr; }
+    }
   </style>
   <link rel="stylesheet" href="./themes.css" />
   <script>
@@ -4338,7 +4498,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v11.0</span>
+          <span class="ver-pill latest">v11.1</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
@@ -4357,11 +4517,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v11.0</strong> (12/25) 全 20 職符文流派大擴充（43 → 84 套！）：補齊冰霜／大劍／修道士等「🤖 全自動輪椅流」、「⚙️ 半自動續航流」與「🎯 純手操永恆無缺陷核爆流」並新增全職操作適配總覽</span>
+          <span class="ver-log-summary">📜 <strong>v11.1</strong> (12/27) 技能特化 ↔ 符文流派雙向即時連動與對應配置建議：特化頁自動配對 84 套流派一鍵帶入模擬器，模擬器與職業彈窗即時反推對應 Lv.30 特化</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v11.0</span><span class="ver-date">12/25</span><span>全 20 職業符文流派翻倍升級（43 → <strong>84 套</strong>全驗證配置）：① 每職均擴充至 4～5 套完整 10 槽流派，完整收錄 <strong>🤖 全自動輪椅掛機流（33 套）</strong>（含冰霜「極光聖域永動法坦／結晶冰凍追擊」、大劍「迴盪震怒吸血輪椅／平民無神話反擊」、修道士「無限聖域不死坦補」、戰士「聖域霸氣不動坦」、暗黑術士「節制吸血全自動」、盜賊「無限毒蛇吸血流」等）、<strong>⚙️ 半自動續航流（28 套）</strong> 與 <strong>🎯 純手操＆永恆無缺陷神話畢業流（23 套）</strong>；② 符文庫新增「🎮 全 20 職操作模式流派總覽」支援依全自動／半自動／純手操／永恆無缺陷篩選並一鍵帶入 10 槽模擬器；③ 配裝模擬器、職業詳情彈窗與符文反查器全面同步 84 套流派與操作模式建議。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v11.1</span><span class="ver-date">12/27</span><span>「🎯 技能特化＆接技」與「🔮 符文流派＆10 槽配裝模擬器」全面雙向連動：① 技能特化頁依目前所選主力 3 招（支援 S1／S2 推薦與自訂 3 招）即時比對該職全部符文流派飾品契合度，顯示武器／徽章／飾品命中標記、專屬配置建議與「🧪 一鍵帶入配裝器」；② 10 槽配裝模擬器（含 84 套預設與手動自配）與職業深度彈窗即時反推對應 Lv.30 特化組合、10 部位分配建議與起手連段，一鍵跳轉即自動完成 10 部位最佳化演算。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v11.0</span><span class="ver-date">12/25</span><span>全 20 職業符文流派翻倍升級（43 → <strong>84 套</strong>全驗證配置）：① 每職均擴充至 4～5 套完整 10 槽流派，完整收錄 <strong>🤖 全自動輪椅掛機流（33 套）</strong>（含冰霜「極光聖域永動法坦／結晶冰凍追擊」、大劍「迴盪震怒吸血輪椅／平民無神話反擊」、修道士「無限聖域不死坦補」、戰士「聖域霸氣不動坦」、暗黑術士「節制吸血全自動」、盜賊「無限毒蛇吸血流」等）、<strong>⚙️ 半自動續航流（28 套）</strong> 與 <strong>🎯 純手操＆永恆無缺陷神話畢業流（23 套）</strong>；② 符文庫新增「🎮 全 20 職操作模式流派總覽」支援依全自動／半自動／純手操／永恆無缺陷篩選並一鍵帶入 10 槽模擬器；③ 配裝模擬器、職業詳情彈窗與符文反查器全面同步 84 套流派與操作模式建議。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.3</span><span class="ver-date">12/24</span><span>全新「👤 免密碼簡易帳號登入＆雲端即時同步」取代舊版手動備份：① 徹底移除原本的 JSON 檔案匯出／匯入按鈕與彈窗；② 玩家僅需輸入自訂帳號名稱（2～24 字，免密碼）即可一鍵註冊或登入，所有個人進度（本尊職業、多角色每日清單、自訂以物易物、符文配裝＆已持有收集、技能特化、675 規劃、常用配方最愛與計時器）皆即時自動同步至 GitHub 專屬 <code>user-data</code> 分支之 <code>users/&lt;帳號&gt;.json</code>；③ 換手機或電腦開啟網站時自動比對並拉取最新雲端進度。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.2</span><span class="ver-date">12/24</span><span>「📖 雙向配方＆材料圖鑑」大擴充（262 → <strong>1,287 筆</strong>台服全開放生活製作配方）：① 補齊鍛造／木工／魔法工藝武器（266 筆）、重甲／輕甲／布衣防具（210 筆）與裝飾製作台家具箱（549 筆），並修復大盛宴等稀有度色標材料漏抓與泡水米／白飯／壯壯蘑菇汁液名稱斷鏈；② 「🔄 查材料：我這材料能做什麼？」全面升級為「直接使用（7 大分類）＋ 透過半成品多階延伸可做出的進階成品（如查牛奶立即帶出鮮奶油→蘋果鮮奶油蛋糕／奶油醬牛排等，輸入『奶油』自動對齊『鮮奶油』）」；③ 即時整合全 10 區 133 筆 NPC 以物易物收購（補上杜巴頓格莉娜收鮮奶油等全部 NPC），並在可換物成品上顯示「🔄 可換物」標記。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.1</span><span class="ver-date">12/24</span><span>「🎯 技能特化＆接技」全 20 職版本大校對（參考台版 S1 8★ 飾品、韓服 S1 技改與 ErinnData 韓服 S2 實測速查表）：① 徹底移除 5 筆過時 S0 舊組合（戰士 1-2-4、大劍 1-2-5、劍術士 3-4-5、弓手 1-3-5、吟遊詩人 2-3-4），並自動遷移舊快取至最新 S1 主流；② 每個推薦組合標示「🇹🇼 台版 S1／🇰🇷 韓版 S1／🚀 未來 S2／✨ S1→S2 保值」版本標籤、S1→S2 演進摘要與對應飾品；③ 全 20 職總表改版為三時代對照欄（台版 S1／韓版 S1／未來 S2），支援版本篩選與點擊組合膠囊直接跳轉模擬。</span></li>
@@ -5802,6 +5963,7 @@
 
         <div id="simAffixHint" class="sim-affix-hint" style="display:none;"></div>
         <div id="simActiveBuildNote" class="sim-build-note" style="display:none;"></div>
+        <div id="simSpecLinkBox" class="sim-spec-link-box" style="display:none;"></div>
 
         <div class="slot-groups" id="simSlots"></div>
 
@@ -5964,7 +6126,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v11.0</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v11.1</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
@@ -6635,6 +6797,12 @@
         '</div>';
       };
 
+      const modalSpecMatch = (window.MABI_SPEC_BUILD_LINK && typeof window.MABI_SPEC_BUILD_LINK.findSpecForLoadout === 'function')
+        ? window.MABI_SPEC_BUILD_LINK.findSpecForLoadout(cls.id, allEquipped, b)
+        : null;
+      const modalSpecNums = modalSpecMatch ? modalSpecMatch.best.preset.nums : null;
+      const modalSpecLabel = modalSpecMatch ? modalSpecMatch.best.preset.label : '';
+
       return '<div class="modal-section" id="modalBuildSection">' +
         '<h3>🎯 推薦流派＆ 10 槽配裝（含 <span class="rune-s8-mythic-txt">8★金神話</span>／<span class="rune-s8-legend-txt">8★橘傳說</span> ＆ <span class="rune-s6-legend-txt">6★白傳說過渡</span>）</h3>' +
         switcherHtml +
@@ -6642,7 +6810,7 @@
           '<div><strong style="color:var(--text-main);font-size:0.96rem;">' + escapeHtml(b.title) + '</strong> <span class="ps-badge ' + activePm.cls + '">' + activePm.label + '</span> <span class="hl-gold" style="font-size:0.84rem;">' + escapeHtml(b.rating) + '</span> <span class="r-tag">' + escapeHtml(b.styleTag) + '</span></div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
             '<button type="button" class="sim-btn primary" id="modalLoadToSim" style="min-height:34px;padding:5px 11px;font-size:0.79rem;">🧪 帶入配裝器自由微調 →</button>' +
-            '<button type="button" class="sim-btn" id="modalOpenSpec" style="min-height:34px;padding:5px 11px;font-size:0.79rem;">🎯 特化 Lv.30 ＆ 接技 →</button>' +
+            '<button type="button" class="sim-btn" id="modalOpenSpec" data-mspec-nums="' + (modalSpecNums ? modalSpecNums.join(',') : '') + '" data-mspec-title="' + escapeHtml(b.title) + '" style="min-height:34px;padding:5px 11px;font-size:0.79rem;">🎯 套用對應特化' + (modalSpecNums ? '（' + modalSpecNums.join('-') + '）' : '') + ' →</button>' +
           '</div>' +
         '</div>' +
         '<div class="rune-slot-grid">' +
@@ -6665,6 +6833,7 @@
           '<div class="special-effects-box">' + specHtml + '</div>' +
         '</div>' +
         '<div class="callout" style="margin-top:10px;">' +
+          (modalSpecMatch ? '<strong>🎯 對應 Lv.30 特化建議：</strong><span class="hl-cyan" style="font-weight:800;">' + escapeHtml(modalSpecLabel) + '</span> — ' + escapeHtml(modalSpecMatch.reason) + '<br>' : '') +
           (b.playstyleNote ? '<strong>操作模式（' + activePm.label + '）：</strong>' + escapeHtml(b.playstyleNote) + '<br>' : '') +
           '<strong>屬性優先：</strong>' + escapeHtml(b.statPriority) + '<br>' +
           '<strong>裝備升級建議：</strong>' + escapeHtml(b.upgradeNote) + '<br>' +
@@ -6699,9 +6868,12 @@
       const specBtn = document.getElementById('modalOpenSpec');
       if (specBtn) {
         specBtn.addEventListener('click', () => {
+          const rawNums = specBtn.getAttribute('data-mspec-nums') || '';
+          const parsedNums = rawNums ? rawNums.split(',').map(Number).filter(Boolean) : null;
+          const bTitle = specBtn.getAttribute('data-mspec-title') || '';
           closeClassModal(false);
           if (typeof window.MABI_OPEN_SKILL_SPEC === 'function') {
-            window.MABI_OPEN_SKILL_SPEC(cls.id);
+            window.MABI_OPEN_SKILL_SPEC(cls.id, parsedNums && parsedNums.length === 3 ? parsedNums : null, bTitle);
           }
         });
       }
@@ -7883,6 +8055,61 @@
       const { pillsHtml, specHtml } = renderStatSummaryHtml(statRes, simStatMode);
       simStatGrid.innerHTML = pillsHtml;
       simSpecialList.innerHTML = specHtml;
+
+      // 雙向連動：依目前 10 槽已裝備符文（含預設流派或手動微調）即時顯示對應 Lv.30 技能特化＆配置建議
+      const simSpecBox = document.getElementById('simSpecLinkBox');
+      if (simSpecBox && window.MABI_SPEC_BUILD_LINK && typeof window.MABI_SPEC_BUILD_LINK.findSpecForLoadout === 'function') {
+        const match = window.MABI_SPEC_BUILD_LINK.findSpecForLoadout(simClassId, equippedObjs, activeBuild);
+        if (match && match.best) {
+          const bp = match.best.preset;
+          const ap = match.alt ? match.alt.preset : null;
+          const srcLabel = activeBuild ? activeBuild.title : ('自訂 10 槽（' + match.spec.name + '）');
+          const eraHtml = typeof window.MABI_SPEC_BUILD_LINK.renderSeasonBadges === 'function'
+            ? window.MABI_SPEC_BUILD_LINK.renderSeasonBadges(bp.seasons, true)
+            : '';
+          const syncTagHtml = (window.__mabiSimFromSpec && window.__mabiSimFromSpec.cid === simClassId)
+            ? '<span class="sim-spec-sync-tag">🔗 已由技能特化 ' + escapeHtml(window.__mabiSimFromSpec.nums.join('-')) + ' 連動帶入</span>'
+            : '';
+          const openerTxt = Array.isArray(bp.opener) ? bp.opener.join(' → ') : '';
+          const customBtnHtml = match.isCustom3Distinct
+            ? '<button type="button" class="mini-pill-btn" data-sim-go-spec="' + match.uniqueAccNums.join(',') + '" data-sim-go-src="' + escapeHtml(srcLabel) + '">✨ 改依目前 3 飾品（' + match.uniqueAccNums.join('-') + '）特化 →</button>'
+            : '';
+          const altBtnHtml = (ap && ap.nums.join('-') !== bp.nums.join('-'))
+            ? '<button type="button" class="mini-pill-btn" data-sim-go-spec="' + ap.nums.join(',') + '" data-sim-go-src="' + escapeHtml(srcLabel) + '">🔄 改套變體 ' + escapeHtml(ap.nums.join('-')) + '（' + escapeHtml(ap.label.replace(/^[0-9-]+\s*/, '')) + '）</button>'
+            : '';
+
+          simSpecBox.style.display = 'block';
+          simSpecBox.innerHTML =
+            '<div class="sim-spec-link-top">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+                '<strong style="color:var(--accent-cyan);">🎯 對應技能特化（Lv.30）建議：' + escapeHtml(bp.label) + '</strong>' +
+                eraHtml +
+                syncTagHtml +
+              '</div>' +
+            '</div>' +
+            '<div><strong>配對解析：</strong>' + escapeHtml(match.reason) + '</div>' +
+            '<div><strong>' + escapeHtml(match.optModeAdvice) + '</strong></div>' +
+            (openerTxt ? '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"><strong>實戰起手：</strong>' + escapeHtml(openerTxt) + '</div>' : '') +
+            '<div class="sim-spec-link-actions">' +
+              '<button type="button" class="sim-btn primary" style="min-height:32px;padding:4px 11px;font-size:0.78rem;" data-sim-go-spec="' + bp.nums.join(',') + '" data-sim-go-src="' + escapeHtml(srcLabel) + '">🎯 一鍵帶入 ' + escapeHtml(bp.nums.join('-')) + ' 至 10 部位特化輔助器 →</button>' +
+              customBtnHtml +
+              altBtnHtml +
+            '</div>';
+
+          simSpecBox.querySelectorAll('[data-sim-go-spec]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const nums = (btn.getAttribute('data-sim-go-spec') || '').split(',').map(Number).filter(Boolean);
+              const src = btn.getAttribute('data-sim-go-src') || '';
+              if (typeof window.MABI_OPEN_SKILL_SPEC === 'function') {
+                window.MABI_OPEN_SKILL_SPEC(simClassId, nums.length === 3 ? nums : null, src);
+              }
+            });
+          });
+        } else {
+          simSpecBox.style.display = 'none';
+        }
+      }
+
       if (altPanelOpen) renderAltPanel(false);
     }
 
@@ -8153,10 +8380,22 @@
       renderRuneLibrary();
     });
 
-    // Global bridges for Rune Reverse Lookup <-> Simulator & Class Modal
+    // Global bridges for Rune Reverse Lookup / Skill Spec <-> Simulator & Class Modal
     window.MABI_OPEN_CLASS_BY_ID = function (cid) {
       const idx = classList.findIndex(c => c.id === cid);
       if (idx >= 0) openClassModal(idx, false);
+    };
+
+    window.MABI_OPEN_SIM_WITH_BUILD = function (cid, buildIdx, fromSpecNums) {
+      if (!classList.some(c => c.id === cid)) return;
+      window.__mabiSimFromSpec = (Array.isArray(fromSpecNums) && fromSpecNums.length === 3)
+        ? { cid, nums: fromSpecNums.slice() }
+        : null;
+      switchSection('runes', true, true);
+      selectSimClass(cid, false);
+      applyBuildPresetToSim(cid, Number(buildIdx) || 0);
+      const simCard = document.getElementById('runeSimulatorCard');
+      if (simCard) simCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     window.MABI_EQUIP_RUNE_TO_CLASS_SIM = function (cid, runeId) {

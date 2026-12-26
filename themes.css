@@ -1571,3 +1571,64 @@ html[data-theme="obsidian"] .ps-badge.auto {
   background: rgba(16, 185, 129, 0.22) !important;
   border-color: rgba(110, 231, 183, 0.52) !important;
 }
+
+/* v11.1 bidirectional spec <-> rune-build link panel contrast overrides */
+html[data-theme="parchment"] .sp-link-toast {
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+  color: #0c4a6e !important;
+}
+html[data-theme="parchment"] .sp-rune-link-box {
+  background: #faf3e5 !important;
+  border-color: #d97706 !important;
+}
+html[data-theme="parchment"] .sp-rl-card {
+  background: #fffdf8 !important;
+  border-color: #c8b69b !important;
+}
+html[data-theme="parchment"] .sp-rl-card.best {
+  border-color: #b45309 !important;
+}
+html[data-theme="parchment"] .sp-rl-tier.t8 {
+  background: #ffedd5 !important;
+  color: #9a3412 !important;
+  border-color: #ea580c !important;
+}
+html[data-theme="parchment"] .sp-rl-tier.t6 {
+  background: #e7dfd1 !important;
+  color: #2f251d !important;
+  border-color: #8c7a64 !important;
+}
+html[data-theme="parchment"] .sp-rl-fit {
+  color: #065f46 !important;
+}
+html[data-theme="parchment"] .sp-rl-chip {
+  background: #f5ebd8 !important;
+  border-color: #c8b69b !important;
+  color: #3f3328 !important;
+}
+html[data-theme="parchment"] .sp-rl-chip.core {
+  background: #fef3c7 !important;
+  border-color: #b45309 !important;
+  color: #7c3f00 !important;
+}
+html[data-theme="parchment"] .sp-rl-chip.hit {
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+  color: #065f46 !important;
+}
+html[data-theme="parchment"] .sim-spec-link-box {
+  background: #f5f9fc !important;
+  border-color: #0284c7 !important;
+  color: #2f251d !important;
+}
+html[data-theme="parchment"] .sim-spec-sync-tag {
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+  color: #065f46 !important;
+}
+html[data-theme="obsidian"] .sp-rl-fit,
+html[data-theme="obsidian"] .sp-rl-chip.hit,
+html[data-theme="obsidian"] .sim-spec-sync-tag {
+  color: #6ee7b7 !important;
+}

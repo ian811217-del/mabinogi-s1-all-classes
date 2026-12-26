@@ -863,6 +863,221 @@
     return getAllPresets(spec).some(p => isCrossSeasonKeep(p.seasons));
   }
 
+  // ==================== 技能特化 ↔ 符文流派 雙向配對與配置建議引擎 ====================
+  const PS_BADGE_META = {
+    auto:   { icon: '🤖', label: '🤖 全自動', cls: 'auto' },
+    semi:   { icon: '⚙️', label: '⚙️ 半自動', cls: 'semi' },
+    manual: { icon: '🎯', label: '🎯 純手操', cls: 'manual' }
+  };
+
+  let _runeIdxCache = null;
+  function getRuneIndex() {
+    const runes = Array.isArray(window.MABI_RUNES) ? window.MABI_RUNES : [];
+    if (_runeIdxCache && _runeIdxCache.count === runes.length) return _runeIdxCache;
+    const byId = {};
+    const slotByJobBase = {};
+    runes.forEach(r => {
+      byId[r.id] = r;
+      if (r.slot === 'accessory' && r.skillSlot) {
+        const m = String(r.skillSlot).match(/(\d)/);
+        if (m) {
+          const base = String(r.name || '').replace(/\+$/, '');
+          slotByJobBase[(r.jobId || 'ALL') + '::' + base] = Number(m[1]);
+        }
+      }
+    });
+    _runeIdxCache = { count: runes.length, byId, slotByJobBase };
+    return _runeIdxCache;
+  }
+
+  function getAccSkillNum(r, spec) {
+    if (!r) return null;
+    if (r.skillSlot) {
+      const m = String(r.skillSlot).match(/(\d)/);
+      if (m) return Number(m[1]);
+    }
+    const idx = getRuneIndex();
+    const base = String(r.name || '').replace(/\+$/, '');
+    const key = (r.jobId || (spec ? spec.id : 'ALL')) + '::' + base;
+    if (idx.slotByJobBase[key]) return idx.slotByJobBase[key];
+    if (spec && Array.isArray(spec.skills)) {
+      const hit = spec.skills.find(sk => sk.name.includes(base));
+      if (hit) return hit.num;
+    }
+    return null;
+  }
+
+  function scoreSpecBuildPair(spec, targetNums, presetRunesTxt, build, isPrimaryPreset) {
+    const idx = getRuneIndex();
+    const nums = Array.isArray(targetNums) ? targetNums : [];
+    const accObjs = (build.accessoryIds || []).map(id => idx.byId[id]).filter(Boolean);
+    const accDetails = accObjs.map(r => ({
+      rune: r,
+      num: getAccSkillNum(r, spec),
+      baseName: String(r.name || '').replace(/\+$/, '')
+    }));
+    const accNums = accDetails.map(d => d.num).filter(Boolean);
+    const matchedSkillNums = nums.filter(n => accNums.includes(n));
+    const missingSkillNums = nums.filter(n => n !== 6 && !accNums.includes(n));
+
+    let runeNameHits = 0;
+    const pRunes = String(presetRunesTxt || '');
+    if (pRunes) {
+      accDetails.forEach(d => {
+        if (d.baseName.length >= 2 && pRunes.includes(d.baseName)) runeNameHits++;
+      });
+    }
+
+    const hasUlt = nums.includes(6);
+    const bTxt = (build.title || '') + ' ' + (build.styleTag || '') + ' ' + (build.bossTip || '') + ' ' + (build.upgradeNote || '');
+    const ultBonus = hasUlt && /絕招|覺醒|核爆|爆發|短軸|終極/.test(bTxt) ? 1.5 : 0;
+    const tierBonus = build.tier === 8 ? 1.5 : 0;
+    const score = matchedSkillNums.length * 10 + runeNameHits * 6 + ultBonus + tierBonus + (isPrimaryPreset ? 0.4 : 0);
+
+    return {
+      score,
+      overlap: matchedSkillNums.length,
+      runeNameHits,
+      accDetails,
+      accNums,
+      matchedSkillNums,
+      missingSkillNums,
+      hasUlt
+    };
+  }
+
+  function findBuildsForSpec(cid, targetNums) {
+    const spec = SPEC_BY_ID[cid];
+    const buildsMap = window.MABI_BUILDS || {};
+    const bList = Array.isArray(buildsMap[cid]) ? buildsMap[cid] : [];
+    if (!spec || !bList.length) return [];
+
+    const idx = getRuneIndex();
+    const nums = Array.isArray(targetNums) && targetNums.length ? targetNums.slice() : spec.primary.slice();
+    const presets = getAllPresets(spec);
+    const exactPreset = presets.find(p => p.nums.join('-') === nums.join('-')) || null;
+    const presetRunesTxt = exactPreset ? (exactPreset.runes || '') : '';
+
+    const scored = bList.map((b, bi) => {
+      const s = scoreSpecBuildPair(spec, nums, presetRunesTxt, b, !!(exactPreset && exactPreset.isPrimary));
+      const wRune = idx.byId[b.weaponId] || null;
+      const eRune = idx.byId[b.emblemId] || null;
+      const aRunes = (b.armorIds || []).map(id => idx.byId[id]).filter(Boolean);
+
+      // 產生精準對應配置建議
+      let fitBadge = '';
+      let advice = '';
+      if (s.overlap === 3) {
+        fitBadge = '🏆 完美契合（3/3 飾品全命中）';
+        advice = '3 顆飾品與目前特化技（' + nums.join('-') + '）完全重疊，標準裝直接套用 30/30/30 即可吃滿全套改造倍率。';
+      } else if (s.overlap === 2 && s.hasUlt) {
+        fitBadge = '🏆 高度契合（2 飾品＋6 號絕招）';
+        advice = '飾品鎖定主力技 ' + s.matchedSkillNums.join('、') + ' 號，第 3 格特化拉滿 6 號絕招配合覺醒窗口打出峰值爆發。';
+      } else if (s.overlap >= 2) {
+        const missTxt = s.missingSkillNums.length ? '；若堅持特化技 ' + s.missingSkillNums.join('、') + '，進模擬器可微調對應飾品槽' : '';
+        fitBadge = '✨ 高契合（命中 ' + s.overlap + '/3 主力技）';
+        advice = '主力飾品覆蓋 ' + s.matchedSkillNums.join('、') + ' 號技（' + (b.styleTag || '') + '）' + missTxt + '。';
+      } else if (b.tier === 6) {
+        fitBadge = '📦 ★6 白字過渡方案';
+        advice = '尚未湊齊 8★ 畢業符文前可先用此套 6★ 白字過渡，裝備特化直接按 ' + nums.join('-') + ' 提早鋪路免重洗。';
+      } else {
+        fitBadge = '🔄 備選流派參考';
+        advice = '此流派飾品偏向技 ' + (s.accNums.join('、') || '通用') + '；若套用此流派，建議同步切回其對應特化組合。';
+      }
+
+      return {
+        buildIdx: bi,
+        build: b,
+        wRune,
+        eRune,
+        aRunes,
+        ...s,
+        fitBadge,
+        advice
+      };
+    });
+
+    // 排序：★8 依契合度分數高到低，★6 過渡排在最後（保留清晰對照）
+    scored.sort((a, b) => {
+      const aSix = a.build.tier === 6 ? 1 : 0;
+      const bSix = b.build.tier === 6 ? 1 : 0;
+      if (aSix !== bSix) return aSix - bSix;
+      return (b.score - a.score) || (a.buildIdx - b.buildIdx);
+    });
+    return scored;
+  }
+
+  function findSpecForLoadout(cid, equippedObjs, activeBuildObj) {
+    const spec = SPEC_BY_ID[cid];
+    if (!spec) return null;
+    const presets = getAllPresets(spec);
+    const list = Array.isArray(equippedObjs) ? equippedObjs.filter(Boolean) : [];
+    const accObjs = list.filter(r => r.slot === 'accessory');
+    const accDetails = accObjs.map(r => ({
+      rune: r,
+      num: getAccSkillNum(r, spec),
+      baseName: String(r.name || '').replace(/\+$/, '')
+    }));
+    const uniqueAccNums = Array.from(new Set(accDetails.map(d => d.num).filter(Boolean))).sort((a, b) => a - b);
+
+    const fakeBuild = activeBuildObj || {
+      title: '自訂 10 槽配置',
+      styleTag: '',
+      accessoryIds: accObjs.map(r => r.id),
+      tier: 8,
+      bossTip: '',
+      upgradeNote: ''
+    };
+
+    const ranked = presets.map(p => {
+      const s = scoreSpecBuildPair(spec, p.nums, p.runes, { ...fakeBuild, accessoryIds: accObjs.map(r => r.id) }, p.isPrimary);
+      return { preset: p, ...s };
+    }).sort((a, b) => b.score - a.score);
+
+    const best = ranked[0];
+    const alt = ranked.length > 1 ? ranked[1] : null;
+    const isCustom3Distinct = uniqueAccNums.length === 3 && uniqueAccNums.join('-') !== best.preset.nums.join('-');
+
+    // 產生對應特化配置建議文案
+    const matchedNames = accDetails
+      .filter(d => d.num && best.preset.nums.includes(d.num))
+      .map(d => d.rune.name + '(技' + d.num + ')');
+    const ps = activeBuildObj && activeBuildObj.playstyle ? PS_BADGE_META[activeBuildObj.playstyle] : null;
+    let reason = '';
+    if (matchedNames.length >= 2) {
+      reason = '目前裝備之飾品 ' + matchedNames.join('、') + ' 與「' + best.preset.nums.join('-') + '」高度契合，優先將這 3 招衝滿 Lv.30 可完整放大技能改造倍率。';
+    } else if (uniqueAccNums.length > 0) {
+      reason = '目前飾品涵蓋技 ' + uniqueAccNums.join('、') + '，最接近公式為「' + best.preset.nums.join('-') + '」；若已確定手邊飾品，也可直接依現有飾品特化。';
+    } else {
+      reason = '此職業目前最推薦主流特化為「' + best.preset.nums.join('-') + '」，建議搭配對應飾品符文以吃滿 Lv.30 門檻跳升。';
+    }
+
+    let optModeAdvice = '10 部位配置建議：標準裝（全+1/3格+2）選「30/30/30」；高階裝（全+1/3格+3）切「30/30/20/20」避免溢等。';
+    if (ps && activeBuildObj.playstyle === 'auto') {
+      optModeAdvice = '🤖 全自動配置建議：優先將 AI 高頻自動施放的主力 3 招（' + best.preset.nums.join('-') + '）堆滿 Lv.30；高階裝（+1/+3）再分散第 4 招至 Lv.20。';
+    } else if (ps && activeBuildObj.playstyle === 'manual') {
+      optModeAdvice = '🎯 手操爆發建議：集中 30/30/30 吃滿核心爆發與破防倍率，並可利用輔助器「🔒 鎖定」功能保留已洗好部位省金幣。';
+    }
+
+    return {
+      spec,
+      best,
+      alt,
+      uniqueAccNums,
+      isCustom3Distinct,
+      reason,
+      optModeAdvice
+    };
+  }
+
+  window.MABI_SPEC_BUILD_LINK = {
+    getAccSkillNum,
+    findBuildsForSpec,
+    findSpecForLoadout,
+    renderSeasonBadges,
+    PS_BADGE_META
+  };
+
   // ==================== 10 部位最佳化核心演算法 ====================
   // 真實反映 Lv.10 / 15 / 20 / 30 關鍵門檻跳升與 >30 溢等懲罰
   function milestoneValue(effLv) {
@@ -1016,6 +1231,7 @@
     let eraFilter = 'all';
     let savedByClass = {};
     let toastMsg = '';
+    let linkBanner = null; // { fromTitle, nums, cid }
 
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1088,6 +1304,7 @@
             ).join('') +
           '</select>' +
           '<button type="button" class="sim-btn primary" style="min-height:36px;padding:5px 12px;font-size:0.8rem;" data-sp-open-modal="' + esc(spec.id) + '">📖 看此職完整攻略</button>' +
+          '<button type="button" class="sim-btn" style="min-height:36px;padding:5px 12px;font-size:0.8rem;" id="spJumpSimTopBtn" data-sp-go-sim="' + esc(spec.id) + '">🔮 前往此職配裝器 →</button>' +
         '</div>';
 
       // 2. 該職 Lv.30 特化推薦 ＋ 實戰接技卡（區分台版 S1／韓版 S1／未來 S2，已汰除 S0）
@@ -1134,9 +1351,63 @@
         (i < activePreset.opener.length - 1 ? '<span class="sp-combo-arrow">→</span>' : '')
       ).join('');
 
+      // 2B. 對應符文流派＆10 槽配置建議（依目前選擇之特化組合即時配對）
+      const matchedBuilds = findBuildsForSpec(spec.id, st.targetNums);
+      const linkBannerHtml = (linkBanner && linkBanner.cid === spec.id)
+        ? '<div class="sp-link-toast">' +
+            '<span>🔗 已從符文流派「<strong>' + esc(linkBanner.fromTitle) + '</strong>」連動套用 <strong>' + esc(linkBanner.nums.join('-')) + '</strong> 最佳化特化！</span>' +
+            '<button type="button" class="mini-pill-btn" id="spBackToSimBtn">↩ 返回符文配裝器</button>' +
+          '</div>'
+        : '';
+
+      const linkedBuildsHtml = matchedBuilds.length
+        ? '<div class="sp-rune-link-box" id="spRuneLinkPanel">' +
+            '<div class="sp-rune-link-head">' +
+              '<div>' +
+                '<strong style="color:var(--accent-gold);font-size:0.93rem;">🔮 對應符文流派＆10 槽配置建議（連動目前特化：' + esc(st.targetNums.join('-')) + '）</strong>' +
+                '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">依上方選取的 Lv.30 主力 3 招自動比對 ' + matchedBuilds.length + ' 套流派飾品契合度，點按鈕可直接套用至 10 槽配裝模擬器。</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sp-rune-link-grid">' +
+              matchedBuilds.map((item, rankIdx) => {
+                const b = item.build;
+                const isSix = b.tier === 6;
+                const pm = PS_BADGE_META[b.playstyle] || PS_BADGE_META.semi;
+                const accChips = item.accDetails.map(d => {
+                  const hit = d.num && st.targetNums.includes(d.num);
+                  return '<span class="sp-rl-chip' + (hit ? ' hit' : '') + '" title="' + (d.num ? '對應技 ' + d.num : '通用飾品') + '">' +
+                    (hit ? '✓ ' : '') + esc(d.rune.name) + (d.num ? '(技' + d.num + ')' : '') +
+                  '</span>';
+                }).join('');
+                return '<div class="sp-rl-card' + (rankIdx === 0 ? ' best' : '') + (isSix ? ' tier-6' : '') + '">' +
+                  '<div class="sp-rl-top">' +
+                    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">' +
+                      '<span class="sp-rl-tier ' + (isSix ? 't6' : 't8') + '">' + (isSix ? '★6 過渡' : '★8 畢業') + '</span>' +
+                      '<span class="ps-badge ' + pm.cls + '">' + pm.label + '</span>' +
+                      '<span class="sp-rl-fit">' + esc(item.fitBadge) + '</span>' +
+                    '</div>' +
+                    '<div class="sp-rl-title">' + esc(b.title.replace(/^全6★過渡：/, '')) + '</div>' +
+                  '</div>' +
+                  '<div class="sp-rl-runes">' +
+                    (item.wRune ? '<span class="sp-rl-chip core">🗡️ ' + esc(item.wRune.name) + '</span>' : '') +
+                    (item.eRune ? '<span class="sp-rl-chip core">🏅 ' + esc(item.eRune.name) + '</span>' : '') +
+                    accChips +
+                  '</div>' +
+                  '<div class="sp-rl-advice"><strong>配置建議：</strong>' + esc(item.advice) + '</div>' +
+                  '<div class="sp-rl-foot">' +
+                    '<span class="sp-rl-stat">屬性：' + esc(b.statPriority || '') + '</span>' +
+                    '<button type="button" class="sim-btn primary sp-rl-apply-btn" data-sp-apply-build="' + item.buildIdx + '">🧪 一鍵帶入配裝器 →</button>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>'
+        : '';
+
       const guideCardHtml =
         '<div class="card" id="specClassGuideCard">' +
           '<h2>⚔️ ' + esc(spec.name) + ' — S1／S2 技能特化推薦＆實戰接技</h2>' +
+          linkBannerHtml +
           classSelectHtml +
           '<div class="sp-guide-split">' +
             '<div class="cx-sub-box sp-box-gold">' +
@@ -1156,6 +1427,7 @@
               '<div class="sp-tip-txt"><strong>特化重點：</strong>' + esc(activePreset.tip) + '</div>' +
             '</div>' +
           '</div>' +
+          linkedBuildsHtml +
         '</div>';
 
       // 3. 10 部位技能特化輔助器
@@ -1374,6 +1646,34 @@
         });
       });
 
+      const jumpSimTopBtn = document.getElementById('spJumpSimTopBtn');
+      if (jumpSimTopBtn) {
+        jumpSimTopBtn.addEventListener('click', () => {
+          const bestBuild = findBuildsForSpec(spec.id, st.targetNums)[0];
+          if (typeof window.MABI_OPEN_SIM_WITH_BUILD === 'function') {
+            window.MABI_OPEN_SIM_WITH_BUILD(spec.id, bestBuild ? bestBuild.buildIdx : 0, st.targetNums);
+          }
+        });
+      }
+
+      const backToSimBtn = document.getElementById('spBackToSimBtn');
+      if (backToSimBtn) {
+        backToSimBtn.addEventListener('click', () => {
+          if (typeof window.MABI_SWITCH_SECTION === 'function') window.MABI_SWITCH_SECTION('runes');
+          const simCard = document.getElementById('runeSimulatorCard');
+          if (simCard) simCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      root.querySelectorAll('[data-sp-apply-build]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bIdx = Number(btn.getAttribute('data-sp-apply-build')) || 0;
+          if (typeof window.MABI_OPEN_SIM_WITH_BUILD === 'function') {
+            window.MABI_OPEN_SIM_WITH_BUILD(spec.id, bIdx, st.targetNums);
+          }
+        });
+      });
+
       // 套用任一 S1／S2 預設 3 招目標並立即重算未鎖定部位
       root.querySelectorAll('[data-sp-target]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1576,10 +1876,24 @@
       });
     }
 
-    // 外部連動介面：從「全20職」或職業彈窗直接跳轉至指定職業特化模擬
-    window.MABI_OPEN_SKILL_SPEC = function (cid) {
+    // 外部連動介面：從「全20職」、職業彈窗或「符文配裝模擬器」直接跳轉至指定職業並同步套用對應 Lv.30 特化組合
+    window.MABI_OPEN_SKILL_SPEC = function (cid, targetNums, fromBuildTitle) {
       if (SPEC_BY_ID[cid]) selectedClassId = cid;
-      toastMsg = '';
+      const spec = SPEC_BY_ID[selectedClassId] || CLASS_SPEC_DATA[0];
+      const st = getClassState(spec.id);
+      if (Array.isArray(targetNums) && targetNums.length === 3) {
+        const cleanNums = targetNums.map(Number).filter(n => n >= 1 && n <= 6).sort((a, b) => a - b);
+        if (cleanNums.length === 3) {
+          st.targetNums = cleanNums;
+          st.slots = optimizeSlots(st.slots, spec, st.targetNums, st.optMode || 'top3');
+          persist();
+          toastMsg = '✓ 已由符文流派連動套用 ' + cleanNums.join('-') + ' 最佳化特化！';
+          linkBanner = fromBuildTitle ? { fromTitle: fromBuildTitle, nums: cleanNums, cid: spec.id } : null;
+        }
+      } else {
+        toastMsg = '';
+        linkBanner = null;
+      }
       if (typeof window.MABI_SWITCH_SECTION === 'function') {
         window.MABI_SWITCH_SECTION('spec');
       }
