@@ -677,14 +677,6 @@
                     ? ' <span style="font-size:0.76rem;color:var(--text-muted);">（本步驟 ' + formatSec(selfSec) + ' ＋ 前置加工 ' + formatSec(interSec) + '）</span>'
                     : (interSec > 0 ? ' <span style="font-size:0.76rem;color:var(--text-muted);">（含前置半成品加工耗時）</span>' : '')) +
                 '</div>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
-                  (selfSec > 0
-                    ? '<button type="button" class="cx-mini-link craft" id="cxTimerSelfBtn" data-cx-tmins="' + Math.max(1, Math.ceil(selfSec / 60)) + '" data-cx-tlabel="' + esc(selRcp.name + '×' + totalOut) + '">⏳ 排入本步驟計時（' + Math.max(1, Math.ceil(selfSec / 60)) + '分）</button>'
-                    : '') +
-                  (interSec > 0
-                    ? '<button type="button" class="cx-mini-link gather" id="cxTimerAllBtn" data-cx-tmins="' + Math.max(1, Math.ceil(totalSec / 60)) + '" data-cx-tlabel="' + esc(selRcp.name + '含前置') + '">⏳ 排入全程計時（' + Math.max(1, Math.ceil(totalSec / 60)) + '分）</button>'
-                    : '') +
-                '</div>' +
               '</div>' +
               '<div class="cx-time-steps">' +
                 timeSteps.map(st =>
@@ -693,7 +685,6 @@
                   '</span>'
                 ).join('') +
               '</div>' +
-              (timerToastMsg ? '<div style="margin-top:6px;font-size:0.77rem;color:var(--accent-emerald);font-weight:700;">' + esc(timerToastMsg) + '</div>' : '') +
             '</div>'
           : '';
 
@@ -850,21 +841,6 @@
           renderAll();
         });
       }
-
-      ['cxTimerSelfBtn', 'cxTimerAllBtn'].forEach(btnId => {
-        const tb = document.getElementById(btnId);
-        if (tb) {
-          tb.addEventListener('click', () => {
-            const mins = Number(tb.getAttribute('data-cx-tmins')) || 1;
-            const lbl = tb.getAttribute('data-cx-tlabel') || '加工倒數';
-            if (typeof window.MABI_ADD_TIMER === 'function') {
-              window.MABI_ADD_TIMER(lbl, mins, false);
-              timerToastMsg = '✓ 已加入「⏳ 計時」：' + lbl + '（' + mins + ' 分鐘），可點擊頁首計時按鈕查看進度。';
-              renderAll();
-            }
-          });
-        }
-      });
 
       dynBody.querySelectorAll('[data-cx-batch]').forEach(btn => {
         btn.addEventListener('click', () => {

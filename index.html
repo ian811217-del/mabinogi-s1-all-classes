@@ -3956,11 +3956,6 @@
     }
     .ux-back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
     .ux-mob-only { display: none; }
-    .ux-tool-btn.timer-ring {
-      border-color: var(--accent-gold);
-      background: rgba(251, 191, 36, 0.18);
-      color: var(--accent-gold);
-    }
 
     /* 以物易物今日材料總採購清單 */
     .bt-shop-box {
@@ -4037,32 +4032,6 @@
     .ux-mx-chk { width: 16px; height: 16px; accent-color: var(--accent-emerald); cursor: pointer; }
     .ux-mx-num { text-align: center; font-weight: 700; color: var(--text-sub); }
     .ux-mx-num.warn { color: var(--accent-gold); }
-
-    /* 加工／排程倒數計時器 */
-    .ux-timer-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .ux-timer-add-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
-    .ux-timer-list { display: flex; flex-direction: column; gap: 8px; }
-    .ux-timer-item {
-      background: var(--bg-inner);
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
-      padding: 8px 10px;
-    }
-    .ux-timer-item.done { border-color: var(--accent-gold); }
-    .ux-timer-row-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      font-size: 0.82rem;
-      color: var(--text-main);
-    }
-    .ux-timer-meta { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
-    .ux-timer-right { display: inline-flex; align-items: center; gap: 6px; }
-    .ux-timer-clock { font-size: 0.88rem; color: var(--accent-cyan); font-variant-numeric: tabular-nums; }
-    .ux-timer-item.done .ux-timer-clock { color: var(--accent-gold); }
 
     /* 符文庫已持有標記 */
     .rune-owned-summary {
@@ -4621,15 +4590,13 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v12.0</span>
+          <span class="ver-pill latest">v12.1</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
           <button type="button" class="ux-tool-btn search-cta" id="uxGlobalSearchBtn" title="全站快速搜尋（快捷鍵 Ctrl+K）">🔍 快搜</button>
-          <button type="button" class="ux-tool-btn" id="uxTimerBtn" title="加工／排程倒數計時器（最多 6 組）">⏳ 計時</button>
           <button type="button" class="ux-tool-btn account-cta" id="uxAccountBtn" title="免密碼註冊／登入帳號，跨裝置即時同步個人資料庫">👤 帳號登入</button>
-          <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="設定本尊職業、風格、字體與帳號同步">⚙️ 設定</button>
-          <button type="button" class="ux-tool-btn ux-desk-only" id="uxFontScaleBtn" title="切換網頁閱讀字體大小（100% / 110% / 120%）">🔤 100%</button>
+          <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="設定本尊職業、風格與帳號同步">⚙️ 設定</button>
           <div class="theme-bar ux-desk-only" id="themeBar" role="group" aria-label="切換網頁風格">
             <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
             <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
@@ -4640,11 +4607,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v12.0</strong> (12/27) 全站版面減壓大改版：7 大分頁全面升級「二層子分頁切換」、教學規則卡預設收合、頁首狀態列可一鍵精簡，頁面長度大幅縮減 60%～87%</span>
+          <span class="ver-log-summary">📜 <strong>v12.1</strong> (12/27) 精簡頁首工具列：移除倒數計時器與字體大小切換，手機頂部縮為單排 3 鍵更俐落</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v12.0</span><span class="ver-date">12/27</span><span>全站資訊架構減壓升級（徹底解決上下畫面過長雜亂）：① 將每日、新手、老手深淵、生活採集、技能特化、符文庫與配方圖鑑 7 大分頁升級為「二層子分頁切換」，一次僅呈現當前操作工具（符文庫原 16.8 螢幕縮減為 ~2 螢幕、老手深淵原 9 螢幕縮減為 ~1.5 螢幕）；② 規則與教學類卡片（S1 通用規則、特化規則、S0→S1 差異、8 大採集大圖表等）改為預設收合單行展開條，打開分頁直達核心功能；③ 頁首即時狀態列新增單行摘要與一鍵收合（手機版預設精簡），且全站快搜、反查與雙向連動皆自動切換目標子頁並展開卡片。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v12.1</span><span class="ver-date">12/27</span><span>精簡頂部與設定抽屜工具：移除倒數計時器（含頁首按鈕、彈窗與配方排入計時鈕）以及字體大小切換按鈕，手機版頂部工具列精簡為等寬單排 3 鍵（快搜／帳號登入／設定），視覺更清爽。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v12.0</span><span class="ver-date">12/27</span><span>全站資訊架構減壓升級（徹底解決上下畫面過長雜亂）：① 將每日、新手、老手深淵、生活採集、技能特化、符文庫與配方圖鑑 7 大分頁升級為「二層子分頁切換」，一次僅呈現當前操作工具（符文庫原 16.8 螢幕縮減為 ~2 螢幕、老手深淵原 9 螢幕縮減為 ~1.5 螢幕）；② 規則與教學類卡片（S1 通用規則、特化規則、S0→S1 差異、8 大採集大圖表等）改為預設收合單行展開條，打開分頁直達核心功能；③ 頁首即時狀態列新增單行摘要與一鍵收合（手機版預設精簡），且全站快搜、反查與雙向連動皆自動切換目標子頁並展開卡片。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v11.1</span><span class="ver-date">12/27</span><span>「🎯 技能特化＆接技」與「🔮 符文流派＆10 槽配裝模擬器」全面雙向連動：① 技能特化頁依目前所選主力 3 招（支援 S1／S2 推薦與自訂 3 招）即時比對該職全部符文流派飾品契合度，顯示武器／徽章／飾品命中標記、專屬配置建議與「🧪 一鍵帶入配裝器」；② 10 槽配裝模擬器（含 84 套預設與手動自配）與職業深度彈窗即時反推對應 Lv.30 特化組合、10 部位分配建議與起手連段，一鍵跳轉即自動完成 10 部位最佳化演算。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v11.0</span><span class="ver-date">12/25</span><span>全 20 職業符文流派翻倍升級（43 → <strong>84 套</strong>全驗證配置）：① 每職均擴充至 4～5 套完整 10 槽流派，完整收錄 <strong>🤖 全自動輪椅掛機流（33 套）</strong>（含冰霜「極光聖域永動法坦／結晶冰凍追擊」、大劍「迴盪震怒吸血輪椅／平民無神話反擊」、修道士「無限聖域不死坦補」、戰士「聖域霸氣不動坦」、暗黑術士「節制吸血全自動」、盜賊「無限毒蛇吸血流」等）、<strong>⚙️ 半自動續航流（28 套）</strong> 與 <strong>🎯 純手操＆永恆無缺陷神話畢業流（23 套）</strong>；② 符文庫新增「🎮 全 20 職操作模式流派總覽」支援依全自動／半自動／純手操／永恆無缺陷篩選並一鍵帶入 10 槽模擬器；③ 配裝模擬器、職業詳情彈窗與符文反查器全面同步 84 套流派與操作模式建議。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v10.3</span><span class="ver-date">12/24</span><span>全新「👤 免密碼簡易帳號登入＆雲端即時同步」取代舊版手動備份：① 徹底移除原本的 JSON 檔案匯出／匯入按鈕與彈窗；② 玩家僅需輸入自訂帳號名稱（2～24 字，免密碼）即可一鍵註冊或登入，所有個人進度（本尊職業、多角色每日清單、自訂以物易物、符文配裝＆已持有收集、技能特化、675 規劃、常用配方最愛與計時器）皆即時自動同步至 GitHub 專屬 <code>user-data</code> 分支之 <code>users/&lt;帳號&gt;.json</code>；③ 換手機或電腦開啟網站時自動比對並拉取最新雲端進度。</span></li>
@@ -6245,7 +6213,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.0</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.1</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
@@ -6303,17 +6271,6 @@
     </div>
   </div>
 
-  <!-- 加工／排程倒數計時器彈窗 -->
-  <div class="modal-overlay" id="uxTimerModal" role="dialog" aria-modal="true" aria-label="加工與排程倒數計時器">
-    <div class="ux-modal-box" style="max-width:560px;">
-      <div class="ux-modal-head">
-        <strong style="color:var(--accent-cyan);font-size:0.95rem;">⏳ 加工／排程倒數計時器（最多 6 組）</strong>
-        <button type="button" class="reset-btn" id="uxTimerClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
-      </div>
-      <div class="ux-modal-body" id="uxTimerBody"></div>
-    </div>
-  </div>
-
   <!-- 深淵黑色坑洞近期預估時程彈窗 -->
   <div class="modal-overlay" id="uxBlackHoleModal" role="dialog" aria-modal="true" aria-label="深淵黑色坑洞預估時程">
     <div class="ux-modal-box" style="max-width:580px;">
@@ -6329,7 +6286,7 @@
   <div class="modal-overlay" id="uxSettingsModal" role="dialog" aria-modal="true" aria-label="網頁顯示設定與帳號同步">
     <div class="ux-modal-box" style="max-width:440px;">
       <div class="ux-modal-head">
-        <strong style="color:var(--accent-gold);font-size:0.95rem;">⚙️ 本尊職業・風格・字體與帳號同步</strong>
+        <strong style="color:var(--accent-gold);font-size:0.95rem;">⚙️ 本尊職業・風格與帳號同步</strong>
         <button type="button" class="reset-btn" id="uxSettingsClose" style="min-height:30px;padding:3px 10px;">✕ 關閉</button>
       </div>
       <div class="ux-modal-body" style="display:flex;flex-direction:column;gap:14px;">
@@ -6343,14 +6300,6 @@
             <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
             <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
             <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 曜石</button>
-          </div>
-        </div>
-        <div>
-          <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">🔤 閱讀字體大小</div>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-            <button type="button" class="mini-pill-btn" data-ux-set-font="100">100% 標準</button>
-            <button type="button" class="mini-pill-btn" data-ux-set-font="110">110% 舒適</button>
-            <button type="button" class="mini-pill-btn" data-ux-set-font="120">120% 大字</button>
           </div>
         </div>
         <div>
