@@ -4633,7 +4633,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v12.4</span>
+          <span class="ver-pill latest">v12.5</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
@@ -4650,11 +4650,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v12.4</strong> (12/31) 「附魔卷軸圖鑑（24 種）」移入「符文庫＆配裝器」獨立子分頁，快搜與導覽同步更新</span>
+          <span class="ver-log-summary">📜 <strong>v12.5</strong> (12/31) 「秘術骰對照表」移入符文庫獨立子分頁並自動記住各部位輸入紀錄；移除營火演奏＆組隊寵物小百科</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v12.4</span><span class="ver-date">12/31</span><span>將「✨ 附魔卷軸圖鑑（全 24 種・含 +1/+2 增幅）」從老手分頁搬移至「🔮 符文庫＆配裝器」獨立子分頁（<code>📜 附魔卷軸圖鑑（24 種）</code>），方便配裝時直接切換對照；同步更新全站快搜跳轉路徑，並將老手末項子分頁更名為「🎲 秘術骰＆營火百科」。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v12.5</span><span class="ver-date">12/31</span><span>① 將「🎲 秘術骰階級數值對照表（1940～3983）」從老手分頁搬移至「🔮 符文庫＆配裝器」獨立子分頁（<code>🎲 秘術骰對照表</code>），並新增 <strong>各部位歷史最高紀錄＆所選部位自動記憶</strong>（自動存本機並納入帳號雲端同步，輸入即即時試算且不跳游標）；② 移除老手分頁之「營火＆音樂演奏」與「組隊鐵三角＆寵物坐騎」小百科及原第 4 子分頁，老手分頁精簡為團本／深淵／深層 3 大核心子頁。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v12.4</span><span class="ver-date">12/31</span><span>將「✨ 附魔卷軸圖鑑（全 24 種・含 +1/+2 增幅）」從老手分頁搬移至「🔮 符文庫＆配裝器」獨立子分頁（<code>📜 附魔卷軸圖鑑（24 種）</code>），方便配裝時直接切換對照；同步更新全站快搜跳轉路徑，並將老手末項子分頁更名為「🎲 秘術骰＆營火百科」。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.3</span><span class="ver-date">12/30</span><span>「本尊＆分身職業等級規劃模擬器」補齊 <strong>975 累積職等「全能天才」</strong>（持有常駐 攻擊力 +275／防禦力 +275／體力 +800，與 675「多才多藝」疊加合計 攻+550／防+550／體+800）：新增 675／975 目標切換鈕、雙稱號即時達成進度標章、進度條 675 刻度線與「本尊＋2 分身全 20 職零重複湊滿 975」範例配置。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.2</span><span class="ver-date">12/30</span><span>優化「675 稱號本尊＆分身規劃模擬器」：已選職業等級列與下方全 20 職帳號總覽格皆改為依等級由高到低自動排序（未練職業自動排至下方），調整或輸入完等級即自動將高等級職業往上排列。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.1</span><span class="ver-date">12/27</span><span>精簡頂部與設定抽屜工具：移除倒數計時器（含頁首按鈕、彈窗與配方排入計時鈕）以及字體大小切換按鈕，手機版頂部工具列精簡為等寬單排 3 鍵（快搜／帳號登入／設定），視覺更清爽。</span></li>
@@ -5160,7 +5161,6 @@
         <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="raid">⚔️ 兩大團本（白魅魔／小格）</button>
         <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="abyss">🔥 巴里深淵＆亡靈塔</button>
         <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="deep">🗺️ 深層＆古墳掉落</button>
-        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="endgame">🎲 秘術骰＆營火百科</button>
       </div>
 
       <div class="card" id="raidGuideCard" data-sub-tab="raid">
@@ -5462,35 +5462,6 @@
         <div class="jump-bar">
           <button type="button" class="jump-btn" data-jump="classes">👉 查看全 20 職業團本＆深淵打王流派</button>
           <button type="button" class="jump-btn" data-jump="runes">👉 去符文庫配出你的團本 10 槽配裝</button>
-        </div>
-      </div>
-
-      <div class="card" id="mysticDiceCard" data-sub-tab="endgame">
-        <h2>🎲 秘術骰階級數值對照表（1940～3983）＆ 開骰避坑規則<span class="card-hd-meta"><span class="ver-badge s1">台服 S1 現行</span><span class="ver-badge kr">含韓服 S2 預告</span></span></h2>
-        <p class="lead">輸入該部位目前歷史最高數值，自動推算當前解鎖之秘術骰區間與升級門檻，開骰前必先確認遊戲內「內容物資訊」。</p>
-        <div id="mysticDiceRoot"></div>
-        <div style="margin-top:10px;font-size:0.75rem;color:var(--text-muted);text-align:right;">
-          資料來源：<a href="https://starmoon.game-db.tw/game-data/mystic-dice/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（秘術骰數值）</a> ＆ 巴哈姆特實測機制
-        </div>
-      </div>
-
-      <div class="card" id="campSocialGuide" data-sub-tab="endgame" data-collapsible="collapsed">
-        <h2>🏕️ 營火、演奏、組隊與寵物坐騎小百科</h2>
-        <div class="info-grid two-col">
-          <div class="mini-card border-emerald">
-            <h3>營火＆音樂演奏（瑪奇靈魂！）</h3>
-            <ul class="clean-list">
-              <li><strong>進王房前必坐營火：</strong>深淵與團本王房前的營火可補充復活次數、變身次數或短暫 Buff，開荒千萬別直接衝進去！</li>
-              <li><strong>樂器演奏＆MML：</strong>可用吉他、手風琴、豎琴等輸入 MML 樂譜代碼，和朋友圍著營火合奏，部分活動還有額外經驗與社交獎勵。</li>
-            </ul>
-          </div>
-          <div class="mini-card border-cyan">
-            <h3>組隊鐵三角 ＆ 寵物坐騎</h3>
-            <ul class="clean-list">
-              <li><strong>高難組隊標配：</strong>必帶 1 補師＋至少 1～2 名遠程輸出（避免全員近戰堆疊一起吃範圍招），副本躲招少死拼 <strong>S 級評價</strong>拿完整獎勵。</li>
-              <li><strong>寵物＆坐騎：</strong>坐騎加速跑圖；特殊寵物（如部分流派畢業寵）與後期「寵物裝備製作／鑑定」能顯著增強特定職業戰力，抽寵資源建議先存著看流派需求。</li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
@@ -5919,7 +5890,7 @@
         <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="matrix">🎮 20 職流派總覽（84 套）</button>
         <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="affix">✨ 詞條＆S0→S1 規則</button>
         <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="enchants">📜 附魔卷軸圖鑑（24 種）</button>
-        <button type="button" class="sub-tab-extra-btn" id="jumpEnchantsFromRunes">🎲 秘術骰查表 →</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="dice">🎲 秘術骰對照表</button>
       </div>
 
       <div class="card" id="runeReverseLookupCard" data-sub-tab="lookup">
@@ -6199,6 +6170,15 @@
           資料來源：<a href="https://starmoon.game-db.tw/game-data/enchants/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（附魔圖鑑）</a>
         </div>
       </div>
+
+      <div class="card" id="mysticDiceCard" data-sub-tab="dice">
+        <h2>🎲 秘術骰階級數值對照表（1940～3983）＆ 開骰避坑規則<span class="card-hd-meta"><span class="ver-badge s1">台服 S1 現行</span><span class="ver-badge kr">含韓服 S2 預告</span></span></h2>
+        <p class="lead">點選部位並輸入該部位歷史最高數值，自動推算目前解鎖之秘術骰區間與下一階門檻（各部位紀錄與點選狀態會自動記憶並同步雲端帳號）。</p>
+        <div id="mysticDiceRoot"></div>
+        <div style="margin-top:10px;font-size:0.75rem;color:var(--text-muted);text-align:right;">
+          資料來源：<a href="https://starmoon.game-db.tw/game-data/mystic-dice/" target="_blank" rel="noopener" style="color:var(--accent-cyan);">星月酒館（秘術骰數值）</a> ＆ 巴哈姆特實測機制
+        </div>
+      </div>
     </section>
 
     <!-- ===================================================== -->
@@ -6270,7 +6250,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.4</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.5</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
@@ -9190,19 +9170,6 @@
         });
       }
       render();
-    }
-
-    // 符文庫快捷跳轉至老手分頁之秘術骰查表
-    const jumpEncBtn = document.getElementById('jumpEnchantsFromRunes');
-    if (jumpEncBtn) {
-      jumpEncBtn.addEventListener('click', () => {
-        switchSection('veteran', true, true);
-        if (window.MABI_SET_SUBTAB) window.MABI_SET_SUBTAB('veteran', 'endgame');
-        setTimeout(() => {
-          const el = document.getElementById('mysticDiceCard');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
-      });
     }
 
     // 監聽全站「⭐ 本尊職業」釘選切換，同步更新職業卡片、快速按鈕與配裝模擬器

@@ -153,12 +153,11 @@
     render();
   }
 
+  const MYSTIC_DICE_STORAGE_KEY = 'mabi_s1_mystic_dice_v1';
+
   function initMysticDiceTable() {
     const root = document.getElementById('mysticDiceRoot');
     if (!root) return;
-
-    let slotType = 'weapon';
-    let curRec = 2100;
 
     const SLOT_META = {
       weapon: { label: '武器攻擊力', key: 'weapon', defVal: 2100 },
@@ -167,36 +166,110 @@
       neck:   { label: '項鍊攻擊力', key: 'neck',   defVal: 320 }
     };
 
-    function render() {
-      const sm = SLOT_META[slotType] || SLOT_META.weapon;
-      // 根據該部位目前最高取得數值，找對應解鎖中的階級
+    function getDefaultState() {
+      return {
+        slot: 'weapon',
+        recs: {
+          weapon: SLOT_META.weapon.defVal,
+          armor: SLOT_META.armor.defVal,
+          ring: SLOT_META.ring.defVal,
+          neck: SLOT_META.neck.defVal
+        }
+      };
+    }
+
+    function loadState() {
+      const def = getDefaultState();
+      try {
+        const raw = localStorage.getItem(MYSTIC_DICE_STORAGE_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return def;
+        const slot = SLOT_META[parsed.slot] ? parsed.slot : def.slot;
+        const recs = { ...def.recs };
+        if (parsed.recs && typeof parsed.recs === 'object') {
+          Object.keys(SLOT_META).forEach(k => {
+            const v = Number(parsed.recs[k]);
+            if (Number.isFinite(v) && v >= 0 && v <= 5000) recs[k] = Math.round(v);
+          });
+        }
+        return { slot, recs };
+      } catch (e) {
+        return def;
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(MYSTIC_DICE_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getMatchedInfo(slotKey, recVal) {
+      const sm = SLOT_META[slotKey] || SLOT_META.weapon;
       let matchedTier = MYSTIC_DICE_TIERS[0];
       for (let i = 0; i < MYSTIC_DICE_TIERS.length; i++) {
         const range = MYSTIC_DICE_TIERS[i][sm.key];
-        if (curRec >= range[0]) matchedTier = MYSTIC_DICE_TIERS[i];
+        if (recVal >= range[0]) matchedTier = MYSTIC_DICE_TIERS[i];
       }
       const nextIdx = MYSTIC_DICE_TIERS.indexOf(matchedTier) + 1;
       const nextTier = MYSTIC_DICE_TIERS[nextIdx] || null;
-      const gap = nextTier ? Math.max(0, nextTier[sm.key][0] - curRec) : 0;
+      const gap = nextTier ? Math.max(0, nextTier[sm.key][0] - recVal) : 0;
+      return { sm, matchedTier, nextTier, gap };
+    }
+
+    function buildSummaryHtml(sm, matchedTier, nextTier, gap) {
+      return (
+        '目前約落於 <strong class="hl-gold">' + matchedTier.tier + ' 階秘術骰</strong> 區間（' + sm.label + ' <strong>' + matchedTier[sm.key][0] + '～' + matchedTier[sm.key][1] + '</strong>｜' + esc(matchedTier.tag) + '）' +
+        (nextTier
+          ? (gap > 0
+            ? '；距離解鎖下一階 <strong>' + nextTier.tier + ' 階</strong>（下限 ' + nextTier[sm.key][0] + '）尚需再拉高約 <strong class="hl-cyan">+' + gap + '</strong>。'
+            : '；已達 <strong>' + nextTier.tier + ' 階</strong> 下限門檻，開骰前請確認遊戲內「內容物資訊」。')
+          : '；已達目前收錄之最高區間。')
+      );
+    }
+
+    function syncLiveOutput() {
+      const curRec = Number(state.recs[state.slot]) || 0;
+      const { sm, matchedTier, nextTier, gap } = getMatchedInfo(state.slot, curRec);
+      const sumEl = document.getElementById('mdSummaryBox');
+      if (sumEl) sumEl.innerHTML = buildSummaryHtml(sm, matchedTier, nextTier, gap);
+
+      const activeBtn = root.querySelector('[data-md-slot="' + state.slot + '"]');
+      if (activeBtn) activeBtn.textContent = sm.label + ' (' + curRec + ')';
+
+      root.querySelectorAll('tbody tr[data-md-tier]').forEach(tr => {
+        const tierNum = Number(tr.getAttribute('data-md-tier'));
+        const isCur = tierNum === matchedTier.tier;
+        tr.classList.toggle('eg-row-hl', isCur);
+        const firstTd = tr.querySelector('td');
+        if (firstTd) {
+          firstTd.innerHTML = '<strong>' + tierNum + '</strong>' + (isCur ? ' <span class="ver-badge s1">目前區間</span>' : '');
+        }
+      });
+    }
+
+    function render() {
+      const slotType = state.slot;
+      const curRec = Number(state.recs[slotType]) || 0;
+      const { sm, matchedTier, nextTier, gap } = getMatchedInfo(slotType, curRec);
 
       root.innerHTML =
         '<div class="eg-dice-calc">' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
             '<span class="pill-group-lbl">🎲 區間速查：選擇部位</span>' +
             Object.entries(SLOT_META).map(([k, v]) =>
-              '<button type="button" class="mini-pill-btn' + (slotType === k ? ' active' : '') + '" data-md-slot="' + k + '">' + v.label + '</button>'
+              '<button type="button" class="mini-pill-btn' + (slotType === k ? ' active' : '') + '" data-md-slot="' + k + '">' + v.label + ' (' + (Number(state.recs[k]) || 0) + ')</button>'
             ).join('') +
             '<label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-sub);font-weight:700;">' +
               '最高紀錄：<input type="number" id="mdRecInp" class="p675-lvl-input" style="width:82px;" min="0" max="5000" value="' + curRec + '" aria-label="該部位歷史最高數值" />' +
             '</label>' +
+            '<button type="button" class="reset-btn" id="mdResetBtn" style="min-height:30px;padding:3px 9px;font-size:0.75rem;" title="重設各部位最高紀錄為預設值">↺ 重設預設</button>' +
           '</div>' +
-          '<div style="margin-top:8px;font-size:0.83rem;line-height:1.55;">' +
-            '目前約落於 <strong class="hl-gold">' + matchedTier.tier + ' 階秘術骰</strong> 區間（' + sm.label + ' <strong>' + matchedTier[sm.key][0] + '～' + matchedTier[sm.key][1] + '</strong>｜' + esc(matchedTier.tag) + '）' +
-            (nextTier
-              ? (gap > 0
-                ? '；距離解鎖下一階 <strong>' + nextTier.tier + ' 階</strong>（下限 ' + nextTier[sm.key][0] + '）尚需再拉高約 <strong class="hl-cyan">+' + gap + '</strong>。'
-                : '；已達 <strong>' + nextTier.tier + ' 階</strong> 下限門檻，開骰前請確認遊戲內「內容物資訊」。')
-              : '；已達目前收錄之最高區間。') +
+          '<div id="mdSummaryBox" style="margin-top:8px;font-size:0.83rem;line-height:1.55;">' +
+            buildSummaryHtml(sm, matchedTier, nextTier, gap) +
           '</div>' +
         '</div>' +
         '<div class="table-wrap" style="margin-top:10px;">' +
@@ -207,7 +280,7 @@
             '<tbody>' +
               MYSTIC_DICE_TIERS.map(t => {
                 const isCur = t.tier === matchedTier.tier;
-                return '<tr' + (isCur ? ' class="eg-row-hl"' : '') + '>' +
+                return '<tr data-md-tier="' + t.tier + '"' + (isCur ? ' class="eg-row-hl"' : '') + '>' +
                   '<td><strong>' + t.tier + '</strong>' + (isCur ? ' <span class="ver-badge s1">目前區間</span>' : '') + '</td>' +
                   '<td>' + t.weapon[0] + '～' + t.weapon[1] + '</td>' +
                   '<td>' + t.armor[0] + '～' + t.armor[1] + '</td>' +
@@ -232,15 +305,38 @@
 
       root.querySelectorAll('[data-md-slot]').forEach(b => {
         b.addEventListener('click', () => {
-          slotType = b.getAttribute('data-md-slot');
-          curRec = (SLOT_META[slotType] || SLOT_META.weapon).defVal;
+          const nextSlot = b.getAttribute('data-md-slot');
+          if (!SLOT_META[nextSlot]) return;
+          state.slot = nextSlot;
+          saveState();
           render();
         });
       });
+
       const recInp = document.getElementById('mdRecInp');
       if (recInp) {
+        recInp.addEventListener('input', () => {
+          const raw = recInp.value.trim();
+          if (raw === '') return;
+          const val = Math.max(0, Math.min(5000, Math.round(Number(raw) || 0)));
+          state.recs[state.slot] = val;
+          saveState();
+          syncLiveOutput();
+        });
         recInp.addEventListener('change', () => {
-          curRec = Math.max(0, Math.min(5000, Number(recInp.value) || 0));
+          const val = Math.max(0, Math.min(5000, Math.round(Number(recInp.value) || 0)));
+          state.recs[state.slot] = val;
+          recInp.value = String(val);
+          saveState();
+          syncLiveOutput();
+        });
+      }
+
+      const resetBtn = document.getElementById('mdResetBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state = getDefaultState();
+          saveState();
           render();
         });
       }
