@@ -1658,3 +1658,23 @@ html[data-theme="parchment"] .card-collapse-toggle {
   border-color: #c8b69b !important;
   color: #0b5394 !important;
 }
+
+/* v12.3 675/975 milestone pills parchment / obsidian contrast */
+html[data-theme="parchment"] .p675-ms-pill {
+  background: #f5ebd8 !important;
+  border-color: #c8b69b !important;
+  color: #3f3328 !important;
+}
+html[data-theme="parchment"] .p675-ms-pill.done {
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+  color: #065f46 !important;
+}
+html[data-theme="parchment"] .p675-ms-pill.gold.done {
+  background: #fef3c7 !important;
+  border-color: #b45309 !important;
+  color: #7c3f00 !important;
+}
+html[data-theme="obsidian"] .p675-ms-pill.done {
+  color: #6ee7b7 !important;
+}

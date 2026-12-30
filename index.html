@@ -1267,6 +1267,7 @@
     }
 
     .p675-bar-track {
+      position: relative;
       width: 100%;
       height: 12px;
       background: #0b1120;
@@ -1274,6 +1275,48 @@
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
+    }
+
+    .p675-bar-mark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(251, 191, 36, 0.9);
+      pointer-events: none;
+    }
+
+    .p675-target-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .p675-ms-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-sub);
+    }
+
+    .p675-ms-pill.done {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent-emerald);
+    }
+
+    .p675-ms-pill.gold.done {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--accent-gold);
     }
 
     .p675-bar-fill {
@@ -4590,7 +4633,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v12.2</span>
+          <span class="ver-pill latest">v12.3</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
@@ -4607,11 +4650,12 @@
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v12.2</strong> (12/30) 675 本尊＆分身規劃模擬器升級：角色職業清單與全 20 職總覽皆依等級由高到低自動排序</span>
+          <span class="ver-log-summary">📜 <strong>v12.3</strong> (12/30) 規劃模擬器新增 975 總職等「全能天才」稱號目標（持有攻+275／防+275／體+800）與雙階段里程碑追蹤</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v12.2</span><span class="ver-date">12/30</span><span>優化「675 稱號本尊＆分身規劃模擬器」：已選職業等級列與下方全 20 職帳號總覽格皆改為依等級由高到低自動排序（未練職業自動排至下方），調整或輸入完等級即自動將高等級職業往上排列。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v12.3</span><span class="ver-date">12/30</span><span>「本尊＆分身職業等級規劃模擬器」補齊 <strong>975 累積職等「全能天才」</strong>（持有常駐 攻擊力 +275／防禦力 +275／體力 +800，與 675「多才多藝」疊加合計 攻+550／防+550／體+800）：新增 675／975 目標切換鈕、雙稱號即時達成進度標章、進度條 675 刻度線與「本尊＋2 分身全 20 職零重複湊滿 975」範例配置。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v12.2</span><span class="ver-date">12/30</span><span>優化「675 稱號本尊＆分身規劃模擬器」：已選職業等級列與下方全 20 職帳號總覽格皆改為依等級由高到低自動排序（未練職業自動排至下方），調整或輸入完等級即自動將高等級職業往上排列。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.1</span><span class="ver-date">12/27</span><span>精簡頂部與設定抽屜工具：移除倒數計時器（含頁首按鈕、彈窗與配方排入計時鈕）以及字體大小切換按鈕，手機版頂部工具列精簡為等寬單排 3 鍵（快搜／帳號登入／設定），視覺更清爽。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.0</span><span class="ver-date">12/27</span><span>全站資訊架構減壓升級（徹底解決上下畫面過長雜亂）：① 將每日、新手、老手深淵、生活採集、技能特化、符文庫與配方圖鑑 7 大分頁升級為「二層子分頁切換」，一次僅呈現當前操作工具（符文庫原 16.8 螢幕縮減為 ~2 螢幕、老手深淵原 9 螢幕縮減為 ~1.5 螢幕）；② 規則與教學類卡片（S1 通用規則、特化規則、S0→S1 差異、8 大採集大圖表等）改為預設收合單行展開條，打開分頁直達核心功能；③ 頁首即時狀態列新增單行摘要與一鍵收合（手機版預設精簡），且全站快搜、反查與雙向連動皆自動切換目標子頁並展開卡片。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v11.1</span><span class="ver-date">12/27</span><span>「🎯 技能特化＆接技」與「🔮 符文流派＆10 槽配裝模擬器」全面雙向連動：① 技能特化頁依目前所選主力 3 招（支援 S1／S2 推薦與自訂 3 招）即時比對該職全部符文流派飾品契合度，顯示武器／徽章／飾品命中標記、專屬配置建議與「🧪 一鍵帶入配裝器」；② 10 槽配裝模擬器（含 84 套預設與手動自配）與職業深度彈窗即時反推對應 Lv.30 特化組合、10 部位分配建議與起手連段，一鍵跳轉即自動完成 10 部位最佳化演算。</span></li>
@@ -4665,7 +4709,7 @@
     <section id="sec-newbie" class="section-panel" data-subtabs="true" data-default-sub="guide">
       <div class="sub-tab-bar" role="tablist" aria-label="新手入門子分類">
         <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-target="guide">🌱 成長路線＆避坑</button>
-        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="alt675">🧭 副職 vs 分身＆675 模擬器</button>
+        <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-target="alt675">🧭 副職 vs 分身＆675／975 模擬器</button>
       </div>
       <div class="card" data-sub-tab="guide" data-collapsible="collapsed">
         <h2>🌱 核心系統與職業機制</h2>
@@ -4807,7 +4851,7 @@
             <span class="step-tag step-3">農夫／重度養成</span>
             <h3>3～5 隻分身全陣容搬磚</h3>
             <ul class="clean-list">
-              <li>開 3～5 隻分身輪流清兼職、掛生活採集分工、刷深淵與分擔帳號總職等（衝 675 級「多才多藝」全能力常駐稱號）。</li>
+              <li>開 3～5 隻分身輪流清兼職、掛生活採集分工、刷深淵與分擔帳號總職等（衝 <strong>675「多才多藝」</strong>與 <strong>975「全能天才」</strong>全能力常駐稱號）。</li>
               <li>適合時間充裕或有 PC 端輔助管理的玩家，新手第一週切勿一次開太多隻以免太肝退坑。</li>
             </ul>
           </div>
@@ -4819,14 +4863,24 @@
         </div>
 
         <div class="p675-wrap" id="planner675Section">
-          <h3 style="color:var(--accent-cyan);margin-bottom:6px;font-size:1.05rem;">🧮 帳號總職業等級 675（多才多藝稱號）本尊＆分身規劃模擬器</h3>
+          <h3 style="color:var(--accent-cyan);margin-bottom:6px;font-size:1.05rem;">🧮 帳號總職業等級 675／975（多才多藝 ＆ 全能天才稱號）本尊＆分身規劃模擬器</h3>
           <p class="lead" style="margin-bottom:10px;font-size:0.84rem;">
-            依官方實際規則計算：<strong>同帳號本尊＋分身合計達 675 等</strong>即解鎖常駐全帳號被動稱號（<strong>不需配戴常駐 攻擊力 +275／防禦力 +275</strong>）。⚠️ <strong>同一職業若在多隻角色重複練，系統只採計最高等級</strong>，下表會自動幫你抓出重複浪費的等級！（設定會自動存於瀏覽器）
+            依官方實際規則計算（同伺服器所有角色<strong>不重複職業</strong>最高等級加總，<strong>不需配戴、持有即常駐疊加生效</strong>）：<br>
+            • <strong>675 等「多才多藝」</strong>：攻擊力 +275 ／ 防禦力 +275<br>
+            • <strong>975 等「全能天才」</strong>：攻擊力 +275 ／ 防禦力 +275 ／ <strong>體力 +800</strong>（雙稱號全拿合計 <strong>攻 +550 ／ 防 +550 ／ 體 +800</strong>）<br>
+            ⚠️ 同一職業在多隻角色重複練只採計最高等級，下表會自動標出重複浪費的等級並依高等級往上排序。
           </p>
+
+          <div class="p675-target-row" role="group" aria-label="切換目標稱號門檻">
+            <span class="pill-group-lbl">🎯 追蹤目標：</span>
+            <button type="button" class="mini-pill-btn active" id="p675Target675Btn" data-p675-target="675">🎯 675 多才多藝（攻+275／防+275）</button>
+            <button type="button" class="mini-pill-btn" id="p675Target975Btn" data-p675-target="975">🏆 975 全能天才（再加 攻+275／防+275／體+800）</button>
+          </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
             <button type="button" class="sim-btn primary" id="p675PresetBalanced">🎯 範例：本尊＋2分身湊滿 675</button>
             <button type="button" class="sim-btn preset-8" id="p675PresetSword">⚔️ 範例：本尊6職Lv.40＋2分身675</button>
+            <button type="button" class="sim-btn preset-8" id="p675Preset975">🏆 範例：本尊＋2分身衝 975 全能天才</button>
             <button type="button" class="sim-btn danger" id="p675ResetBtn">🗑️ 清空重算</button>
           </div>
 
@@ -6214,7 +6268,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.2</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.3</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
@@ -8515,9 +8569,10 @@
       }
     }
 
-    // 5. Account Total Class Level 675 Planner (Main + Alts, max-per-job rule)
+    // 5. Account Total Class Level 675 / 975 Planner (Main + Alts, max-per-job rule)
     const P675_STORAGE_KEY = 'mabi_s1_675_planner_v1';
-    const P675_TARGET = 675;
+    const P675_TARGET_675 = 675;
+    const P675_TARGET_975 = 975;
     const P675_MAX_CHARS = 6;
     const P675_MAX_LVL = 65;
 
@@ -8525,6 +8580,7 @@
 
     function createDefaultP675State() {
       return {
+        target: P675_TARGET_675,
         activeCharId: 'main',
         chars: [
           { id: 'main', name: '👑 本尊', isMain: true, jobs: { firemage: 45, mage: 35 } },
@@ -8532,6 +8588,10 @@
           { id: 'alt2', name: '🌱 分身 2', isMain: false, jobs: {} }
         ]
       };
+    }
+
+    function getP675Target() {
+      return (p675State && p675State.target === P675_TARGET_975) ? P675_TARGET_975 : P675_TARGET_675;
     }
 
     function saveP675State() {
@@ -8585,7 +8645,10 @@
       });
 
       const wastedLevels = rawSum - effectiveTotal;
-      const remaining = Math.max(0, P675_TARGET - effectiveTotal);
+      const curTarget = getP675Target();
+      const remaining = Math.max(0, curTarget - effectiveTotal);
+      const rem675 = Math.max(0, P675_TARGET_675 - effectiveTotal);
+      const rem975 = Math.max(0, P675_TARGET_975 - effectiveTotal);
       const coveredCount = Object.keys(perJobBest).length;
       const uncoveredCount = Math.max(0, classList.length - coveredCount);
 
@@ -8606,7 +8669,10 @@
         rawSum,
         effectiveTotal,
         wastedLevels,
+        curTarget,
         remaining,
+        rem675,
+        rem975,
         coveredCount,
         uncoveredCount,
         dupJobs,
@@ -8622,32 +8688,54 @@
       if (!summaryEl || !tabsEl || !matrixEl || !p675State) return;
 
       const stats = computeP675Stats(p675State);
-      const pct = Math.min(100, Math.round((stats.effectiveTotal / P675_TARGET) * 100));
-      const reached = stats.effectiveTotal >= P675_TARGET;
+      const curTarget = stats.curTarget;
+      const pct = Math.min(100, Math.round((stats.effectiveTotal / curTarget) * 100));
+      const reached = stats.effectiveTotal >= curTarget;
+      const reached675 = stats.effectiveTotal >= P675_TARGET_675;
+      const reached975 = stats.effectiveTotal >= P675_TARGET_975;
+
+      // Sync target toggle buttons
+      document.querySelectorAll('[data-p675-target]').forEach(b => {
+        b.classList.toggle('active', Number(b.getAttribute('data-p675-target')) === curTarget);
+      });
 
       let tipLine = '';
-      if (reached) {
-        tipLine = '<span style="color:var(--accent-emerald);font-weight:800;">🎉 已達成 675 門檻！解鎖「多才多藝」全帳號常駐 攻擊力 +275 ／ 防禦力 +275（不需配戴生效）！</span>';
+      if (reached975) {
+        tipLine = '<span style="color:var(--accent-gold);font-weight:800;">🏆 已達成 975「全能天才」與 675「多才多藝」！雙稱號全帳號常駐合計 攻擊力 +550 ／ 防禦力 +550 ／ 體力 +800（不需配戴生效）！</span>';
+      } else if (curTarget === P675_TARGET_675 && reached675) {
+        tipLine = '<span style="color:var(--accent-emerald);font-weight:800;">🎉 已達成 675「多才多藝」（攻+275／防+275）！距離下一階段 975「全能天才」還差 <strong class="hl-gold">' + stats.rem975 + ' 等</strong>，可點上方切換追蹤 975！</span>';
       } else if (stats.uncoveredCount > 0) {
         const avgNeed = Math.ceil(stats.remaining / stats.uncoveredCount);
         const avgHint = avgNeed <= P675_MAX_LVL
           ? '若把剩下 ' + stats.uncoveredCount + ' 個未練職業拉到平均 <strong>Lv.' + avgNeed + '</strong> 即可達標（或把現有職業往上拉）。'
-          : '除練滿剩下 ' + stats.uncoveredCount + ' 個未練職業外，也需把已選職業再拉高等級。';
-        tipLine = '<span style="color:var(--text-sub);">還差 <strong class="hl-gold">' + stats.remaining + ' 等</strong> 達 675：' + avgHint + '</span>';
+          : '除練滿剩下 ' + stats.uncoveredCount + ' 個未練職業外，也需把已選職業再拉高等級（全 20 職平均約 Lv.' + Math.ceil(curTarget / 20) + '）。';
+        tipLine = '<span style="color:var(--text-sub);">距離 <strong>' + curTarget + '（' + (curTarget === 975 ? '全能天才' : '多才多藝') + '）</strong>還差 <strong class="hl-gold">' + stats.remaining + ' 等</strong>：' + avgHint + '</span>';
       } else {
-        tipLine = '<span style="color:var(--text-sub);">全 20 職皆已納入規劃，還差 <strong class="hl-gold">' + stats.remaining + ' 等</strong>，平均每職再升約 ' + Math.ceil(stats.remaining / 20) + ' 等即可達 675！</span>';
+        tipLine = '<span style="color:var(--text-sub);">全 20 職皆已納入規劃，距離 ' + curTarget + ' 還差 <strong class="hl-gold">' + stats.remaining + ' 等</strong>，平均每職再升約 ' + Math.ceil(stats.remaining / 20) + ' 等即可達標！</span>';
       }
 
       const dupPill = stats.wastedLevels > 0
         ? '<span class="stat-pill neg">⚠️ 重複職業浪費 ' + stats.wastedLevels + ' 等（' + stats.dupJobs.map(id => classById[id] ? classById[id].name : id).join('、') + '）</span>'
         : '<span class="stat-pill">✓ 零重複浪費</span>';
 
+      const mark675Html = curTarget === P675_TARGET_975
+        ? '<span class="p675-bar-mark" style="left:' + ((P675_TARGET_675 / P675_TARGET_975) * 100).toFixed(2) + '%;" title="675 多才多藝門檻"></span>'
+        : '';
+
+      const ms675Pill = reached675
+        ? '<span class="p675-ms-pill done">✅ 675 多才多藝已達（攻+275／防+275）</span>'
+        : '<span class="p675-ms-pill">🎯 675 多才多藝：還差 ' + stats.rem675 + ' 等</span>';
+      const ms975Pill = reached975
+        ? '<span class="p675-ms-pill gold done">🏆 975 全能天才已達（攻+275／防+275／體+800）</span>'
+        : '<span class="p675-ms-pill">🏆 975 全能天才：還差 ' + stats.rem975 + ' 等</span>';
+
       summaryEl.innerHTML =
         '<div class="p675-score-row">' +
-          '<div><span class="p675-big-num' + (reached ? ' reached' : '') + '">' + stats.effectiveTotal + ' / ' + P675_TARGET + '</span> <span style="font-size:0.82rem;color:var(--text-muted);">有效總職等（' + pct + '%）</span></div>' +
+          '<div><span class="p675-big-num' + (reached ? ' reached' : '') + '">' + stats.effectiveTotal + ' / ' + curTarget + '</span> <span style="font-size:0.82rem;color:var(--text-muted);">有效總職等（' + pct + '%）</span></div>' +
           '<div style="font-size:0.8rem;color:var(--accent-cyan);font-weight:700;">涵蓋 ' + stats.coveredCount + ' / ' + classList.length + ' 職業</div>' +
         '</div>' +
-        '<div class="p675-bar-track"><div class="p675-bar-fill' + (reached ? ' reached' : '') + '" style="width:' + pct + '%;"></div></div>' +
+        '<div class="p675-bar-track"><div class="p675-bar-fill' + (reached ? ' reached' : '') + '" style="width:' + pct + '%;"></div>' + mark675Html + '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;">' + ms675Pill + ms975Pill + '</div>' +
         '<div style="font-size:0.81rem;margin-bottom:8px;">' + tipLine + '</div>' +
         '<div class="p675-metrics">' +
           dupPill +
@@ -8859,11 +8947,22 @@
       loadP675State();
       const btnBal = document.getElementById('p675PresetBalanced');
       const btnSwd = document.getElementById('p675PresetSword');
+      const btn975 = document.getElementById('p675Preset975');
       const btnRst = document.getElementById('p675ResetBtn');
+
+      document.querySelectorAll('[data-p675-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = Number(btn.getAttribute('data-p675-target')) === P675_TARGET_975 ? P675_TARGET_975 : P675_TARGET_675;
+          p675State.target = t;
+          saveP675State();
+          renderPlanner675();
+        });
+      });
 
       if (btnBal) {
         btnBal.addEventListener('click', () => {
           p675State = {
+            target: P675_TARGET_675,
             activeCharId: 'main',
             chars: [
               { id: 'main', name: '👑 本尊', isMain: true, jobs: { firemage: 50, mage: 40, icemage: 40, lightningmage: 35, healer: 35, priest: 35 } },
@@ -8879,6 +8978,7 @@
       if (btnSwd) {
         btnSwd.addEventListener('click', () => {
           p675State = {
+            target: P675_TARGET_675,
             activeCharId: 'main',
             chars: [
               { id: 'main', name: '👑 本尊', isMain: true, jobs: { swordmaster: 55, warrior: 40, greatsword: 40, dualblades: 40, thief: 40, fighter: 40 } },
@@ -8891,9 +8991,26 @@
         });
       }
 
+      if (btn975) {
+        btn975.addEventListener('click', () => {
+          p675State = {
+            target: P675_TARGET_975,
+            activeCharId: 'main',
+            chars: [
+              { id: 'main', name: '👑 本尊', isMain: true, jobs: { 'dark-wizard': 65, firemage: 55, mage: 50, icemage: 50, lightningmage: 45, healer: 45, priest: 45 } },
+              { id: 'alt1', name: '🌱 分身 1', isMain: false, jobs: { greatsword: 55, warrior: 50, swordmaster: 45, archer: 45, crossbowman: 45, longbowman: 45, monk: 45 } },
+              { id: 'alt2', name: '🌱 分身 2', isMain: false, jobs: { bard: 50, musician: 50, dancer: 50, thief: 50, fighter: 45, dualblades: 45 } }
+            ]
+          };
+          saveP675State();
+          renderPlanner675();
+        });
+      }
+
       if (btnRst) {
         btnRst.addEventListener('click', () => {
           p675State = {
+            target: getP675Target(),
             activeCharId: 'main',
             chars: [
               { id: 'main', name: '👑 本尊', isMain: true, jobs: {} },
