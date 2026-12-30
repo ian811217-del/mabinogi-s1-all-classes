@@ -1229,8 +1229,8 @@
             sub: x.e1[0] + ' → ' + x.e1[2] + '｜' + String(x.e2 || '').slice(0, 46),
             run: () => {
               close();
-              if (window.MABI_SWITCH_SECTION) window.MABI_SWITCH_SECTION('veteran');
-              if (window.MABI_SET_SUBTAB) window.MABI_SET_SUBTAB('veteran', 'endgame');
+              if (window.MABI_SWITCH_SECTION) window.MABI_SWITCH_SECTION('runes');
+              if (window.MABI_SET_SUBTAB) window.MABI_SET_SUBTAB('runes', 'enchants');
               setTimeout(() => {
                 const el = document.getElementById('enchantCodexCard');
                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
