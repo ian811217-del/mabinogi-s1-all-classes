@@ -8,7 +8,7 @@
   <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#7f1d1d" />
+  <meta name="theme-color" content="#0f1d2e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" />
@@ -4618,10 +4618,11 @@
     (function () {
       try {
         var saved = localStorage.getItem('mabi_s1_theme_v1');
-        var allowed = ['maple', 'parchment', 'obsidian'];
-        document.documentElement.setAttribute('data-theme', allowed.indexOf(saved) >= 0 ? saved : 'maple');
+        var allowed = ['dawn', 'frost', 'emerald'];
+        var migrated = saved === 'parchment' ? 'frost' : (allowed.indexOf(saved) >= 0 ? saved : 'dawn');
+        document.documentElement.setAttribute('data-theme', migrated);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'maple');
+        document.documentElement.setAttribute('data-theme', 'dawn');
       }
     })();
   </script>
@@ -4633,7 +4634,7 @@
       <div class="hero-top">
         <div class="hero-title-group">
           <h1>《瑪奇 Mobile》S1 攻略資料庫</h1>
-          <span class="ver-pill latest">v12.6</span>
+          <span class="ver-pill latest">v13.0</span>
         </div>
         <div class="ux-header-tools">
           <select id="uxMainClassSelect" class="ux-main-cls-select ux-desk-only" aria-label="設定全站釘選本尊職業" title="設定本尊職業後，全站職業攻略、模擬器、詞條與特化將自動連動"></select>
@@ -4641,20 +4642,21 @@
           <button type="button" class="ux-tool-btn account-cta" id="uxAccountBtn" title="免密碼註冊／登入帳號，跨裝置即時同步個人資料庫">👤 帳號登入</button>
           <button type="button" class="ux-tool-btn ux-mob-only" id="uxSettingsBtn" title="設定本尊職業、風格與帳號同步">⚙️ 設定</button>
           <div class="theme-bar ux-desk-only" id="themeBar" role="group" aria-label="切換網頁風格">
-            <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
-            <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
-            <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 曜石</button>
+            <button type="button" class="theme-btn" data-set-theme="dawn">🌅 暮光</button>
+            <button type="button" class="theme-btn" data-set-theme="frost">💎 冰晶</button>
+            <button type="button" class="theme-btn" data-set-theme="emerald">🌊 翡翠</button>
           </div>
         </div>
       </div>
 
       <div class="ver-log-wrap" aria-label="版本更新紀錄">
         <button type="button" class="ver-log-head" id="verLogToggle" aria-expanded="false">
-          <span class="ver-log-summary">📜 <strong>v12.6</strong> (01/01) 全站材料＆成品官方原圖小圖上線（1,146 張本地快取 .webp，圖鑑／易物／料理／佈告欄／採集全面顯示）</span>
+          <span class="ver-log-summary">📜 <strong>v13.0</strong> (01/01) 全站 UI 升級星月級「晶瑩毛玻璃＋多層漸層」視覺：🌅 暮光暖酒館（預設）／💎 冰晶晨霧／🌊 翡翠秘境</span>
           <span class="ver-log-arrow" id="verLogArrow">▾ 更新紀錄</span>
         </button>
         <ul class="ver-log-list" id="verLogList">
-          <li class="ver-log-item"><span class="ver-pill latest">v12.6</span><span class="ver-date">01/01</span><span>① 全站新增 <strong>官方遊戲原圖小圖</strong>（收錄 280/280 製作材料 100% 覆蓋＋採集物＋黃金素材＋料理／製藥／加工／裝備／裝飾家具與以物易物共 1,146 張本地化 <code>.webp</code>，確保快速載入、無破圖且深淺三主題皆清晰）；② 全面整合至「雙向配方＆材料圖鑑」、「全 10 區 NPC 以物易物總表＆採購清單」、「料理 NPC 分單／每週任務佈告欄」、「採集速查」與「8 大採集追蹤推薦圖表」；③ 順帶清理 6 筆材料配方異常文字。</span></li>
+          <li class="ver-log-item"><span class="ver-pill latest">v13.0</span><span class="ver-date">01/01</span><span>全站視覺大改版升級為星月酒館級<strong>「晶瑩毛玻璃＋多層星雲漸層 UI」</strong>：① 移除舊版楓紅／羊皮／曜石 3 套主題，全面換新為 <strong>🌅 暮光暖酒館（預設）</strong>、<strong>💎 冰晶晨霧（淺色晶透玻璃）</strong> 與 <strong>🌊 翡翠秘境（深海翡翠晶透）</strong>；② 全站頁首、導覽列、主卡片、子分頁與彈窗統一導入 <code>backdrop-filter</code> 毛玻璃半透明漸層、頂部 1px 玻璃高光線與寶石漸層發光按鈕；③ 舊版使用者的主題偏好自動平滑遷移（原羊皮卷→冰晶晨霧、其餘→暮光暖酒館），並隨主題同步手機狀態列色碼。</span></li>
+          <li class="ver-log-item"><span class="ver-pill">v12.6</span><span class="ver-date">01/01</span><span>① 全站新增 <strong>官方遊戲原圖小圖</strong>（收錄 280/280 製作材料 100% 覆蓋＋採集物＋黃金素材＋料理／製藥／加工／裝備／裝飾家具與以物易物共 1,146 張本地化 <code>.webp</code>，確保快速載入、無破圖且深淺三主題皆清晰）；② 全面整合至「雙向配方＆材料圖鑑」、「全 10 區 NPC 以物易物總表＆採購清單」、「料理 NPC 分單／每週任務佈告欄」、「採集速查」與「8 大採集追蹤推薦圖表」；③ 順帶清理 6 筆材料配方異常文字。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.5</span><span class="ver-date">12/31</span><span>① 將「🎲 秘術骰階級數值對照表（1940～3983）」從老手分頁搬移至「🔮 符文庫＆配裝器」獨立子分頁（<code>🎲 秘術骰對照表</code>），並新增 <strong>各部位歷史最高紀錄＆所選部位自動記憶</strong>（自動存本機並納入帳號雲端同步，輸入即即時試算且不跳游標）；② 移除老手分頁之「營火＆音樂演奏」與「組隊鐵三角＆寵物坐騎」小百科及原第 4 子分頁，老手分頁精簡為團本／深淵／深層 3 大核心子頁。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.4</span><span class="ver-date">12/31</span><span>將「✨ 附魔卷軸圖鑑（全 24 種・含 +1/+2 增幅）」從老手分頁搬移至「🔮 符文庫＆配裝器」獨立子分頁（<code>📜 附魔卷軸圖鑑（24 種）</code>），方便配裝時直接切換對照；同步更新全站快搜跳轉路徑，並將老手末項子分頁更名為「🎲 秘術骰＆營火百科」。</span></li>
           <li class="ver-log-item"><span class="ver-pill">v12.3</span><span class="ver-date">12/30</span><span>「本尊＆分身職業等級規劃模擬器」補齊 <strong>975 累積職等「全能天才」</strong>（持有常駐 攻擊力 +275／防禦力 +275／體力 +800，與 675「多才多藝」疊加合計 攻+550／防+550／體+800）：新增 675／975 目標切換鈕、雙稱號即時達成進度標章、進度條 675 刻度線與「本尊＋2 分身全 20 職零重複湊滿 975」範例配置。</span></li>
@@ -6251,7 +6253,7 @@
     </section>
 
     <div class="footer">
-      <strong>《瑪奇 Mobile》S1 攻略資料庫 v12.6</strong>｜
+      <strong>《瑪奇 Mobile》S1 攻略資料庫 v13.0</strong>｜
       <a href="https://github.com/ian811217-del/mabinogi-s1-all-classes/blob/main/SOURCES.md" target="_blank" rel="noopener">📚 完整參考資料來源（SOURCES.md）</a>
       <div class="footer-portal" aria-label="精選外部攻略與工具站傳送門">
         <a href="https://starmoon.game-db.tw/" target="_blank" rel="noopener">🌟 星月酒館（圖鑑／MML／工具）</a>
@@ -6335,9 +6337,9 @@
         <div>
           <div style="font-size:0.8rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;">🎨 網頁風格主題</div>
           <div class="theme-bar" role="group" aria-label="手機切換網頁風格" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-            <button type="button" class="theme-btn" data-set-theme="maple">🍁 楓紅</button>
-            <button type="button" class="theme-btn" data-set-theme="parchment">📜 羊皮</button>
-            <button type="button" class="theme-btn" data-set-theme="obsidian">🖤 曜石</button>
+            <button type="button" class="theme-btn" data-set-theme="dawn">🌅 暮光</button>
+            <button type="button" class="theme-btn" data-set-theme="frost">💎 冰晶</button>
+            <button type="button" class="theme-btn" data-set-theme="emerald">🌊 翡翠</button>
           </div>
         </div>
         <div>
@@ -6363,14 +6365,17 @@
   <script src="./skill-spec-tool.js"></script>
   <script src="./barter-codex.js"></script>
   <script>
-    // 0. Multi-Theme Switcher (3 Curated Styles, persisted in localStorage)
+    // 0. Multi-Theme Switcher (3 Crystal Glassmorphism Themes, persisted in localStorage)
     const THEME_STORAGE_KEY = 'mabi_s1_theme_v1';
+    const THEME_META_COLORS = { dawn: '#0f1d2e', frost: '#e7f0fb', emerald: '#051419' };
     const themeBtns = document.querySelectorAll('[data-set-theme]');
     function applySiteTheme(themeId, persist = true) {
-      const allowed = ['maple', 'parchment', 'obsidian'];
-      const chosen = allowed.includes(themeId) ? themeId : 'maple';
+      const allowed = ['dawn', 'frost', 'emerald'];
+      const chosen = themeId === 'parchment' ? 'frost' : (allowed.includes(themeId) ? themeId : 'dawn');
       document.documentElement.setAttribute('data-theme', chosen);
       themeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-set-theme') === chosen));
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[chosen] || '#0f1d2e');
       if (persist) {
         try { localStorage.setItem(THEME_STORAGE_KEY, chosen); } catch (e) {}
       }
@@ -6378,7 +6383,7 @@
     themeBtns.forEach(btn => {
       btn.addEventListener('click', () => applySiteTheme(btn.getAttribute('data-set-theme'), true));
     });
-    applySiteTheme(document.documentElement.getAttribute('data-theme') || 'maple', false);
+    applySiteTheme(document.documentElement.getAttribute('data-theme') || 'dawn', false);
 
     // 1. Main Section Tabs with URL Hash Support
     const navBtns = document.querySelectorAll('.nav-btn');
