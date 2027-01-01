@@ -765,10 +765,14 @@
         ? '<span class="ver-pill latest" style="font-size:0.73rem;">需求 ' + esc(item.level) + '</span>'
         : '';
 
+      const dropsHtml = typeof window.MABI_ITEM_RICH === 'function'
+        ? window.MABI_ITEM_RICH(item.drops, 'sm')
+        : esc(item.drops);
+
       const dropsBar = item.drops
         ? '<div class="gl-res-box border-gold" style="margin-bottom:8px;">' +
             '<div class="gl-res-lbl">📦 可獲得物品（主要與副產物）</div>' +
-            '<div class="gl-res-val">' + esc(item.drops) + '</div>' +
+            '<div class="gl-res-val">' + dropsHtml + '</div>' +
           '</div>'
         : '';
 

@@ -17,6 +17,10 @@
       .replace(/"/g, '&quot;');
   }
 
+  function ico(name, sizeCls) {
+    return typeof window.MABI_ITEM_ICON === 'function' ? window.MABI_ITEM_ICON(name, sizeCls) : '';
+  }
+
   function fmtNum(n) {
     return Number(n || 0).toLocaleString('zh-TW');
   }
@@ -305,7 +309,7 @@
         ? '<div class="lp-planned-chips">' +
             res.plannedList.map(p =>
               '<span class="lp-plan-chip">' +
-                '<strong>' + esc(p.rcp.name) + '</strong> ×' + p.outTotal + '（' + p.batches + '批）' +
+                ico(p.rcp.name, 'sm') + '<strong>' + esc(p.rcp.name) + '</strong> ×' + p.outTotal + '（' + p.batches + '批）' +
                 '<button type="button" class="lp-chip-x" data-cp-set="' + esc(p.rcp.id) + '" data-cp-val="0" aria-label="移除">✕</button>' +
               '</span>'
             ).join('') +
@@ -322,7 +326,7 @@
                 '</div>' +
                 '<ul class="clean-list" style="margin-top:5px;">' +
                   g.rows.map(rw =>
-                    '<li><strong>' + esc(rw.item) + '</strong> ×' + rw.qty + ' <span style="color:var(--text-muted);font-size:0.75rem;">（上限 ' + rw.capTotal + '｜' + fmtNum(rw.cost) + ' G' + (rw.note ? '・' + esc(rw.note) : '') + '）</span></li>'
+                    '<li>' + ico(rw.item) + '<strong>' + esc(rw.item) + '</strong> ×' + rw.qty + ' <span style="color:var(--text-muted);font-size:0.75rem;">（上限 ' + rw.capTotal + '｜' + fmtNum(rw.cost) + ' G' + (rw.note ? '・' + esc(rw.note) : '') + '）</span></li>'
                   ).join('') +
                 '</ul>' +
               '</div>'
@@ -338,7 +342,7 @@
         ? '<div class="cx-base-grid">' +
             res.interList.map(x =>
               '<div class="cx-base-chip">' +
-                '<span><strong>' + esc(x.name) + '</strong> <span class="hl-cyan">×' + x.needQty + '</span> <span style="font-size:0.72rem;color:var(--text-muted);">(' + x.batches + '批)</span></span>' +
+                '<span>' + ico(x.name) + '<strong>' + esc(x.name) + '</strong> <span class="hl-cyan">×' + x.needQty + '</span> <span style="font-size:0.72rem;color:var(--text-muted);">(' + x.batches + '批)</span></span>' +
                 '<button type="button" class="cx-mini-link craft" style="padding:1px 6px;min-height:22px;font-size:0.7rem;" data-lp-codex="' + esc(x.name) + '">📖</button>' +
               '</div>'
             ).join('') +
@@ -349,7 +353,7 @@
         ? '<div class="cx-base-grid">' +
             res.gatherList.map(g =>
               '<div class="cx-base-chip">' +
-                '<span><strong>' + esc(g.name) + '</strong> <span class="hl-gold">×' + g.qty + '</span></span>' +
+                '<span>' + ico(g.name) + '<strong>' + esc(g.name) + '</strong> <span class="hl-gold">×' + g.qty + '</span></span>' +
                 '<button type="button" class="cx-mini-link rev" style="padding:1px 6px;min-height:22px;font-size:0.7rem;" data-lp-mat="' + esc(g.name) + '">📖</button>' +
               '</div>'
             ).join('') +
@@ -398,8 +402,8 @@
             const cur = Number(state.plan[r.id] || 0);
             return '<div class="lp-rcp-row' + (cur > 0 ? ' active' : '') + '">' +
               '<div class="lp-rcp-info">' +
-                '<strong>' + esc(r.name) + '</strong> <span style="font-size:0.74rem;color:var(--text-muted);">(' + esc(r.fac || '料理台') + ')</span>' +
-                '<div style="font-size:0.74rem;color:var(--text-muted);">' + r.ings.map(i => esc(i.n) + '×' + i.q).join('、') + '</div>' +
+                ico(r.name) + '<strong>' + esc(r.name) + '</strong> <span style="font-size:0.74rem;color:var(--text-muted);">(' + esc(r.fac || '料理台') + ')</span>' +
+                '<div style="font-size:0.74rem;color:var(--text-muted);">' + r.ings.map(i => ico(i.n, 'sm') + esc(i.n) + '×' + i.q).join('、') + '</div>' +
               '</div>' +
               '<div class="lp-qty-ctrl">' +
                 '<button type="button" class="p675-qbtn" data-cp-delta="' + esc(r.id) + '" data-cp-d="-1">－</button>' +
@@ -523,7 +527,7 @@
                   const checked = doneSet.has(key);
                   return '<label class="lp-mb-chip' + (checked ? ' done' : '') + '">' +
                     '<input type="checkbox" data-mb-done="' + esc(key) + '"' + (checked ? ' checked' : '') + ' />' +
-                    '<span>' + esc(name) + '</span>' +
+                    '<span>' + ico(name, 'sm') + esc(name) + '</span>' +
                     '<strong class="hl-gold">×' + fmtNum(qty * c) + '</strong>' +
                   '</label>';
                 }).join('') +
@@ -538,9 +542,9 @@
             MISSION_BOARD_DATA.craftSteps.map(st =>
               '<tr>' +
                 '<td><span class="r-tag">' + esc(st.cat) + '</span></td>' +
-                '<td><strong>' + esc(st.name) + '</strong></td>' +
+                '<td>' + ico(st.name) + '<strong>' + esc(st.name) + '</strong></td>' +
                 '<td><strong class="hl-gold">×' + fmtNum(st.qty * c) + '</strong></td>' +
-                '<td style="font-size:0.81rem;">' + st.ings.map(([n, q]) => esc(n) + ' ×' + fmtNum(q * c)).join('、') + '</td>' +
+                '<td style="font-size:0.81rem;">' + st.ings.map(([n, q]) => ico(n, 'sm') + esc(n) + ' ×' + fmtNum(q * c)).join('、') + '</td>' +
               '</tr>'
             ).join('') +
           '</tbody></table></div>';
@@ -559,7 +563,7 @@
               '<div class="cx-sub-title">🎁 各區域材料箱合計（共 ' + fmtNum(totalBoxes) + ' 箱）</div>' +
               '<div class="cx-base-grid">' +
                 MISSION_BOARD_DATA.rewards.boxes.map(([n, v]) =>
-                  '<div class="cx-base-chip"><span>' + esc(n) + '</span><strong class="hl-cyan">×' + fmtNum(v * c) + '</strong></div>'
+                  '<div class="cx-base-chip"><span>' + ico(n, 'sm') + esc(n) + '</span><strong class="hl-cyan">×' + fmtNum(v * c) + '</strong></div>'
                 ).join('') +
               '</div>' +
             '</div>' +

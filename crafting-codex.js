@@ -12,6 +12,10 @@
       .replace(/"/g, '&quot;');
   }
 
+  function ico(name, sizeCls) {
+    return typeof window.MABI_ITEM_ICON === 'function' ? window.MABI_ITEM_ICON(name, sizeCls) : '';
+  }
+
   const REGION_LABELS = {
     tir: '堤爾克那',
     dugald: '杜加德走廊',
@@ -559,7 +563,7 @@
       quickPillsEl.innerHTML =
         '<span class="pill-group-lbl" style="align-self:center;">' + lbl + '</span>' +
         list.map(name =>
-          '<button type="button" class="alt-quick-btn' + (mode === 'material' && norm(name) === selectedMatNorm ? ' active' : '') + '" data-cx-quick="' + esc(norm(name)) + '">' + esc(name) + '</button>'
+          '<button type="button" class="alt-quick-btn' + (mode === 'material' && norm(name) === selectedMatNorm ? ' active' : '') + '" data-cx-quick="' + esc(norm(name)) + '">' + ico(name, 'sm') + esc(name) + '</button>'
         ).join('');
       quickPillsEl.querySelectorAll('[data-cx-quick]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -623,7 +627,7 @@
         ? '<div class="alt-quick-chips" style="margin-top:8px;">' +
             '<span class="pill-group-lbl" style="align-self:center;">搜尋結果（' + filtered.length + ' 筆，點擊切換）：</span>' +
             filtered.slice(0, 10).map(r =>
-              '<button type="button" class="alt-quick-btn' + (selRcp && r.id === selRcp.id ? ' active' : '') + '" data-cx-pick-rcp="' + esc(r.id) + '">' + esc(r.name) + '</button>'
+              '<button type="button" class="alt-quick-btn' + (selRcp && r.id === selRcp.id ? ' active' : '') + '" data-cx-pick-rcp="' + esc(r.id) + '">' + ico(r.name, 'sm') + esc(r.name) + '</button>'
             ).join('') +
             (filtered.length > 10 ? '<span style="font-size:0.75rem;color:var(--text-muted);align-self:center;">…其餘見下方清單</span>' : '') +
           '</div>'
@@ -643,7 +647,7 @@
           const need = ing.q * craftBatches;
           return '<div class="cx-ing-row">' +
             '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-              '<strong style="color:var(--text-main);">' + esc(ing.n) + '</strong>' +
+              '<strong style="color:var(--text-main);">' + ico(ing.n) + esc(ing.n) + '</strong>' +
               '<span class="cx-qty-badge">× ' + need + '</span>' +
             '</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
@@ -657,14 +661,14 @@
         const baseRows = baseList.map(b => {
           const gInfo = findGatherInfo(b.name);
           return '<div class="cx-base-chip">' +
-            '<span><strong>' + esc(b.name) + '</strong> <span class="hl-gold">×' + b.qty + '</span></span>' +
+            '<span>' + ico(b.name) + '<strong>' + esc(b.name) + '</strong> <span class="hl-gold">×' + b.qty + '</span></span>' +
             (gInfo ? '<button type="button" class="cx-mini-link gather" style="padding:1px 6px;min-height:22px;font-size:0.7rem;" data-cx-go-gather="' + esc(gInfo.catId) + '::' + esc(gInfo.item.id) + '">📍 採集點</button>' : '') +
           '</div>';
         }).join('');
 
         const interSummary = interList.length
           ? '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">需先製作中間半成品：' +
-              interList.map(x => '<strong style="color:var(--accent-cyan);">' + esc(x.name) + '</strong> ×' + x.needQty + '（' + x.batches + '批' + (x.totalSec > 0 ? '・' + formatSec(x.totalSec) : '') + '）').join('、') +
+              interList.map(x => ico(x.name, 'sm') + '<strong style="color:var(--accent-cyan);">' + esc(x.name) + '</strong> ×' + x.needQty + '（' + x.batches + '批' + (x.totalSec > 0 ? '・' + formatSec(x.totalSec) : '') + '）').join('、') +
             '</div>'
           : '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">此配方直接消耗最底層材料，無需前置加工。</div>';
 
@@ -681,7 +685,7 @@
               '<div class="cx-time-steps">' +
                 timeSteps.map(st =>
                   '<span class="cx-time-chip' + (st.isSelf ? ' self' : '') + '">' +
-                    (st.isSelf ? '🏁 ' : '↳ ') + esc(st.name) + '（' + st.batches + '批・' + formatSec(st.totalSec) + '）' +
+                    (st.isSelf ? '🏁 ' : '↳ ') + ico(st.name, 'sm') + esc(st.name) + '（' + st.batches + '批・' + formatSec(st.totalSec) + '）' +
                   '</span>'
                 ).join('') +
               '</div>' +
@@ -716,7 +720,7 @@
             '<div class="cx-detail-head">' +
               '<div>' +
                 '<span class="r-tag" style="margin-right:6px;">' + esc(selRcp.catLabel + '・' + selRcp.sub) + '</span>' +
-                '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(selRcp.name) + '</strong> ' +
+                ico(selRcp.name, 'md') + '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(selRcp.name) + '</strong> ' +
                 '<span class="hl-gold" style="font-size:0.9rem;">× ' + totalOut + '</span> ' +
                 '<button type="button" class="mini-pill-btn' + (isFav ? ' active' : '') + '" id="cxToggleFavBtn" data-cx-fav="' + esc(selRcp.id) + '" style="margin-left:4px;min-height:26px;padding:2px 9px;font-size:0.74rem;">' + (isFav ? '⭐ 已收藏' : '☆ 收藏常用') + '</button>' +
                 (usedAsIngCount > 0 ? ' <button type="button" class="cx-mini-link rev" style="margin-left:4px;" data-cx-go-mat="' + esc(selNorm) + '">🔄 反查此物能做什麼（' + usedAsIngCount + '）</button>' : '') +
@@ -781,11 +785,11 @@
               const rFav = favIds.has(r.id);
               return '<button type="button" class="cx-rcp-card' + (isSel ? ' active' : '') + '" data-cx-pick-rcp="' + esc(r.id) + '">' +
                 '<div class="cx-rcp-top">' +
-                  '<strong style="color:var(--text-main);font-size:0.9rem;">' + (rFav ? '⭐ ' : '') + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
+                  '<strong style="color:var(--text-main);font-size:0.9rem;">' + (rFav ? '⭐ ' : '') + ico(r.name) + esc(r.name) + ' <span class="hl-gold" style="font-size:0.78rem;">×' + (r.out || 1) + '</span></strong>' +
                   '<span class="r-tag">' + esc(r.catLabel) + '</span>' +
                 '</div>' +
                 '<div class="cx-rcp-meta">' + esc(r.sub || r.fac) + (r.time ? '・⏱️ ' + esc(r.time) : '') + '</div>' +
-                '<div class="cx-rcp-ings">' + r.ings.map(i => esc(i.n) + '×' + i.q).join('、') + '</div>' +
+                '<div class="cx-rcp-ings">' + r.ings.map(i => ico(i.n, 'sm') + esc(i.n) + '×' + i.q).join('、') + '</div>' +
               '</button>';
             }).join('') +
           '</div>'
@@ -913,7 +917,7 @@
         ? '<div class="alt-quick-chips" style="margin-top:8px;">' +
             '<span class="pill-group-lbl" style="align-self:center;">符合材料（' + filteredMats.length + ' 種，點擊切換）：</span>' +
             filteredMats.slice(0, 10).map(m =>
-              '<button type="button" class="alt-quick-btn' + (m.normKey === selectedMatNorm ? ' active' : '') + '" data-cx-pick-mat="' + esc(m.normKey) + '">' + esc(m.name) + ' (' + m.useCount + ')</button>'
+              '<button type="button" class="alt-quick-btn' + (m.normKey === selectedMatNorm ? ' active' : '') + '" data-cx-pick-mat="' + esc(m.normKey) + '">' + ico(m.name, 'sm') + esc(m.name) + ' (' + m.useCount + ')</button>'
             ).join('') +
           '</div>'
         : '';
@@ -985,7 +989,7 @@
                 const hasBarter = !!(barterByNormMat[norm(r.name)] && barterByNormMat[norm(r.name)].length);
                 return '<button type="button" class="cx-rev-item" data-cx-go-prod-id="' + esc(r.id) + '">' +
                   '<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;">' +
-                    '<strong style="color:var(--text-main);font-size:0.86rem;">' + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
+                    '<strong style="color:var(--text-main);font-size:0.86rem;">' + ico(r.name) + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
                     '<span class="cx-qty-badge">耗此料 ×' + u.qty + '</span>' +
                   '</div>' +
                   '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:3px;">' +
@@ -1024,7 +1028,7 @@
         const viaLine = viaSummary.length
           ? '<div style="font-size:0.77rem;color:var(--text-muted);margin-bottom:6px;">主要經由半成品：' +
               viaSummary.slice(0, 6).map(v =>
-                '<button type="button" class="cx-mini-link rev" style="margin:2px 4px 2px 0;min-height:22px;padding:1px 7px;font-size:0.72rem;" data-cx-go-mat="' + esc(norm(v.name)) + '">' + esc(v.name) + '（' + v.count + '）</button>'
+                '<button type="button" class="cx-mini-link rev" style="margin:2px 4px 2px 0;min-height:22px;padding:1px 7px;font-size:0.72rem;" data-cx-go-mat="' + esc(norm(v.name)) + '">' + ico(v.name, 'sm') + esc(v.name) + '（' + v.count + '）</button>'
               ).join('') +
               (viaSummary.length > 6 ? ' 等 ' + viaSummary.length + ' 項半成品' : '') +
             '</div>'
@@ -1041,7 +1045,7 @@
                 const hasBarter = !!(barterByNormMat[norm(r.name)] && barterByNormMat[norm(r.name)].length);
                 return '<button type="button" class="cx-rev-item" data-cx-go-prod-id="' + esc(r.id) + '">' +
                   '<div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;">' +
-                    '<strong style="color:var(--text-main);font-size:0.86rem;">' + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
+                    '<strong style="color:var(--text-main);font-size:0.86rem;">' + ico(r.name) + esc(r.name) + ' <span class="hl-gold">×' + (r.out || 1) + '</span></strong>' +
                     '<span class="r-tag">' + esc(r.catLabel) + '</span>' +
                   '</div>' +
                   '<div style="margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;">' +
@@ -1067,7 +1071,7 @@
             '<div class="cx-detail-head">' +
               '<div>' +
                 '<span class="r-tag" style="margin-right:6px;">🔄 材料反向查詢</span>' +
-                '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(matName) + '</strong> ' +
+                ico(matName, 'md') + '<strong style="color:var(--text-main);font-size:1.06rem;">' + esc(matName) + '</strong> ' +
                 '<span style="font-size:0.82rem;color:var(--accent-emerald);font-weight:700;">' +
                   '直接用於 ' + uses.length + ' 項配方' +
                   (derivedList.length ? ' ＋ 延伸可做 ' + derivedList.length + ' 項進階成品' : '') +
@@ -1097,7 +1101,7 @@
           shownMats.map(m => {
             const act = m.normKey === selectedMatNorm ? ' active' : '';
             return '<button type="button" class="cx-mat-pill' + act + '" data-cx-pick-mat="' + esc(m.normKey) + '">' +
-              esc(m.name) + ' <span style="opacity:0.75;font-size:0.72rem;">(' + (m.useCount + m.barterCount) + ')</span>' +
+              ico(m.name, 'sm') + esc(m.name) + ' <span style="opacity:0.75;font-size:0.72rem;">(' + (m.useCount + m.barterCount) + ')</span>' +
             '</button>';
           }).join('') +
         '</div>' +

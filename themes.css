@@ -1678,3 +1678,71 @@ html[data-theme="parchment"] .p675-ms-pill.gold.done {
 html[data-theme="obsidian"] .p675-ms-pill.done {
   color: #6ee7b7 !important;
 }
+
+/* v12.6 Official In-Game Material & Item Inline Icons (assets/items/*.webp) */
+.mabi-item-ico {
+  width: 20px;
+  height: 20px;
+  vertical-align: -5px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-right: 4px;
+  border-radius: 4px;
+  padding: 1px;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.mabi-item-ico.sm {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 3px;
+  border-radius: 3px;
+}
+.mabi-item-ico.md {
+  width: 26px;
+  height: 26px;
+  vertical-align: -7px;
+  margin-right: 6px;
+  border-radius: 6px;
+  padding: 2px;
+}
+.mabi-item-ico.lg {
+  width: 44px;
+  height: 44px;
+  vertical-align: middle;
+  margin-right: 0;
+  border-radius: 8px;
+  padding: 2px;
+  background: rgba(15, 23, 42, 0.35);
+  border-color: rgba(250, 204, 21, 0.35);
+}
+.gt-item-icon.sm .mabi-item-ico.lg {
+  width: 36px;
+  height: 36px;
+}
+html[data-theme="parchment"] .mabi-item-ico {
+  background: rgba(120, 90, 58, 0.14);
+  border-color: rgba(140, 106, 70, 0.36);
+}
+html[data-theme="obsidian"] .mabi-item-ico {
+  background: rgba(39, 39, 42, 0.82);
+  border-color: rgba(113, 113, 122, 0.38);
+}
+.cx-mat-pill,
+.alt-quick-btn,
+.bt-shop-pill,
+.lp-plan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.cx-mat-pill .mabi-item-ico,
+.alt-quick-btn .mabi-item-ico,
+.bt-shop-pill .mabi-item-ico,
+.lp-plan-chip .mabi-item-ico,
+.lp-mb-chip .mabi-item-ico {
+  vertical-align: middle;
+}

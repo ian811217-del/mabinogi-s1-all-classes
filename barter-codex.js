@@ -191,6 +191,14 @@
       .replace(/"/g, '&quot;');
   }
 
+  function ico(name, sizeCls) {
+    return typeof window.MABI_ITEM_ICON === 'function' ? window.MABI_ITEM_ICON(name, sizeCls) : '';
+  }
+
+  function richItem(txt, sizeCls) {
+    return typeof window.MABI_ITEM_RICH === 'function' ? window.MABI_ITEM_RICH(txt, sizeCls) : esc(txt);
+  }
+
   let selectedIds = []; // Default empty: 選做項目預設不含任何以物易物
   let activeRegion = 'all';
   let activeStar = 'all'; // 'all' | 'rec' | '2' | '1' | 'bp' | 'picked'
@@ -308,7 +316,7 @@
     const directHtml = directEntries.map(([name, qty]) => {
       const craftable = !!byNorm[normName(name)];
       return '<span class="bt-shop-pill">' +
-        '<strong>' + esc(name) + '</strong> <span class="bt-shop-qty">×' + qty + '</span>' +
+        ico(name, 'sm') + '<strong>' + esc(name) + '</strong> <span class="bt-shop-qty">×' + qty + '</span>' +
         (craftable ? ' <button type="button" class="bt-shop-go" data-bt-codex="' + esc(name) + '" title="查看配方">📖</button>' : '') +
       '</span>';
     }).join('');
@@ -318,7 +326,7 @@
           '<div class="bt-shop-sub-hd">🌿 自動展開最底層原物料總計（含料理／加工前置）：</div>' +
           '<div class="bt-shop-pills">' +
             rawEntries.map(([name, qty]) =>
-              '<span class="bt-shop-pill raw">' + esc(name) + ' <strong>×' + qty + '</strong></span>'
+              '<span class="bt-shop-pill raw">' + ico(name, 'sm') + esc(name) + ' <strong>×' + qty + '</strong></span>'
             ).join('') +
           '</div>' +
         '</div>'
@@ -380,9 +388,9 @@
             '<div class="check-title">' +
               '［自訂以物易物］' +
               (starPrefix ? '<span class="' + (item.star === 2 ? 'bt-star-inline-2' : (item.star === 1 ? 'bt-star-inline-1' : 'bt-star-inline-bp')) + '">' + starPrefix + '</span>' : '') +
-              '<span class="' + reg.cls + '">' + esc(reg.label) + '</span>｜' + esc(item.npc) + '：' + esc(item.get) +
+              '<span class="' + reg.cls + '">' + esc(reg.label) + '</span>｜' + esc(item.npc) + '：' + richItem(item.get, 'sm') +
             '</div>' +
-            '<div class="check-desc">付出：<strong>' + esc(item.pay) + '</strong>（' + esc(item.limit) + '）' + (item.note ? '｜' + esc(item.note) : '') + '</div>' +
+            '<div class="check-desc">付出：<strong>' + richItem(item.pay, 'sm') + '</strong>（' + esc(item.limit) + '）' + (item.note ? '｜' + esc(item.note) : '') + '</div>' +
           '</div>' +
         '</label>' +
         '<button type="button" class="bt-opt-remove" data-bt-remove="' + esc(item.id) + '" title="從選做清單移除">✕ 移除</button>' +
@@ -486,8 +494,8 @@
         return '<tr class="' + rowCls.trim() + '">' +
           '<td class="bt-col-star">' + renderStarBadge(item) + '</td>' +
           '<td><strong class="' + reg.cls + '">' + esc(reg.label) + '</strong><br><span class="bt-npc-name">' + esc(item.npc) + '</span></td>' +
-          '<td>' + esc(item.pay) + '</td>' +
-          '<td><strong>' + esc(item.get) + '</strong><br><span class="bt-limit-txt">' + esc(item.limit) + '</span>' +
+          '<td>' + richItem(item.pay) + '</td>' +
+          '<td><strong>' + richItem(item.get) + '</strong><br><span class="bt-limit-txt">' + esc(item.limit) + '</span>' +
             (item.note ? '<div class="bt-note-txt">' + esc(item.note) + '</div>' : '') +
           '</td>' +
           '<td class="bt-col-act">' +

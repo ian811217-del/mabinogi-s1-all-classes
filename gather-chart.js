@@ -209,6 +209,14 @@
     '</div>';
   }
 
+  function renderItemGraphic(item) {
+    if (typeof window.MABI_ITEM_ICON === 'function') {
+      const img = window.MABI_ITEM_ICON(item.name, 'lg');
+      if (img) return img;
+    }
+    return ITEM_SVGS[item.key] || '';
+  }
+
   function renderItemTile(item) {
     const cls = 'gt-item-tile' + (item.codex ? ' is-codex' : '') + (item.golden ? ' is-golden' : '');
     const badge = item.codex
@@ -216,7 +224,7 @@
       : (item.golden ? '<span class="gt-gold-tag">黃金延長</span>' : '');
     return '<div class="' + cls + '" data-codex="' + (item.codex ? '1' : '0') + '">' +
       badge +
-      '<div class="gt-item-icon">' + (ITEM_SVGS[item.key] || '') + '</div>' +
+      '<div class="gt-item-icon">' + renderItemGraphic(item) + '</div>' +
       '<span class="gt-item-name">' + item.name + '</span>' +
     '</div>';
   }
@@ -246,7 +254,7 @@
           (d.codex ? '<span class="gt-codex-tag inline">🩷 圖鑑直用</span>' : '<span class="gt-gold-tag inline">✨ 黃金延長</span>') +
         '</div>' +
         '<div class="gt-daily-mid">' +
-          '<div class="gt-item-icon sm">' + (ITEM_SVGS[d.key] || '') + '</div>' +
+          '<div class="gt-item-icon sm">' + renderItemGraphic(d) + '</div>' +
           '<div>' +
             '<div class="gt-daily-name">' + d.name + '</div>' +
             '<div class="gt-daily-grade">' + d.grade + '</div>' +
